@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#02040a">
+<meta name="robots" content="noindex">
+<title>Account · Aurora Frontier</title>
+<style>
+:root{--bg:#02040a;--panel:rgba(8,16,32,.88);--line:#2b5c8a;--teal:#38e1c6;--amber:#ffb454;--red:#ff5a5f;--txt:#d8e6f5;--mut:#7f97b2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 50% -10%,#0b1f3a 0%,#02040a 60%) fixed;display:flex;justify-content:center;padding:24px 14px 60px}
+.wrap{width:100%;max-width:440px}
+.logo{text-align:center;font-weight:800;letter-spacing:.28em;font-size:28px;color:#fff;text-shadow:0 0 18px rgba(56,225,198,.45);margin:18px 0 2px}
+.logo span{display:block;font-size:12px;letter-spacing:.5em;color:var(--teal);margin-top:4px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+h2{margin:0 0 12px;font-size:17px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(2,8,20,.8);color:var(--txt);font-size:16px;font-family:inherit}
+input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.btn{appearance:none;border:1px solid var(--line);background:rgba(20,40,70,.7);color:var(--txt);padding:12px 18px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block;text-align:center}
+.btn.pri{background:linear-gradient(180deg,#2fe0c4,#14a892);color:#00231e;border-color:#2fe0c4}
+.btn.sel{border-color:var(--teal);color:var(--teal)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn[disabled]{opacity:.5;cursor:wait}
+.full{width:100%;margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1;min-width:140px}
+.msg{margin-top:12px;font-size:14px;min-height:20px}
+.msg.err{color:var(--red)}.msg.ok{color:var(--teal)}
+.mut{color:var(--mut);font-size:13px;line-height:1.5}
+.stat{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(43,92,138,.35);font-size:14px}
+.stat:last-child{border:0}
+.hello{font-size:20px;font-weight:700}
+.hello b{color:var(--teal)}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}
+.hidden{display:none!important}
+a.back{display:block;text-align:center;margin-top:18px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">AURORA<span>FRONTIER</span></div>
+
+  <div id="loading" class="card mut" style="text-align:center">Connessione al server…</div>
+
+  <!-- non connesso -->
+  <div id="guest" class="card hidden">
+    <div class="tabs">
+      <button class="btn sel" id="tLogin" type="button">Accedi</button>
+      <button class="btn" id="tReg" type="button">Registrati</button>
+    </div>
+    <form id="fLogin" autocomplete="on">
+      <label for="lu">Nome utente</label>
+      <input id="lu" type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <label for="lp">Password</label>
+      <input id="lp" type="password" name="password" autocomplete="current-password" required>
+      <button class="btn pri full" type="submit">Accedi</button>
+    </form>
+    <form id="fReg" class="hidden" autocomplete="on">
+      <label for="ru">Nome utente <span class="mut">(3-20 caratteri: lettere, numeri, _)</span></label>
+      <input id="ru" type="text" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required minlength="3" maxlength="20">
+      <label for="rp">Password <span class="mut">(almeno 8 caratteri)</span></label>
+      <input id="rp" type="password" name="new-password" autocomplete="new-password" required minlength="8">
+      <label for="rp2">Ripeti la password</label>
+      <input id="rp2" type="password" autocomplete="new-password" required minlength="8">
+      <div id="inviteBox" class="hidden">
+        <label for="ri">Codice d'invito</label>
+        <input id="ri" type="text" autocomplete="off" autocapitalize="none">
+      </div>
+      <button class="btn pri full" type="submit">Crea account</button>
+      <p class="mut" style="margin:12px 0 0">Non serve l'email. Attenzione: non c'è il recupero password, quindi conservala bene.</p>
+    </form>
+    <div id="regClosed" class="mut hidden" style="margin-top:12px">Le nuove registrazioni sono chiuse.</div>
+    <div id="gmsg" class="msg" role="status"></div>
+  </div>
+
+  <!-- connesso -->
+  <div id="user" class="hidden">
+    <div class="card">
+      <div class="hello">Ciao, <b id="uName"></b></div>
+      <div id="saveInfo" class="mut" style="margin-top:10px"></div>
+      <a class="btn pri full" href="./" id="play">▶ Gioca</a>
+    </div>
+
+    <div class="card">
+      <h2>Backup del salvataggio</h2>
+      <div class="mut">La tua partita è già salvata sul server e la ritrovi da qualsiasi dispositivo. Il backup è una copia di sicurezza in un file.</div>
+      <div class="row">
+        <button class="btn" id="bDown" type="button">Scarica backup</button>
+        <button class="btn" id="bUp" type="button">Carica backup…</button>
+      </div>
+      <input id="fileUp" type="file" accept=".json,application/json" class="hidden">
+      <div id="bmsg" class="msg" role="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sicurezza</h2>
+      <form id="fPw" autocomplete="off">
+        <label for="po">Password attuale</label>
+        <input id="po" type="password" autocomplete="current-password" required>
+        <label for="pn">Nuova password <span class="mut">(almeno 8 caratteri)</span></label>
+        <input id="pn" type="password" autocomplete="new-password" required minlength="8">
+        <button class="btn full" type="submit">Cambia password</button>
+      </form>
+      <div id="pmsg" class="msg" role="status"></div>
+      <div class="row"><button class="btn" id="bOut" type="button">Esci</button></div>
+      <details>
+        <summary>Elimina account</summary>
+        <div class="mut">Cancella l'account e la partita salvata sul server. Non si può annullare.</div>
+        <label for="dp">Password</label>
+        <input id="dp" type="password" autocomplete="current-password">
+        <button class="btn danger full" id="bDel" type="button">Elimina definitivamente</button>
+        <div id="dmsg" class="msg" role="status"></div>
+      </details>
+    </div>
+  </div>
+
+  <div id="nosrv" class="card hidden">
+    <h2>Server non raggiungibile</h2>
+    <div class="mut">Questa pagina funziona solo se è caricata sul sito insieme a <code>api.php</code> (PHP attivo). Controlla di aver caricato tutti i file.</div>
+  </div>
+
+  <a class="back" href="./">← Torna al gioco</a>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const API='api.php';
+const SAVEKEY='aurora_frontier_v1',META='aurora_af_meta';
+
+async function call(action,data){
+  let res;
+  if(data===undefined){res=await fetch(API+'?action='+encodeURIComponent(action),{credentials:'same-origin',cache:'no-store'})}
+  else{res=await fetch(API,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-AF':'1'},body:JSON.stringify(Object.assign({action},data))})}
+  let j;try{j=await res.json()}catch(e){throw new Error('Il server non ha risposto correttamente (PHP attivo?).')}
+  if(!j.ok)throw Object.assign(new Error(j.error||'Errore'),{status:res.status,data:j});
+  return j;
+}
+function say(sel,text,kind){const e=$(sel);e.textContent=text||'';e.className='msg'+(kind?' '+kind:'')}
+function busy(btn,on){if(btn)btn.disabled=on}
+function show(id){for(const x of['loading','guest','user','nosrv'])$('#'+x).classList.toggle('hidden',x!==id)}
+function fmtDate(ts){return ts?new Date(ts*1000).toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}):''}
+
+let info=null;
+async function refresh(){
+  try{info=await call('me')}catch(e){show('nosrv');return}
+  if(info.user){await showUser(info.user)}
+  else{
+    $('#inviteBox').classList.toggle('hidden',!info.inviteRequired);
+    $('#tReg').classList.toggle('hidden',!info.canRegister);
+    if(!info.canRegister)tab('login');
+    show('guest');
+  }
+}
+async function showUser(u){
+  $('#uName').textContent=u;
+  let txt='Nessuna partita salvata sul server: avvia il gioco e comincia una nuova partita.';
+  try{
+    const d=await call('load');
+    if(d.save){
+      let g=null;try{g=JSON.parse(d.save)}catch(e){}
+      const parts=[];
+      if(g){parts.push((g.cr|0)+' crediti');if(g.ships)parts.push(g.ships.length+(g.ships.length===1?' nave':' navi'));if(g.gal&&g.gal.jumps)parts.push(g.gal.jumps+' salti')}
+      txt='<div class="stat"><span>Ultimo salvataggio</span><span>'+fmtDate(d.ts)+'</span></div>'+(parts.length?'<div class="stat"><span>Partita</span><span>'+parts.join(' · ')+'</span></div>':'');
+      $('#saveInfo').innerHTML=txt;
+    }else $('#saveInfo').textContent=txt;
+  }catch(e){$('#saveInfo').textContent=''}
+  show('user');
+}
+
+function tab(w){
+  const l=w==='login';
+  $('#fLogin').classList.toggle('hidden',!l);$('#fReg').classList.toggle('hidden',l);
+  $('#tLogin').classList.toggle('sel',l);$('#tReg').classList.toggle('sel',!l);
+  say('#gmsg','');
+}
+$('#tLogin').onclick=()=>tab('login');
+$('#tReg').onclick=()=>tab('reg');
+
+$('#fLogin').addEventListener('submit',async ev=>{
+  ev.preventDefault();const b=ev.submitter;busy(b,true);say('#gmsg','');
+  try{await call('login',{user:$('#lu').value,pass:$('#lp').value});$('#lp').value='';await refresh()}
+  catch(e){say('#gmsg',e.message,'err')}
+  busy(b,false);
+});
+$('#fReg').addEventListener('submit',async ev=>{
+  ev.preventDefault();const b=ev.submitter;say('#gmsg','');
+  if($('#rp').value!==$('#rp2').value){say('#gmsg','Le due password non coincidono.','err');return}
+  busy(b,true);
+  try{await call('register',{user:$('#ru').value,pass:$('#rp').value,invite:$('#ri').value});$('#rp').value=$('#rp2').value='';await refresh()}
+  catch(e){say('#gmsg',e.message,'err')}
+  busy(b,false);
+});
+
+$('#bOut').onclick=async()=>{try{await call('logout',{})}catch(e){}await refresh()};
+
+$('#bDown').onclick=async()=>{
+  say('#bmsg','');
+  try{
+    const d=await call('load');
+    if(!d.save){say('#bmsg','Non c\'è ancora nessuna partita sul server.','err');return}
+    const blob=new Blob([d.save],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download='aurora-frontier-salvataggio.json';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);say('#bmsg','Backup scaricato.','ok');
+  }catch(e){say('#bmsg',e.message,'err')}
+};
+$('#bUp').onclick=()=>$('#fileUp').click();
+$('#fileUp').onchange=async ev=>{
+  const f=ev.target.files[0];ev.target.value='';if(!f)return;say('#bmsg','');
+  try{
+    const txt=await f.text();JSON.parse(txt);
+    if(!confirm('Sostituire la partita sul server con quella del file? La partita attuale sul server andrà persa.'))return;
+    await call('save',{save:txt,force:true});
+    try{localStorage.removeItem(META)}catch(e){}
+    say('#bmsg','Backup caricato. Al prossimo avvio il gioco userà questa partita.','ok');await showUser(info.user);
+  }catch(e){say('#bmsg',e instanceof SyntaxError?'Il file non è un JSON valido.':e.message,'err')}
+};
+
+$('#fPw').addEventListener('submit',async ev=>{
+  ev.preventDefault();const b=ev.submitter;busy(b,true);say('#pmsg','');
+  try{await call('passwd',{old:$('#po').value,new:$('#pn').value});$('#po').value=$('#pn').value='';say('#pmsg','Password cambiata.','ok')}
+  catch(e){say('#pmsg',e.message,'err')}
+  busy(b,false);
+});
+$('#bDel').onclick=async()=>{
+  say('#dmsg','');
+  if(!$('#dp').value){say('#dmsg','Inserisci la password.','err');return}
+  if(!confirm('Eliminare davvero l\'account e la partita sul server?'))return;
+  try{await call('delete',{pass:$('#dp').value});$('#dp').value='';try{localStorage.removeItem(META)}catch(e){}await refresh()}
+  catch(e){say('#dmsg',e.message,'err')}
+};
+
+refresh();
+})();
+</script>
+</body>
+</html>

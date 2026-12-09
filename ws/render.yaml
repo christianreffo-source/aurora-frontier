@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: aurora-frontier-ws
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: WS_SECRET
+        sync: false          # lo inserisci a mano nel pannello di Render
+      - key: ALLOWED_ORIGINS
+        value: https://www.kungfulainate.it
