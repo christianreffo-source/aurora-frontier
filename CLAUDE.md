@@ -9,7 +9,8 @@ Autore: Chris. Rispondi in italiano, in modo conciso. Gioca su PC Linux Mint (NV
 - `server/` — backend PHP 8 senza database (file JSON in `data/`): `api.php` (account, salvataggi, universo condiviso, token WebSocket), `config.php`, `account.html`.
 - `ws/` — server Node `ws` per il tempo reale (da pubblicare su Render free): `server.js`, `package.json`, `render.yaml`.
 - `tools/build.py` — crea `dist/af/` + `dist/aurora-frontier-af.zip` (sito, cartella `af` via FTP) e `dist/aurora-frontier-render.zip`.
-- `tools/build_solo.py` — crea `dist/aurora-frontier-solo.html` (singolo file offline, librerie incorporate).
+- `tools/build_solo.py` — crea `dist/aurora-frontier-solo.html` e `docs/index.html` (singolo file offline per GitHub Pages, librerie incorporate).
+- `docs/` — build pubblicata da GitHub Pages (non modificare a mano).
 - `assets/` — icona e font (Orbitron 700, Exo 2 400/600/800, woff2) per il restyling grafico.
 - `ws_secret.txt` — segreto HMAC condiviso PHP↔Node. **Non committare, non pubblicare.**
 
@@ -27,13 +28,16 @@ Autore: Chris. Rispondi in italiano, in modo conciso. Gioca su PC Linux Mint (NV
 ## Nomi globali da non riusare (collisioni già capitate)
 `ACC` = array colori accento · `AFA` = stato account · `SH` = universo condiviso (`SH.rt` flag tempo reale, `SH.mp` cache mercato) · `MUS` musica · `MPX` tempo reale · `G` salvataggio (localStorage `aurora_frontier_v1`) · `F` stato esplorazione · `P` nave giocatore · `MAT` materiali · `QUAL`/`QI` preset qualità.
 
-## Grafica attuale
-Bloom HDR (UnrealBloomPass) + FinalShader (CA, vignetta, grana), ombre, MSAA, cielo procedurale (`SKY_F`), pianeti shader (`PLANET_F`, luci città, tramonto), nubi, anelli. Effetti: `boom` + onda d'urto + detriti, bolla scudo, tunnel di salto (`WARP`), scafo con texture procedurale e luci di navigazione, stazione con ruota rotante.
+## Grafica attuale (stile "Aurora", completato)
+Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulose con polvere, stelle scintillanti, corona solare. Cel-shading globale patchando `THREE.ShaderLib.standard` (bande di luce + rim teal/viola). Contorni a inchiostro `inkify()`/`INK_MAT` (inverted hull, spenti in qualità Bassa) su navi, stazione, ghost multiplayer e rocce. Pianeti `PLANET_F` con luce a bande, luci città, tramonto. FinalShader: ACES + split toning viola/caldo + vignetta viola. Effetti: `boom` + onda d'urto + detriti, bolla scudo, tunnel `WARP`, luci di navigazione. HUD: font Orbitron/Exo 2 in base64, pannelli vetro con bordo gradiente aurora, bottoni smussati, barre a segmenti, aurora CSS nel menu. In qualità Bassa: niente contorni, un solo nastro di aurora.
 
-## Lavoro in corso
-Rifacimento completo della grafica, stile "Aurora": cielo con nastri di aurora animati e corona solare; cel-shading globale patchando `THREE.ShaderLib.standard` (bande di luce + rim light teal/viola); contorni a inchiostro (inverted hull, spessore costante in pixel, spenti in qualità Bassa) avvolgendo makePlayerShip/makeEnemyShip/makeStation/mpBuild e le rocce; pianeti con luce a bande; color grading ACES + split toning viola/caldo; HUD ridisegnato (font incorporati base64 da `assets/`, pannelli in vetro con bordo a gradiente aurora, bottoni smussati, sfondo menu con aurora CSS animata). Mantenere un'opzione qualità Bassa leggera per il telefono.
+## GitHub
+- Repo: https://github.com/christianreffo-source/aurora-frontier (ramo `main`).
+- GitHub Pages dalla cartella `/docs` → https://christianreffo-source.github.io/aurora-frontier/ (solo giocatore singolo, salvataggio nel browser).
+- Licenza: nessuna (tutti i diritti riservati) finché Chris non decide diversamente.
 
 ## Regole
 - Backup prima di modifiche grandi; dopo ogni modifica controllo sintassi e prova in browser senza errori in console.
 - Non cambiare il formato del salvataggio senza migrazione.
-- Dopo le modifiche rigenerare i pacchetti con `tools/build.py` / `tools/build_solo.py`.
+- Dopo le modifiche rigenerare i pacchetti con `tools/build.py` / `tools/build_solo.py` (quest'ultimo aggiorna anche `docs/index.html`).
+- Ogni modifica va poi committata e pubblicata su GitHub (`main`), dopo aver verificato che `ws_secret.txt` e segreti in `config.php` non siano inclusi.
