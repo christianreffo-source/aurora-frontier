@@ -8,4 +8,6 @@ def rep(m):
 s=re.sub(r'<script src="(https://[^"]+)"></script>',rep,s)
 os.makedirs(ROOT+'/dist',exist_ok=True)
 open(ROOT+'/dist/aurora-frontier-solo.html','w').write(s)
-print('dist/aurora-frontier-solo.html',len(s))
+os.makedirs(ROOT+'/docs',exist_ok=True)
+open(ROOT+'/docs/index.html','w').write(s)
+print('dist/aurora-frontier-solo.html + docs/index.html',len(s))
