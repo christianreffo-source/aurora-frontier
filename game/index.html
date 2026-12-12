@@ -234,6 +234,19 @@ html,body{font-family:'Exo 2',system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
 #bFire{background:radial-gradient(circle,rgba(255,95,210,.45),rgba(120,40,160,.35));border-color:var(--mag)}
 #bTorp{border-color:var(--blue)}#bBoost{border-color:var(--teal)}
 #rotate{background:radial-gradient(ellipse at 50% 30%,#1c0c3e,#05030f);font-family:var(--disp)}
+#acctModal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(5,3,15,.72);backdrop-filter:blur(4px);padding:12px}
+#acctModal .am{display:block!important;text-align:left;position:relative;width:min(400px,100%);max-height:96vh;overflow:auto;padding:20px 20px 16px}
+#acctModal h3{margin:4px 0 12px;font-family:var(--disp);letter-spacing:.06em;font-size:17px}
+#acctModal .amx{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+#acctModal .amf{display:flex;flex-direction:column;gap:9px;margin:12px 0 10px}
+#acctModal input{font:inherit;font-size:15px;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(5,3,15,.6);color:var(--txt);outline:none}
+#acctModal input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(62,255,200,.18)}
+#acctModal .btn{width:100%}#acctModal .amb{display:flex;gap:10px;margin-top:12px}
+#acctModal .amg{display:flex;align-items:center;justify-content:center;gap:8px}#acctModal .amg b{font-family:Arial,sans-serif;color:#7fb2ff}
+#acctModal .aml{background:none;border:0;color:var(--teal);font:inherit;font-size:13px;margin-top:10px;cursor:pointer;padding:0}
+#acctModal .amt{color:var(--mut);font-size:12.5px;line-height:1.45;margin:10px 0 0}
+#acctModal .amm{margin:12px 0 0;padding:8px 10px;border-radius:8px;background:rgba(255,95,210,.12);border-left:3px solid var(--mag);font-size:13.5px}
+#acctModal .tabs{display:flex;gap:6px;margin:0 0 4px}#acctModal .tabs button{flex:1}
 </style>
 </head>
 <body>
@@ -292,6 +305,9 @@ html,body{font-family:'Exo 2',system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -3172,7 +3188,7 @@ const ACT={
   sell(d){const e=tradeSell(sysById(G.gal.pos),+d.i,+d.q);UI.dMsg=e||'';if(!e)sfx.ok();renderDock()},
   menu(){G=null;UI.confirmNew=false;title()},
   music(){G.music=(G.music===false);save();audioInit();renderHub()},
-  acct(){accFlush();location.href='account.html'},
+  acct(){if(FBX.on)return accModal(true);accFlush();location.href='account.html'},
   fs(){toggleFS()},
   gfx(){QI=(QI+1)%QUAL.length;saveQ();applyQuality();if(!F)buildBackdrop(curBD);if(UI.scr==='title')title();else renderHub()},
   design(d){const k=+d.k;if(!G.ships.includes(k))return;const om=maxHull();G.design=k;UI.shipMsg='';refit(om);refreshPreview()},
@@ -3324,7 +3340,96 @@ const AFA={ok:false,user:null,canReg:false,rev:null,last:'',timer:0,busy:false,d
 const AF_META='aurora_af_meta';
 function accMeta(){try{return JSON.parse(localStorage.getItem(AF_META))||{}}catch(e){return{}}}
 function accSetMeta(m){try{localStorage.setItem(AF_META,JSON.stringify(m))}catch(e){}}
+/* ---- account e salvataggi online con Firebase (Auth + Firestore) ---- */
+const FB_CFG={apiKey:"AIzaSyCLBwynMkDJb6DrKPp4HFjs-JhQtDzQS0I",authDomain:"aurora-frontier-50bb9.firebaseapp.com",projectId:"aurora-frontier-50bb9",storageBucket:"aurora-frontier-50bb9.firebasestorage.app",messagingSenderId:"833579285798",appId:"1:833579285798:web:d5242aeddf2c05f24255e7"};
+const FBX={on:false,auth:null,db:null,ready:null,u:null};
+try{
+  if(typeof firebase!=='undefined'&&/^https?:$/.test(location.protocol)){
+    firebase.initializeApp(FB_CFG);FBX.auth=firebase.auth();FBX.db=firebase.firestore();FBX.on=true;
+    FBX.ready=new Promise(res=>{let first=true;FBX.auth.onAuthStateChanged(u=>{FBX.u=u;if(first){first=false;res(u)}else fbAuthChanged(u)})});
+  }
+}catch(e){console.warn('Firebase non disponibile',e);FBX.on=false}
+function fbName(u){if(!u)return null;return(u.displayName||(u.email||'pilota').split('@')[0]).slice(0,24)}
+function fbErr(e){const c=(e&&e.code)||'';const M={'auth/invalid-email':'Email non valida.','auth/missing-password':'Inserisci la password.','auth/weak-password':'Password troppo corta (almeno 6 caratteri).','auth/email-already-in-use':'Questa email ha già un account: usa Accedi.','auth/invalid-credential':'Email o password errate.','auth/wrong-password':'Email o password errate.','auth/user-not-found':'Nessun account con questa email.','auth/too-many-requests':'Troppi tentativi: riprova tra qualche minuto.','auth/network-request-failed':'Connessione assente.','auth/popup-closed-by-user':'Finestra di Google chiusa.','auth/cancelled-popup-request':'Accesso annullato.','auth/unauthorized-domain':'Questo sito non è autorizzato in Firebase.','permission-denied':'Permesso negato dal server.','unavailable':'Server non raggiungibile.'};return M[c]||(e&&e.message)||'Errore'}
+async function fbCall(action,data){
+  const err=(m,st)=>Object.assign(new Error(m),{status:st});
+  await FBX.ready;const u=FBX.u;
+  if(action==='me')return{ok:true,canRegister:true,user:fbName(u)};
+  if(!u)throw err('Accesso richiesto',401);
+  const ref=FBX.db.collection('saves').doc(u.uid);
+  if(action==='load'){const d=await ref.get();if(!d.exists)return{ok:true,save:null,rev:0};const x=d.data();return{ok:true,save:x.g==null?null:x.g,rev:x.rev||0,ts:x.t||0}}
+  if(action==='save'){
+    const sv=String(data.save||'');if(sv.length>=400000)throw err('Salvataggio troppo grande',413);
+    return await FBX.db.runTransaction(async tx=>{
+      const d=await tx.get(ref);const cur=d.exists?(d.data().rev||0):0;
+      if(!data.force&&data.baseRev!=null&&cur!==data.baseRev)throw err('Conflitto',409);
+      const rev=cur+1;tx.set(ref,{g:sv,rev,t:Math.floor(Date.now()/1000),v:1,name:fbName(u)});return{ok:true,rev};
+    });
+  }
+  throw err('Funzione non disponibile',404);
+}
+async function fbAuthChanged(u){
+  const name=fbName(u);
+  if(name===AFA.user)return;
+  clearTimeout(AFA.timer);AFA.user=name;AFA.rev=null;AFA.last='';AFA.dirty=false;AFA.paused=false;
+  if(u){AFA.syncing=true;accTitle();try{await accPull()}catch(e){}AFA.syncing=false;fsToast('Accesso effettuato: salvataggio online attivo')}
+  accTitle();accModalRender();
+}
+/* finestra account dentro il gioco */
+function accModal(open){
+  let m=document.getElementById('acctModal');
+  if(!open){if(m)m.remove();return}
+  if(!m){m=document.createElement('div');m.id='acctModal';document.body.appendChild(m);
+    m.addEventListener('click',accModalClick);m.addEventListener('submit',e=>{e.preventDefault();accModalSubmit()});}
+  AFA.mtab=AFA.mtab||'in';AFA.mmsg='';accModalRender();
+}
+function accModalRender(){
+  const m=document.getElementById('acctModal');if(!m)return;
+  const u=FBX.u,esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  let h='<div class="card am"><button class="amx" data-am="close">✕</button>';
+  if(u){
+    h+=`<div class="mcat">ACCOUNT</div><h3>☁ ${esc(fbName(u))}</h3><p class="amt">${esc(u.email||'')}</p>
+      <p class="amt">La partita si salva online da sola: accedendo da un altro dispositivo con lo stesso account ritrovi i tuoi progressi.</p>
+      <div class="amb"><button class="btn sm" data-am="close">Chiudi</button><button class="btn sm" data-am="out">Esci</button></div>`;
+  }else{
+    const reg=AFA.mtab==='up';
+    h+=`<div class="mcat">ACCOUNT</div><h3>${reg?'Crea un account':'Accedi'}</h3>
+      <div class="tabs"><button class="${reg?'':'on'}" data-am="tin" type="button">Accedi</button><button class="${reg?'on':''}" data-am="tup" type="button">Registrati</button></div>
+      <form class="amf">${reg?'<input id="amName" maxlength="24" placeholder="Nome pilota" autocomplete="nickname">':''}
+      <input id="amMail" type="email" placeholder="Email" autocomplete="email" required>
+      <input id="amPass" type="password" placeholder="Password${reg?' (almeno 6 caratteri)':''}" autocomplete="${reg?'new-password':'current-password'}" required>
+      <button class="btn pri" type="submit">${reg?'Crea account':'Accedi'}</button></form>
+      <button class="btn amg" data-am="google" type="button"><b>G</b> Accedi con Google</button>
+      ${reg?'':'<button class="aml" data-am="reset" type="button">Password dimenticata?</button>'}
+      <p class="amt">I progressi su questo dispositivo vengono caricati sull'account al primo accesso.</p>`;
+  }
+  if(AFA.mmsg)h+=`<p class="amm">${esc(AFA.mmsg)}</p>`;
+  m.innerHTML=h+'</div>';
+}
+function accMsg(t){AFA.mmsg=t;accModalRender()}
+async function accModalSubmit(){
+  const g=id=>(document.getElementById(id)||{}).value||'';const mail=g('amMail').trim(),pass=g('amPass');
+  accMsg('Attendi…');
+  try{
+    if(AFA.mtab==='up'){const c=await FBX.auth.createUserWithEmailAndPassword(mail,pass);const n=g('amName').trim();if(n){await c.user.updateProfile({displayName:n});fbAuthChanged(FBX.auth.currentUser)}}
+    else await FBX.auth.signInWithEmailAndPassword(mail,pass);
+  }catch(e){accMsg(fbErr(e))}
+}
+async function accModalClick(e){
+  const b=e.target.closest('[data-am]');if(!b)return;const a=b.dataset.am;
+  if(a==='close')return accModal(false);
+  if(a==='tin'||a==='tup'){AFA.mtab=a==='tup'?'up':'in';AFA.mmsg='';return accModalRender()}
+  if(a==='out'){accFlush();await FBX.auth.signOut();return accModal(false)}
+  if(a==='google'){
+    const pr=new firebase.auth.GoogleAuthProvider();
+    try{await FBX.auth.signInWithPopup(pr)}catch(err){if(err&&err.code==='auth/popup-blocked'){try{await FBX.auth.signInWithRedirect(pr)}catch(e2){accMsg(fbErr(e2))}}else accMsg(fbErr(err))}
+    return;
+  }
+  if(a==='reset'){const mail=((document.getElementById('amMail')||{}).value||'').trim();if(!mail)return accMsg('Scrivi la tua email qui sopra, poi premi di nuovo.');
+    try{await FBX.auth.sendPasswordResetEmail(mail);accMsg('Ti ho inviato un’email per reimpostare la password.')}catch(err){accMsg(fbErr(err))}}
+}
 async function afCall(action,data,keep,ms,qs){
+  if(FBX.on)return fbCall(action,data);
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);
   try{
     const get=data===undefined;
@@ -3337,18 +3442,19 @@ async function afCall(action,data,keep,ms,qs){
 }
 function accBtn(){
   if(!AFA.ok)return'';
-  if(AFA.user)return`<button class="btn sm" data-act="acct">☁ Account: ${AFA.user.replace(/[^a-z0-9_]/g,'')}</button>`;
-  return'<button class="btn sm" data-act="acct">☁ Accedi per salvare online</button>';
+  if(AFA.user)return`<button class="btn sm" data-act="acct">☁ ${String(AFA.user).replace(/[&<>"']/g,'')}</button>`;
+  return'<button class="btn sm" data-act="acct">☁ Accedi o registrati per salvare online</button>';
 }
 function accTitle(){if(UI.scr==='title')title()}
 function accAdopt(d){try{localStorage.setItem(SAVE,d.save)}catch(e){}AFA.rev=d.rev;AFA.last=d.save;AFA.dirty=false;accSetMeta({u:AFA.user,rev:d.rev,dirty:false})}
 async function accInit(){
   if(!/^https?:$/.test(location.protocol))return;
+  if(FBX.on)AFA.ok=true;
   let me;try{me=await afCall('me',undefined,false,4000)}catch(e){return}
   AFA.ok=true;AFA.canReg=!!me.canRegister;
   if(me.user){AFA.user=me.user;AFA.syncing=true;accTitle();try{await accPull()}catch(e){}AFA.syncing=false}
   accTitle();
-  if(AFA.user)shInit();
+  if(AFA.user&&!FBX.on)shInit();
 }
 async function accPull(){
   let d;try{d=await afCall('load')}catch(e){if(e.status===401)AFA.user=null;return}
@@ -3384,7 +3490,7 @@ async function accPush(force,keep){
       else{AFA.paused=true;fsToast('Salvataggio online sospeso: ricarica la pagina per riprendere.')}
       return;
     }
-    if(e.status===401){AFA.user=null;fsToast('Sessione scaduta: accedi di nuovo dalla pagina Account.')}
+    if(e.status===401){AFA.user=null;fsToast('Sessione scaduta: accedi di nuovo.')}
     else retry=30000;
   }
   AFA.busy=false;
@@ -3479,6 +3585,7 @@ function shPollStart(){
   clearInterval(SH.poll);shFeed();
   SH.poll=setInterval(()=>{if(!(F&&F.docked)){clearInterval(SH.poll);return}if(UI.dTab==='bbs'){shFeed();if(SH.tab==='board')shBoard(SH.by)}else if(UI.dTab==='mkt'||UI.dTab==='bty')shFetchMarket(F.sys)},15000);
 }
+document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('#acctModal')){e.stopPropagation();if(e.key==='Escape')accModal(false);return}},true);
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='chatIn'){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();shChat()}}},true);
 document.addEventListener('keyup',e=>{if(e.target&&e.target.id==='chatIn')e.stopPropagation()},true);
 

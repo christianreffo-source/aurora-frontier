@@ -31,6 +31,14 @@ Autore: Chris. Rispondi in italiano, in modo conciso. Gioca su PC Linux Mint (NV
 ## Grafica attuale (stile "Aurora", completato)
 Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulose con polvere, stelle scintillanti, corona solare. Cel-shading globale patchando `THREE.ShaderLib.standard` (bande di luce + rim teal/viola). Contorni a inchiostro `inkify()`/`INK_MAT` (inverted hull, spenti in qualità Bassa) su navi, stazione, ghost multiplayer e rocce. Pianeti `PLANET_F` con luce a bande, luci città, tramonto. FinalShader: ACES + split toning viola/caldo + vignetta viola. Effetti: `boom` + onda d'urto + detriti, bolla scudo, tunnel `WARP`, luci di navigazione. HUD: font Orbitron/Exo 2 in base64, pannelli vetro con bordo gradiente aurora, bottoni smussati, barre a segmenti, aurora CSS nel menu. In qualità Bassa: niente contorni, un solo nastro di aurora.
 
+## Account e salvataggi online (Firebase)
+- Progetto Firebase `aurora-frontier-50bb9` (account Google di Chris, piano Spark gratuito). Config in `FB_CFG` dentro `game/index.html` (non è segreta).
+- Auth: Email/password + Google. Domini autorizzati: localhost, christianreffo-source.github.io.
+- Firestore (eur3): documento `saves/{uid}` con campi `g` (salvataggio JSON come stringa, <400 KB), `rev`, `t`, `v`, `name`. Regole: ogni utente legge/scrive solo il proprio documento, tutto il resto chiuso.
+- Nel gioco: `FBX` + `fbCall()` sostituiscono `api.php` per le azioni me/load/save (stessa interfaccia di `afCall`, quindi accPull/accPush invariati). Finestra account interna: `accModal()`. Universo condiviso e tempo reale non ancora portati su Firebase (prossimo passo: Realtime Database per presenza e posizioni).
+- SDK Firebase compat 11.10.0 da gstatic (copie in `lib/`, incorporate da `build_solo.py`).
+- kungfulainate.it verrà dismesso: `server/` e `ws/` restano solo come riferimento.
+
 ## GitHub
 - Repo: https://github.com/christianreffo-source/aurora-frontier (ramo `main`).
 - GitHub Pages dalla cartella `/docs` → https://christianreffo-source.github.io/aurora-frontier/ (solo giocatore singolo, salvataggio nel browser).
