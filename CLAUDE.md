@@ -31,6 +31,12 @@ Autore: Chris. Rispondi in italiano, in modo conciso. Gioca su PC Linux Mint (NV
 ## Grafica attuale (stile "Aurora", completato)
 Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulose con polvere, stelle scintillanti, corona solare. Cel-shading globale patchando `THREE.ShaderLib.standard` (bande di luce + rim teal/viola). Contorni a inchiostro `inkify()`/`INK_MAT` (inverted hull, spenti in qualità Bassa) su navi, stazione, ghost multiplayer e rocce. Pianeti `PLANET_F` con luce a bande, luci città, tramonto. FinalShader: ACES + split toning viola/caldo + vignetta viola. Effetti: `boom` + onda d'urto + detriti, bolla scudo, tunnel `WARP`, luci di navigazione. HUD: font Orbitron/Exo 2 in base64, pannelli vetro con bordo gradiente aurora, bottoni smussati, barre a segmenti, aurora CSS nel menu. In qualità Bassa: niente contorni, un solo nastro di aurora.
 
+## Navi
+- Giocatore: 10 modelli (`SHIPS` + `build*`), la Meridian è il riferimento di stile. Kit dettagli condiviso: `kNac` (gondola), `kCockpit`, `kWin`, `kTurret`, `kAnt`, `kRCS`, `kRadiator`, `kGreeble`, materiali `MAT.k*` creati da `KM()`. Helper `pz()`/`finZ()` per scrivere le sagome in coordinate z reali (prua verso -z).
+- Cantiere: pulsante 👁 (`ACT.pview`, `UI.pv`) mostra in 3D una nave non posseduta.
+- Nemici: `ENEMY_VAR` sceglie a caso tra Dart/Vipera/Vespa (scout) e Raider/Bruto/Mietitore (raider); `buildFlagship` per il boss. Kit nemici `eNac`, `eGun`, `eSpike`.
+- Niente texture a griglia sui materiali scuri (`MAT.dark`, `MAT.eDark`): stonava.
+
 ## Audio
 - Grafo in `audioGraph()`: compressore master, riverbero a convoluzione (IR generata 5 s), delay ping-pong stereo sincronizzato al tempo, bus `AU.mus` e `AU.fx`.
 - Musica adattiva (`MUS`, `MOODS`, `PROGS`, `musicBar`): umori menu / explore / combat / dock scelti in `musicUpdate`; strati pad, coro, basso, arpeggio, lead melodico generativo, campane FM, batteria (cassa, rullante, hi-hat, taiko), stab, riser. Cambi di tonalità e progressione ogni 8/16 battute. Qualità Bassa = meno voci.
