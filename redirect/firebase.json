@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "site": "aurorafrontier",
+    "public": "public",
+    "redirects": [
+      { "source": "**", "destination": "https://christianreffo-source.github.io/aurora-frontier/", "type": 302 }
+    ]
+  }
+}
