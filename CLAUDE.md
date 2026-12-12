@@ -39,6 +39,11 @@ Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulos
 ## Interfaccia
 - Tema "bianco" (blocco CSS `stile Aurora "bianco"`): argento/ghiaccio, bottoni primari bianchi con testo scuro, tocchi di verde acqua; niente fucsia.
 
+## Governi e pericolo dei sistemi
+- `GOV` (11 tipi: Federazione pacifica, Repubblica, Protettorato aziendale, Teocrazia, Avamposto di frontiera, Dittatura con ribelli, Guerra civile, Anarchia, Zona in quarantena, Covo di pirati, Spazio selvaggio), scelti in modo deterministico da `sysGov(s)` con pesi per fazione `GOVW` (stream `ihash(...,31)`, non tocca il salvataggio). Alba = Repubblica.
+- `sysDanger` = fazione + distanza + reputazione Kharn + `gov.d`; `dangerLv` 0..5 mostrato con pallini (`govLine`) su mappa, scheda Galassia, HUD, attracco e avviso all'arrivo.
+- Effetti: `pol` (probabilità e rapidità della polizia, 0 = nessuna), `strict` (contrabbando vietato anche fuori Lega/Velari, multe ×1,6), `black` (niente merci illegali), `rebels` → `spawnRebelBattle` (polizia del regime contro ribelli, +55 cr e reputazione), `swarm` → `spawnSwarm` (Vespe-drone, +25 cr l'una, +120 a sciame finito), `boss` → signore dei pirati nei covi (+600 cr). Frequenza incontri più alta nei sistemi pericolosi.
+
 ## Navi
 - Giocatore: 10 modelli (`SHIPS` + `build*`), la Meridian è il riferimento di stile. Kit dettagli condiviso: `kNac` (gondola), `kCockpit`, `kWin`, `kTurret`, `kAnt`, `kRCS`, `kRadiator`, `kGreeble`, materiali `MAT.k*` creati da `KM()`. Helper `pz()`/`finZ()` per scrivere le sagome in coordinate z reali (prua verso -z).
 - Cantiere: pulsante 👁 (`ACT.pview`, `UI.pv`) mostra in 3D una nave non posseduta.

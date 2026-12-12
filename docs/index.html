@@ -5203,6 +5203,7 @@ function finishSys(s,home){
     if(s.belt)w.mine+=3;
     if(s.planets.some(p=>p.type===0))w.agri+=3;
     if(s.fac==='kharn')w.covo=6;
+    if(sysGov(s)===GOV.covo)w.covo+=6;
     if(s.fac==='none'){w.mine+=3;w.hub=0;w.agri=0;w.ind=0}
     if(s.fac==='lega'){w.hub+=2;w.ind+=1}
     if(home){w.agri=w.ind=w.mine=w.covo=0;w.hub=1}
@@ -6446,7 +6447,7 @@ function makeEnemyShip(kind){
   const g=new THREE.Group(),m=new THREE.Group();g.add(m);
   if(CUS.enemy)m.add(normModel('enemy',10));
   else if(kind==='cop'){buildPolice(m)}
-  else if(boss)buildFlagship(m);else{const L=ENEMY_VAR[kind]||ENEMY_VAR.scout;L[(Math.random()*L.length)|0](m)}
+  else if(boss)buildFlagship(m);else{const L=ENEMY_VAR[kind]||ENEMY_VAR.scout;(ENEMY_FORCE||L[(Math.random()*L.length)|0])(m)}
   m.scale.setScalar(kind==='cop'?1.15:sc);return g;
 }
 function makeStation(){
@@ -6854,7 +6855,7 @@ const STN_T={
 const capCargo=()=>SD().cargo+10*(G.up.cargo||0)+(fitHas('hold')?15:0);
 const cargoUsed=()=>{let n=0;for(const k in G.cargo)n+=G.cargo[k].n;return n};
 const hasIllegal=()=>GOODS.some((g,i)=>g.ill&&G.cargo[i]&&G.cargo[i].n>0);
-const illegalHere=(sys,gi)=>!!GOODS[gi].ill&&(sys.fac==='lega'||sys.fac==='velari');
+const illegalHere=(sys,gi)=>!!GOODS[gi].ill&&!sysGov(sys).black&&(sys.fac==='lega'||sys.fac==='velari'||!!sysGov(sys).strict);
 function marketMult(sys,gi){
   const T=STN_T[sys.station.type],R=mulberry(ihash(GC.seed,sys.cx,sys.cy,20+gi))();
   if(T.prod.includes(gi))return .5+R*.2;
@@ -6895,7 +6896,34 @@ function addLoot(gi,q){
   q=Math.min(q,capCargo()-cargoUsed());if(q<=0)return 0;
   const c=G.cargo[gi]||(G.cargo[gi]={n:0,cost:0});c.n+=q;return q;
 }
-const sysDanger=sys=>({lega:.12,velari:.2,indip:.3,none:.45,kharn:.65}[sys.fac]||.3)+Math.min(.15,Math.hypot(sys.x,sys.y,sys.z)*.012)+(sys.fac==='kharn'?clamp(-repOf('kharn'),0,15)*.02:0);
+/* ---- governi dei sistemi e livello di pericolo ---- */
+const GOV={
+ fed:{n:'Federazione pacifica',ic:'🕊',c:'#9fe6c8',d:-.2,pol:1.6,desc:'Mondi in pace e pattuglie ovunque: i pirati si vedono di rado e la polizia arriva in fretta.'},
+ rep:{n:'Repubblica',ic:'🏛',c:'#a9c9ef',d:-.12,pol:1.3,desc:'Governo eletto, polizia efficiente, commercio regolare.'},
+ corp:{n:'Protettorato aziendale',ic:'⚙',c:'#d8d2b0',d:-.03,pol:1,desc:'Un consorzio minerario controlla il sistema: la sua sicurezza privata protegge i convogli, non te.'},
+ teo:{n:'Teocrazia',ic:'✦',c:'#e8d9a8',d:.02,pol:1,strict:1,desc:'Leggi severe: controlli frequenti, il contrabbando è vietato e le multe sono pesanti.'},
+ front:{n:'Avamposto di frontiera',ic:'⛺',c:'#ffd08a',d:.08,pol:.55,desc:'Coloni isolati ai margini: gli aiuti arrivano tardi, se arrivano.'},
+ ditt:{n:'Dittatura con ribelli',ic:'⚑',c:'#ff9a7a',d:.12,pol:1,strict:1,rebels:.32,desc:'Il regime governa col pugno di ferro e i ribelli attaccano le sue pattuglie. Aiutare il regime conviene, ma non tutti la pensano così.'},
+ civil:{n:'Guerra civile',ic:'⚔',c:'#ff7a6e',d:.22,pol:.5,rebels:.6,desc:'Due fazioni si contendono il sistema: battaglie frequenti tra navi governative e insorti.'},
+ anarc:{n:'Anarchia',ic:'☠',c:'#ffb070',d:.18,pol:0,black:1,desc:'Nessuna legge: niente polizia, contrabbando libero, pirati ovunque.'},
+ quar:{n:'Zona in quarantena',ic:'☣',c:'#c8ff8a',d:.1,pol:.4,swarm:.5,desc:'Un esperimento fallito ha liberato sciami di droni impazziti che attaccano qualunque nave.'},
+ covo:{n:'Covo di pirati',ic:'🏴',c:'#ff5a5f',d:.28,pol:0,black:1,boss:.14,desc:'Roccaforte dei Corsari: gruppi numerosi e, a volte, il loro signore in persona.'},
+ wild:{n:'Spazio selvaggio',ic:'·',c:'#9aa8bd',d:0,pol:0,desc:'Nessun governo: solo predoni, cercatori e rottami.'}
+};
+const GOVW={lega:{fed:4,rep:6,corp:3,teo:1,front:2,ditt:1,quar:1},velari:{fed:5,rep:3,teo:3,corp:1,front:1,quar:1},indip:{rep:3,corp:3,front:4,ditt:3,civil:2,anarc:1,quar:1},kharn:{covo:4,anarc:2,ditt:3,civil:2},none:{wild:9,quar:1,anarc:1}};
+function sysGov(s){
+  if(!s)return GOV.wild;
+  if(s.gov)return GOV[s.gov];
+  if(s.id==='0,0'){s.gov='rep';return GOV.rep}
+  const w=GOVW[s.fac]||GOVW.none,R=mulberry(ihash(GC.seed,s.cx,s.cy,31));
+  let q=R()*Object.values(w).reduce((a,b)=>a+b,0),g='wild';for(const k in w){q-=w[k];if(q<=0){g=k;break}}
+  s.gov=g;return GOV[g];
+}
+const dangerLv=s=>clamp(Math.round((sysDanger(s)-.05)/.8*5),0,5);
+const DCOL=['#9fe6c8','#c6e6a0','#ffd08a','#ffb070','#ff8a6e','#ff5a5f'];
+function dangerDots(s){const l=dangerLv(s);return`<span style="color:${DCOL[l]};letter-spacing:1px">${'●'.repeat(l)}${'○'.repeat(5-l)}</span>`}
+function govLine(s){const g=sysGov(s);return`<span style="color:${g.c}">${g.ic} ${g.n}</span> · Pericolo ${dangerDots(s)}`}
+const sysDanger=sys=>clamp(({lega:.12,velari:.2,indip:.3,none:.45,kharn:.65}[sys.fac]||.3)+Math.min(.15,Math.hypot(sys.x,sys.y,sys.z)*.012)+(sys.fac==='kharn'?clamp(-repOf('kharn'),0,15)*.02:0)+sysGov(sys).d,.03,.95);
 
 /* =====================================================================
    NAVI ALLEATE, PIRATI, POLIZIA E MERCANTILI
@@ -6968,17 +6996,40 @@ function updAllies(dt){
 }
 
 function spawnPirates(d,amb){
-  const n=clamp(1+Math.floor(Math.random()*(1+d*3.2)),1,4),base=P.obj.position;
+  const gv=sysGov(F.sys),n=clamp(1+Math.floor(Math.random()*(1+d*3.2))+(gv===GOV.covo||gv===GOV.anarc?1:0),1,gv===GOV.covo?5:4),base=P.obj.position;
   const c=new THREE.Vector3(rnd(-1,1),rnd(-.25,.25),rnd(-1,1)).normalize().multiplyScalar(rnd(1000,1500)).add(base);
   for(let i=0;i<n;i++){
     const e=spawnEnemy(i===0||Math.random()>d?'scout':'raider',false,c.clone().add(_v.set(rnd(-90,90),rnd(-40,40),rnd(-90,90))));
     e.tgt='player';e.pirate=true;
   }
+  if(gv.boss&&Math.random()<gv.boss&&!F.enemies.some(e=>e.lord)){
+    const b=spawnEnemy('boss',false,c.clone().add(_v.set(rnd(-150,150),rnd(-40,40),rnd(-150,150))));b.hp=b.max=600;b.tgt='player';b.pirate=true;b.lord=true;
+    msg('IL SIGNORE DEI PIRATI È QUI!',3200);sfx.hit();F.lastEn=F.t;return;
+  }
   msg('CONTATTI OSTILI: PIRATI!',2400);sfx.hit();F.lastEn=F.t;
   const f=F.sys.fac;
-  if(f==='lega'||f==='velari'||(f==='indip'&&Math.random()<.4))F.policeT=rnd(6,9);
+  if(gv.pol>0&&Math.random()<Math.min(1,gv.pol*.75))F.policeT=rnd(6,9)/Math.max(.5,gv.pol);
+}
+let ENEMY_FORCE=null;
+function spawnRebelBattle(gv){
+  const base=P.obj.position,dir=new THREE.Vector3(rnd(-1,1),rnd(-.15,.15),rnd(-1,1)).normalize(),c=dir.clone().multiplyScalar(rnd(900,1300)).add(base);
+  const nP=1+(Math.random()<.5?1:0),nR=2+(Math.random()<gv.rebels?1:0),pols=[];
+  for(let i=0;i<nP;i++){const a=spawnAlly('police',c.clone().add(_v.set(rnd(-150,150),rnd(-40,40),rnd(-150,150))),base);pols.push(a)}
+  for(let i=0;i<nR;i++){
+    const e=spawnEnemy(Math.random()<.4?'raider':'scout',false,c.clone().addScaledVector(dir,rnd(250,420)).add(_v.set(rnd(-120,120),rnd(-40,40),rnd(-120,120))));
+    e.pirate=true;e.rebel=true;e.tgt='player';if(pols.length)e.focus=pols[i%pols.length];
+  }
+  msg(gv===GOV.civil?'BATTAGLIA IN CORSO: GUERRA CIVILE':'SCONTRO TRA REGIME E RIBELLI',2800);sfx.hit();F.lastEn=F.t;
+}
+function spawnSwarm(){
+  const base=P.obj.position,c=new THREE.Vector3(rnd(-1,1),rnd(-.25,.25),rnd(-1,1)).normalize().multiplyScalar(rnd(1000,1400)).add(base);
+  const n=4+Math.floor(Math.random()*3);ENEMY_FORCE=buildVespa;
+  try{for(let i=0;i<n;i++){const e=spawnEnemy('scout',false,c.clone().add(_v.set(rnd(-120,120),rnd(-50,50),rnd(-120,120))));e.hp=e.max=28;e.speed*=1.3;e.dmg=3;e.r=4.5;e.tgt='player';e.pirate=true;e.drone=true;e.obj.scale.setScalar(.75)}}
+  finally{ENEMY_FORCE=null}
+  msg('SCIAME DI DRONI IN AVVICINAMENTO',2600);sfx.hit();F.lastEn=F.t;
 }
 function callPolice(){
+  if(!sysGov(F.sys).pol){msg('NESSUNA POLIZIA IN QUESTO SISTEMA',2200);return}
   if(wanted(F.sys)){msg('LA POLIZIA NON TI AIUTERÀ: SEI RICERCATO',2400);return}
   const n=1+(F.enemies.length>2?1:0),base=P.obj.position;
   let from=F.station&&F.station.obj.position.distanceTo(base)<3500?F.station.obj.position:null;
@@ -6999,13 +7050,13 @@ function spawnAmbush(d){
   }
   F.ambush={m,done:false,reward:Math.round(rnd(90,170))};F.lastEn=F.t;
   msg('SEGNALE DI EMERGENZA: MERCANTILE ATTACCATO',2800);sfx.hit();
-  const f=F.sys.fac;if(f==='lega'||f==='velari')F.policeT=rnd(7,11);
+  const gv=sysGov(F.sys);if(gv.pol>=1||Math.random()<gv.pol)F.policeT=rnd(7,11)/Math.max(.5,gv.pol);
 }
 function spawnTraffic(sys){
   if(wanted(sys)){spawnCops(1);return}
   const base=P.obj.position,dir=new THREE.Vector3(rnd(-1,1),rnd(-.15,.15),rnd(-1,1)).normalize();
   const pos=dir.clone().multiplyScalar(rnd(1300,2000)).add(base);
-  const lw=sys.fac==='lega'||sys.fac==='velari';
+  const lw=sysGov(sys).pol>=1||(sysGov(sys).pol>0&&(sys.fac==='lega'||sys.fac==='velari'));
   if(lw&&Math.random()<.5){
     const a=spawnAlly('police',pos,base);a.leave=true;
     if(hasIllegal()){a.inspect=true;a.leave=false;msg('LA POLIZIA RICHIEDE UN CONTROLLO',2600)}
@@ -7018,11 +7069,14 @@ function spawnTraffic(sys){
 function confiscate(){
   let val=0,txt=[];
   GOODS.forEach((g,i)=>{if(g.ill&&G.cargo[i]&&G.cargo[i].n>0){val+=G.cargo[i].n*g.base;txt.push(G.cargo[i].n+' '+g.n.toLowerCase());delete G.cargo[i]}});
-  const fine=Math.min(G.cr,Math.round(60+val*.35));G.cr-=fine;addRep(F.sys.fac,-3);
+  const fine=Math.min(G.cr,Math.round((60+val*.35)*(sysGov(F.sys).strict?1.6:1)));G.cr-=fine;addRep(F.sys.fac,-3);
   msg(`CONTRABBANDO SEQUESTRATO  ·  multa ${fine} cr`,3200);
   glog(`Controllo di polizia: sequestrato ${txt.join(', ')}; multa di ${fine} crediti.`);save();
 }
 function onPirateKilled(e){
+  if(e.rebel){const b=55;G.cr+=b;addRep(F.sys.fac,1);msg(`${sysGov(F.sys)===GOV.civil?'INSORTO':'RIBELLE'} ABBATTUTO  +${b} cr`,1800);save();return}
+  if(e.drone){const b=25;G.cr+=b;msg(`DRONE DISTRUTTO  +${b} cr`,1200);if(!F.enemies.some(x=>x.drone)){G.cr+=120;msg('SCIAME ELIMINATO  +120 cr',2600);glog('Hai distrutto uno sciame di droni: +120 crediti.')}save();return}
+  if(e.lord){G.cr+=600;addRep('kharn',-4);addRep('lega',3);addRep('velari',3);msg('SIGNORE DEI PIRATI ABBATTUTO  +600 cr',3600);glog(`Hai abbattuto il signore dei pirati di ${F.sys.name}: +600 crediti.`);save();return}
   const b=e.kind==='raider'?80:45;G.cr+=b;
   const f=F.sys.fac;addRep('lega',1);addRep('velari',1);addRep('kharn',-1);
   let extra='';
@@ -7046,9 +7100,12 @@ function encounterTick(dt){
   if(f.bountyT>0){f.bountyT-=dt;if(f.bountyT<=0&&!f.jump&&f.bq&&!f.bq.done)spawnBountyTarget(f.bq)}
   f.encT-=dt;
   if(f.encT>0)return;
-  f.encT=rnd(55,100);
+  const gv=sysGov(sys);
+  f.encT=rnd(55,100)*(1.2-sysDanger(sys)*.55);
   if(f.enemies.length||f.jump)return;
   const d=sysDanger(sys)*(f.first?1.25:1),r=Math.random();f.first=false;
+  if(gv.rebels&&Math.random()<gv.rebels){spawnRebelBattle(gv);return}
+  if(gv.swarm&&Math.random()<gv.swarm){spawnSwarm();return}
   if(wanted(sys)&&Math.random()<.7){spawnCops(1+(repOf(sys.fac)<=-14?1:0)+(Math.random()<.4?1:0));return}
   if(r<d){if(sys.fac==='kharn'&&repOf('kharn')>=6){if(!f.passMsg){f.passMsg=1;msg('I CORSARI TI RICONOSCONO E TI LASCIANO PASSARE',3000)}}else spawnPirates(d)}
   else if(r<d+.2)spawnAmbush(d);
@@ -7191,6 +7248,7 @@ function startExplore(id,run){
   F={si:-1,S,mods:{en:0,rw:0,sh:1,stn:0},explore:true,sys,t:0,state:'play',endT:0,enemies:[],allies:[],bolts:[],torps:[],fx:[],rocks:[],beacons:[],station:null,kills:0,planet:null,planets:[],spawnT:8,left:0,boss:null,warnT:-9,spawned:0,scanTxt:'',lim,jump:null,sm:2.4,prog:{},canDock:false,scoopT:0,encT:rnd(5,12),policeT:0,lastEn:-99,ambush:null,scanned:false,polScan:0,first:true};
   F.planets=buildScenery(D);F.planet=F.planets[0];
   bountyInit();
+  {const gv=sysGov(sys),dl=dangerLv(sys);setTimeout(()=>{if(F&&F.sys===sys&&F.state==='play')msg(`${gv.ic} ${gv.n.toUpperCase()} · PERICOLO ${dl}/5`,3200)},3600)}
   const sp=new THREE.Vector3();
   for(let t=0;t<60;t++){
     sp.set(rnd(-1,1),rnd(-.08,.08),rnd(-1,1)).normalize().multiplyScalar(rnd(700,1500));
@@ -7336,7 +7394,7 @@ function renderDock(){
       <div class="mkb"><button class="btn sm ${il?'dis':''}" data-act="buy" data-i="${i}" data-q="1">+1</button><button class="btn sm ${il?'dis':''}" data-act="buy" data-i="${i}" data-q="5">+5</button><button class="btn sm ${c&&!il?'':'dis'}" data-act="sell" data-i="${i}" data-q="1">−1</button><button class="btn sm ${c&&!il?'pri':'dis'}" data-act="sell" data-i="${i}" data-q="999">Tutto</button></div></div>`;
     }).join('')+'</div>';
   }
-  show(`<div class="top"><div><b>${T.n.toUpperCase()}</b><small>${s.name} · ${s.fac==='none'?'Avamposto automatico':FAC[s.fac].n}</small></div>
+  show(`<div class="top"><div><b>${T.n.toUpperCase()}</b><small>${s.name} · ${s.fac==='none'?'Avamposto automatico':FAC[s.fac].n} · ${sysGov(s).ic} ${sysGov(s).n}</small></div>
     <div class="stats"><span>⚡ ${G.cr}</span><span>⛽ ${G.gal.fuel.toFixed(1)}/${maxFuel()}</span><span>📦 ${cargoUsed()}/${capCargo()}</span></div></div>
     <div class="tabs"><button class="${tab==='svc'?'on':''}" data-act="dtab" data-t="svc">Servizi</button><button class="${tab==='mkt'?'on':''}" data-act="dtab" data-t="mkt">Mercato</button><button class="${tab==='bty'?'on':''}" data-act="dtab" data-t="bty">Taglie</button>${shOn()?`<button class="${tab==='bbs'?'on':''}" data-act="dtab" data-t="bbs">Bacheca</button>`:''}</div>
     ${body}
@@ -7389,7 +7447,7 @@ function drawMap(now){
     const grd=c.createRadialGradient(px,py,0,px,py,rad*3);grd.addColorStop(0,gcss(s.star.hex));grd.addColorStop(1,'rgba(0,0,0,0)');
     c.fillStyle=grd;c.globalAlpha*=.55;c.beginPath();c.arc(px,py,rad*3,0,6.283);c.fill();c.globalAlpha=reach||s===cur?1:.5;
     c.fillStyle=gcss(s.star.hex);c.beginPath();c.arc(px,py,rad,0,6.283);c.fill();
-    if(vis){c.strokeStyle=FAC[s.fac].c;c.lineWidth=1.5;c.beginPath();c.arc(px,py,rad+3.5,0,6.283);c.stroke();c.lineWidth=1}
+    if(vis){c.strokeStyle=FAC[s.fac].c;c.lineWidth=1.5;c.beginPath();c.arc(px,py,rad+3.5,0,6.283);c.stroke();c.lineWidth=1;const dl=dangerLv(s);if(dl>=3){c.fillStyle=DCOL[dl];c.beginPath();c.arc(px+rad+5,py-rad-5,2.6,0,6.283);c.fill()}}
     if(s===cur){const pu=1+Math.sin(now*.004)*.15;c.strokeStyle='#ffffff';c.lineWidth=2;c.beginPath();c.arc(px,py,(rad+8)*pu,0,6.283);c.stroke();c.lineWidth=1}
     if(bset.has(id)){const pu=1+Math.sin(now*.006)*.12;c.strokeStyle='#ffd36a';c.lineWidth=1.6;c.beginPath();c.moveTo(px,py-(rad+11)*pu);c.lineTo(px+(rad+11)*pu,py);c.lineTo(px,py+(rad+11)*pu);c.lineTo(px-(rad+11)*pu,py);c.closePath();c.stroke();c.lineWidth=1}
     if(id===GM.sel){c.strokeStyle='#fff';c.beginPath();c.arc(px,py,rad+7,0,6.283);c.stroke()}
@@ -7403,7 +7461,7 @@ function mapInfo(){
   GM.fuel.textContent=`⛽ ${G.gal.fuel.toFixed(1)} / ${maxFuel()} al · raggio ${rg} al`;
   let h='';
   if(!GM.sel){
-    h=`<b>${cur.name}</b><small>${cur.star.n} · ${FAC[cur.fac].n}</small><p>Tocca un sistema sulla mappa per selezionarlo. Trascina per spostarti, rotella o + / − per lo zoom.</p>`;
+    h=`<b>${cur.name}</b><small>${cur.star.n} · ${FAC[cur.fac].n}</small><p style="margin:4px 0">${govLine(cur)}</p><p>Tocca un sistema sulla mappa per selezionarlo. Trascina per spostarti, rotella o + / − per lo zoom.</p>`;
   }else{
     const s=sysById(GM.sel),dd=gdist(cur,s),vis=!!G.gal.visited[s.id];
     let why='';
@@ -7412,6 +7470,7 @@ function mapInfo(){
     else if(dd>G.gal.fuel+1e-6)why=`Servono ${dd.toFixed(1)} al di carburante`;
     const ok=!why;
     h=`<b>${s.name}</b><small>${s.star.n} (${s.star.k}) · ${vis?FAC[s.fac].n:'dominio sconosciuto'}</small>
+    ${vis?`<p style="margin:4px 0">${govLine(s)}</p><p style="margin:0 0 4px;font-size:12px;color:var(--mut)">${sysGov(s).desc}</p>`:''}
     <p>Distanza ${dd.toFixed(1)} al · costo ${dd.toFixed(1)} al${vis?`<br>Pianeti: ${s.planets.length}${s.station?' · stazione':''}${s.belt?' · cintura':''}<br>Scansionati: ${s.planets.filter((q,i)=>G.gal.scan[s.id+':'+i]).length}/${s.planets.length}`:'<br>Non ancora visitato'}</p>
     ${bInfo(s)}
     ${GM.note?`<p style="color:var(--amber)">${GM.note}</p>`:''}
@@ -7783,7 +7842,7 @@ function updHUD(dt){
     const sys=F.sys,ns=sys.planets.filter((q,i)=>G.gal.scan[sys.id+':'+i]).length;
     t=`${sys.name} · ${sys.star.n}`;
     const stn=sys.station?` · ${STN_T[sys.station.type].n}`:'';
-    t+=`<small>${F.enemies.length?`⚠ Ostili: ${F.enemies.length}${F.bTarget&&F.enemies.includes(F.bTarget)?' · ⌖ '+F.bTarget.bounty.name.split(' «')[0]:''}${F.allies.some(a=>a.kind==='police')?' · polizia in zona':''}`:(F.scanTxt||`Pianeti scansionati ${ns}/${sys.planets.length} · ${FAC[sys.fac].n}${stn}`)}</small>`;
+    t+=`<small>${F.enemies.length?`⚠ Ostili: ${F.enemies.length}${F.bTarget&&F.enemies.includes(F.bTarget)?' · ⌖ '+F.bTarget.bounty.name.split(' «')[0]:''}${F.allies.some(a=>a.kind==='police')?' · polizia in zona':''}`:(F.scanTxt||`Pianeti scansionati ${ns}/${sys.planets.length} · ${FAC[sys.fac].n} · ${sysGov(sys).ic} ${sysGov(sys).n}${stn}`)}</small>`;
     tgtPos=F.enemies.length?null:(F.tgt||(F.station?F.station.obj.position:null));
   }
   if(!tgtPos&&F.enemies.length){
@@ -7980,6 +8039,7 @@ function renderHub(){
     }else{
       galEnsure();const sy=sysById(G.gal.pos),nv=Object.keys(G.gal.visited).length,nk=Object.keys(G.gal.known).length,ns=Object.keys(G.gal.scan).length;
       body=`<div class="panel"><h2>${sy.name}</h2><div class="sub">${sy.star.n} · ${FAC[sy.fac].n}</div>
+      <p style="margin:6px 0 2px">${govLine(sy)}</p><p style="margin:0 0 6px;font-size:13px;color:var(--mut)">${sysGov(sy).desc}</p>
       <p>Pianeti: ${sy.planets.length}${sy.station?' · stazione orbitale':''}${sy.belt?' · cintura di asteroidi':''}</p>
       <div class="trk"><i style="width:${G.gal.fuel/maxFuel()*100}%"></i></div><small style="color:var(--mut)">Carburante ${G.gal.fuel.toFixed(1)} / ${maxFuel()} al · raggio di salto ${jumpRange()} al</small>
       <p style="margin-top:12px">Sistemi noti ${nk} · visitati ${nv} · pianeti scansionati ${ns} · ${G.gal.ly.toFixed(1)} al percorsi<br>Stiva ${cargoUsed()}/${capCargo()} · Taglie riscosse ${G.gal.bcount||0}</p><p style="margin-top:8px"><b>Reputazione</b><br>${repHTML()}${bountyListHTML()}</p>
