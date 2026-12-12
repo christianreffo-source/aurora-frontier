@@ -31,6 +31,14 @@ Autore: Chris. Rispondi in italiano, in modo conciso. Gioca su PC Linux Mint (NV
 ## Grafica attuale (stile "Aurora", completato)
 Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulose con polvere, stelle scintillanti, corona solare. Cel-shading globale patchando `THREE.ShaderLib.standard` (bande di luce + rim teal/viola). Contorni a inchiostro `inkify()`/`INK_MAT` (inverted hull, spenti in qualità Bassa) su navi, stazione, ghost multiplayer e rocce. Pianeti `PLANET_F` con luce a bande, luci città, tramonto. FinalShader: ACES + split toning viola/caldo + vignetta viola. Effetti: `boom` + onda d'urto + detriti, bolla scudo, tunnel `WARP`, luci di navigazione. HUD: font Orbitron/Exo 2 in base64, pannelli vetro con bordo gradiente aurora, bottoni smussati, barre a segmenti, aurora CSS nel menu. In qualità Bassa: niente contorni, un solo nastro di aurora.
 
+## Prestazioni
+- Telefono/tablet (`TOUCH`): i preset `QUAL` vengono limitati all'avvio (pixel ratio ≤1.5, niente MSAA, ombre ≤1024, nebulose OCT ≤4, meno particelle).
+- Risoluzione dinamica `DRS` + `effPR()`: sotto 45 fps riduce i pixel (fino al 55%), sopra 57 fps per 3 s li ripristina. Poi interviene il vecchio adattamento che scala di un livello sotto 28 fps.
+- Cielo: 3 nastri di aurora solo con OCT>4 (Alto/Ultra su PC), altrimenti 1.
+
+## Interfaccia
+- Tema "bianco" (blocco CSS `stile Aurora "bianco"`): argento/ghiaccio, bottoni primari bianchi con testo scuro, tocchi di verde acqua; niente fucsia.
+
 ## Navi
 - Giocatore: 10 modelli (`SHIPS` + `build*`), la Meridian è il riferimento di stile. Kit dettagli condiviso: `kNac` (gondola), `kCockpit`, `kWin`, `kTurret`, `kAnt`, `kRCS`, `kRadiator`, `kGreeble`, materiali `MAT.k*` creati da `KM()`. Helper `pz()`/`finZ()` per scrivere le sagome in coordinate z reali (prua verso -z).
 - Cantiere: pulsante 👁 (`ACT.pview`, `UI.pv`) mostra in 3D una nave non posseduta.
