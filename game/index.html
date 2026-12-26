@@ -193,6 +193,7 @@ html:not([lang=it]) #bTorp{font-size:10px;letter-spacing:0}
 .langs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:10px}
 .langs button{border:1px solid var(--line);background:rgba(20,28,44,.6);color:var(--txt);border-radius:999px;padding:8px 11px;font:600 13px "Exo 2",system-ui,sans-serif;cursor:pointer}
 .langs button.on{background:#eef4f8;color:#0b1220}
+.priv{display:inline-block;color:var(--mut);font-size:13px;padding:8px 4px;text-decoration:underline}
 #spin{display:none;position:fixed;inset:0 16px 0 0;z-index:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #spin.on{cursor:grabbing}
 #screen.hang #spin{display:block}#screen.hang .wrap{position:relative;z-index:1}
@@ -1021,7 +1022,15 @@ Accesso richiesto¦Sign-in required¦Connexion requise¦Anmeldung erforderlich
 Salvataggio troppo grande¦Save too large¦Sauvegarde trop volumineuse¦Spielstand zu groß
 Funzione non disponibile¦Feature not available¦Fonction indisponible¦Funktion nicht verfügbar
 Server non raggiungibile¦Server unreachable¦Serveur injoignable¦Server nicht erreichbar
-il {}¦on {}¦du {}¦vom {}`/*I18N-END*/,map:null,lc:null,pats:null,cache:new Map(),nodes:new WeakMap(),attrs:new WeakMap(),mo:null,miss:null};
+il {}¦on {}¦du {}¦vom {}
+Informativa sulla privacy¦Privacy policy¦Politique de confidentialité¦Datenschutzerklärung
+Elimina account¦Delete account¦Supprimer le compte¦Konto löschen
+Elimina per sempre¦Delete forever¦Supprimer définitivement¦Endgültig löschen
+Annulla¦Cancel¦Annuler¦Abbrechen
+Vengono cancellati per sempre account, partita, nome pilota, classifica, messaggi in chat e casella privata, anche su questo dispositivo.¦Your account, game, pilot name, leaderboard entry, chat messages and private mailbox will be deleted forever, on this device too.¦Compte, partie, nom de pilote, classement, messages du chat et boîte privée seront effacés définitivement, y compris sur cet appareil.¦Konto, Spielstand, Pilotenname, Rangliste, Chatnachrichten und privates Postfach werden endgültig gelöscht, auch auf diesem Gerät.
+Per registrarti devi avere almeno 14 anni, o l’età prevista nel tuo Paese; altrimenti serve il consenso di un genitore.¦To sign up you must be at least 14, or the age set in your country; otherwise a parent’s consent is required.¦Pour vous inscrire, vous devez avoir au moins 14 ans, ou l’âge prévu dans votre pays ; sinon, l’accord d’un parent est nécessaire.¦Zum Registrieren musst du mindestens 14 Jahre alt sein oder das in deinem Land geltende Alter haben; sonst ist die Zustimmung eines Elternteils nötig.
+Account e dati eliminati.¦Account and data deleted.¦Compte et données supprimés.¦Konto und Daten gelöscht.
+Cancellazione non completata: l’account esiste ancora. Riprova tra poco.¦Deletion not completed: the account still exists. Try again shortly.¦Suppression incomplète : le compte existe encore. Réessayez bientôt.¦Löschung nicht abgeschlossen: Das Konto besteht noch. Versuche es gleich erneut.`/*I18N-END*/,map:null,lc:null,pats:null,cache:new Map(),nodes:new WeakMap(),attrs:new WeakMap(),mo:null,miss:null};
 let LANG='it';
 const _i18n=/\d+(?:[.,]\d+)*/g,_i18t=/[\uE000-\uF8FF]/g,_i18q=s=>s.replace(/’/g,"'").replace(/\s+/g,' ');
 function i18Build(){
@@ -1170,7 +1179,7 @@ const SECT=[
    ===================================================================== */
 let G=null;
 function newGame(){return{run:null,design:0,ships:[0],mods:[],fit:{},accent:0,cr:150,rep:0,morale:70,hull:100,up:{phaser:0,shield:0,hull:0,engine:0,torp:0,tank:0,jump:0,cargo:0},cargo:{},gal:null,done:[false,false,false,false,false],flags:{},log:['Diario di bordo aperto: la N.E. Aurora lascia il Molo Stellare.'],invertY:false,audio:true}}
-function save(){try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}try{accSched()}catch(e){}}
+function save(){if(AFA.gone)return;try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}try{accSched()}catch(e){}}
 function flashSave(){const e=document.getElementById('asv');if(!e)return;e.style.opacity=1;clearTimeout(flashSave.t);flashSave.t=setTimeout(()=>{e.style.opacity=0},1500)}
 /* salvataggio automatico: esplorazione = continuo (ogni 10 s, a ogni arrivo, quando la pagina viene nascosta);
    campagna = a ogni missione (all'avvio e al termine) */
@@ -4495,6 +4504,7 @@ function title(){
       <button class="btn sm" data-act="fs">Schermo intero</button>
       ${accBtn()}
       ${langRow()}
+      ${privLink()}
     </div>
     <div class="help">
       <b>Comandi touch</b> · joystick a sinistra per virare, ▲▼ per l’acceleratore, FUOCO, SILURO e BOOST a destra.<br>
@@ -5020,7 +5030,7 @@ function accModal(open){
   if(!open){if(m)m.remove();return}
   if(!m){m=document.createElement('div');m.id='acctModal';document.body.appendChild(m);
     m.addEventListener('click',accModalClick);m.addEventListener('submit',e=>{e.preventDefault();accModalSubmit()});}
-  AFA.mtab=AFA.mtab||'in';AFA.mmsg='';accModalRender();
+  AFA.mtab=AFA.mtab||'in';AFA.mmsg='';AFA.del=false;accModalRender();
 }
 function accModalRender(){
   const m=document.getElementById('acctModal');if(!m)return;
@@ -5029,7 +5039,8 @@ function accModalRender(){
   if(u){
     h+=`<div class="mcat">ACCOUNT</div><h3 data-nt>☁ ${esc(fbName(u))}</h3><p class="amt" data-nt>${esc(u.email||'')}</p>
       <p class="amt">La partita si salva online da sola: accedendo da un altro dispositivo con lo stesso account ritrovi i tuoi progressi.</p>
-      <div class="amb"><button class="btn sm" data-am="close">Chiudi</button><button class="btn sm" data-am="out">Esci</button></div>`;
+      <div class="amb"><button class="btn sm" data-am="close">Chiudi</button><button class="btn sm" data-am="out">Esci</button></div>
+      ${AFA.del?`<form class="amf" data-del="1"><p class="amt" style="color:#ffb4a8">Vengono cancellati per sempre account, partita, nome pilota, classifica, messaggi in chat e casella privata, anche su questo dispositivo.</p>${fbHasPass()?'<input id="amDel" type="password" placeholder="Password" autocomplete="current-password" required>':''}<button class="btn" type="submit" style="color:#ffb4a8">Elimina per sempre</button><button class="aml" data-am="nodel" type="button">Annulla</button></form>`:'<button class="aml" data-am="del" type="button">Elimina account</button>'} ${privLink()}`;
   }else{
     const reg=AFA.mtab==='up';
     h+=`<div class="mcat">ACCOUNT</div><h3>${reg?'Crea un account':'Accedi'}</h3>
@@ -5040,13 +5051,40 @@ function accModalRender(){
       <button class="btn pri" type="submit">${reg?'Crea account':'Accedi'}</button></form>
       <button class="btn amg" data-am="google" type="button"><b>G</b> Accedi con Google</button>
       ${reg?'':'<button class="aml" data-am="reset" type="button">Password dimenticata?</button>'}
-      <p class="amt">I progressi su questo dispositivo vengono caricati sull'account al primo accesso.</p>`;
+      <p class="amt">I progressi su questo dispositivo vengono caricati sull'account al primo accesso.</p>${reg?'<p class="amt">Per registrarti devi avere almeno 14 anni, o l’età prevista nel tuo Paese; altrimenti serve il consenso di un genitore.</p>':''}${privLink()}`;
   }
   if(AFA.mmsg)h+=`<p class="amm">${esc(AFA.mmsg)}</p>`;
   m.innerHTML=h+'</div>';
 }
+const privLink=()=>`<a class="priv" href="https://christianreffo-source.github.io/aurora-frontier/privacy.html?l=${LANG}" target="_blank" rel="noopener">Informativa sulla privacy</a>`;
+const fbHasPass=()=>!!(FBX.u&&(FBX.u.providerData||[]).some(p=>p.providerId==='password'));
+/* cancellazione completa: prima i dati, per ultimo l'account; se un passo fallisce l'account resta e si può riprovare */
+async function accDelete(){
+  const u=FBX.u,pw=(document.getElementById('amDel')||{}).value||'';if(AFA.deling)return;AFA.deling=true;accMsg('Attendi…');
+  try{
+    if(fbHasPass())await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,pw));
+    else await u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+    AFA.paused=true;clearTimeout(AFA.timer);
+    if(FDB.db){
+      const D=FDB.db,id=u.uid,del=p=>dbWait(D.ref(p).remove());let v,n=0;
+      const claims=(G&&G.gal&&G.gal.bdone||[]).slice();rtOff();SH.ok=false;dbUse();
+      while((v=await dbGet(D.ref('chat').orderByChild('u').equalTo(id).limitToLast(40)))&&n++<200)for(const k in v)await del('chat/'+k);
+      n=0;while((v=await dbGet(D.ref('pm/'+id).limitToLast(80)))&&n++<20)for(const k in v)await del('pm/'+id+'/'+k);
+      v=await dbGet(D.ref('blk/'+id));for(const k in v||{})await del('blk/'+id+'/'+k);
+      for(const b of claims){const i=b.indexOf(':'),k=(i>0&&b.slice(i+1))?'cl/'+b.slice(0,i)+'/'+b.slice(i+1):null,c=k&&await dbGet(D.ref(k));if(c&&c.u===id)await dbWait(D.ref(k).set({u:'x',n:'-',t:TS()}))}
+      for(const p of['bd/','on/','ct/','pil/'])await del(p+id);
+      SH.nick=null;
+    }
+    const sv=FBX.db.collection('saves').doc(u.uid);try{await sv.delete()}catch(e){if(e.code!=='permission-denied')throw e;await sv.set({g:'',rev:0,t:0,v:1,name:''})} // regole senza delete: si svuota
+    await u.delete();
+    for(const k of[SAVE,AF_META,'aurora_pm_read'])try{localStorage.removeItem(k)}catch(e){}
+    AFA.gone=true;AFA.user=null;FBX.u=null;AFA.dirty=false;accModal(false);fsToast('Account e dati eliminati.');setTimeout(()=>location.reload(),2500);
+  }catch(e){AFA.paused=false;accMsg(/^auth\//.test(e.code||'')?fbErr(e):'Cancellazione non completata: l’account esiste ancora. Riprova tra poco.');console.warn('eliminazione',e);if(FBX.u)shInit()}
+  AFA.deling=false;
+}
 function accMsg(t){AFA.mmsg=t;accModalRender()}
 async function accModalSubmit(){
+  if(AFA.del&&FBX.u)return accDelete();
   const g=id=>(document.getElementById(id)||{}).value||'';const mail=g('amMail').trim(),pass=g('amPass');
   accMsg('Attendi…');
   try{
@@ -5058,6 +5096,7 @@ async function accModalClick(e){
   const b=e.target.closest('[data-am]');if(!b)return;const a=b.dataset.am;
   if(a==='close')return accModal(false);
   if(a==='tin'||a==='tup'){AFA.mtab=a==='tup'?'up':'in';AFA.mmsg='';return accModalRender()}
+  if(a==='del'||a==='nodel'){AFA.del=a==='del';AFA.mmsg='';return accModalRender()}
   if(a==='out'){accFlush();if(FDB.db){rtOff();mpChat(false)}await FBX.auth.signOut();return accModal(false)}
   if(a==='google'){
     const pr=new firebase.auth.GoogleAuthProvider();
@@ -5352,7 +5391,7 @@ function nickAsk(cb){
   let m=document.getElementById('acctModal');if(m)m.remove();
   m=document.createElement('div');m.id='acctModal';m.innerHTML=`<div class="card am"><button class="amx" data-n="x">✕</button><div class="mcat">MULTIPLAYER</div><h3>Scegli il tuo nome pilota</h3>
     <p class="amt">È il nome che vedranno gli altri giocatori. Usa un soprannome: da 3 a 16 lettere senza accenti, numeri o spazi.</p>
-    <form class="amf"><input id="nkIn" maxlength="16" placeholder="Nome pilota" autocomplete="off" value="${shEsc(SH.nick||'')}"><button class="btn pri" type="submit">Conferma</button></form><p class="amm" id="nkMsg"></p></div>`;
+    <form class="amf"><input id="nkIn" maxlength="16" placeholder="Nome pilota" autocomplete="off" value="${shEsc(SH.nick||'')}"><button class="btn pri" type="submit">Conferma</button></form><p class="amm" id="nkMsg"></p>${privLink()}</div>`;
   m.addEventListener('click',e=>{if(e.target.closest('[data-n]'))m.remove()});
   m.addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('nkIn').value.trim().replace(/\s+/g,' '),o=t=>{const x=document.getElementById('nkMsg');if(x)x.textContent=t};
     if(!/^[A-Za-z0-9_-][A-Za-z0-9 _-]{1,14}[A-Za-z0-9_-]$/.test(n))return o('Nome non valido: 3-16 lettere senza accenti, numeri o spazi.');

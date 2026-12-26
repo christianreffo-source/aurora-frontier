@@ -58,8 +58,9 @@
     },
     "chat": {
       ".read": "auth != null && query.limitToLast <= 40",
+      ".indexOn": ["u"],
       "$m": {
-        ".write": "auth != null && !data.exists() && newData.exists() && newData.parent().parent().child('ct').child(auth.uid).val() === now",
+        ".write": "auth != null && ((!newData.exists() && data.child('u').val() === auth.uid) || !data.exists() && newData.exists() && newData.parent().parent().child('ct').child(auth.uid).val() === now)",
         ".validate": "newData.hasChildren(['u','n','m','t','k'])",
         "u": { ".validate": "newData.val() === auth.uid" },
         "n": { ".validate": "newData.val() === root.child('pil').child(auth.uid).val()" },
@@ -71,7 +72,7 @@
     },
     "ct": {
       "$u": {
-        ".write": "auth != null && auth.uid === $u && newData.exists() && (!data.exists() || data.val() < now - 1500)",
+        ".write": "auth != null && auth.uid === $u && (!data.exists() || data.val() < now - 1500)",
         ".validate": "newData.val() === now"
       }
     },
@@ -91,10 +92,10 @@
       "$s": {
         ".read": "auth != null",
         "$b": {
-          ".write": "auth != null && !data.exists() && newData.exists() && $s.matches(/^-?[0-9]{1,4},-?[0-9]{1,4}$/) && $b.matches(/^[0-9]{1,12}:[0-9]$/)",
+          ".write": "auth != null && newData.exists() && (!data.exists() || (data.child('u').val() === auth.uid && newData.child('u').val() === 'x')) && $s.matches(/^-?[0-9]{1,4},-?[0-9]{1,4}$/) && $b.matches(/^[0-9]{1,12}:[0-9]$/)",
           ".validate": "newData.hasChildren(['u','n','t'])",
-          "u": { ".validate": "newData.val() === auth.uid" },
-          "n": { ".validate": "newData.val() === root.child('pil').child(auth.uid).val()" },
+          "u": { ".validate": "newData.val() === auth.uid || newData.val() === 'x'" },
+          "n": { ".validate": "newData.parent().child('u').val() === 'x' ? newData.val() === '-' : newData.val() === root.child('pil').child(auth.uid).val()" },
           "t": { ".validate": "newData.val() === now" },
           "$x": { ".validate": false }
         }

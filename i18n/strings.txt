@@ -646,3 +646,11 @@ Salvataggio troppo grande ¦ Save too large ¦ Sauvegarde trop volumineuse ¦ Sp
 Funzione non disponibile ¦ Feature not available ¦ Fonction indisponible ¦ Funktion nicht verfügbar
 Server non raggiungibile ¦ Server unreachable ¦ Serveur injoignable ¦ Server nicht erreichbar
 il {} ¦ on {} ¦ du {} ¦ vom {}
+Informativa sulla privacy ¦ Privacy policy ¦ Politique de confidentialité ¦ Datenschutzerklärung
+Elimina account ¦ Delete account ¦ Supprimer le compte ¦ Konto löschen
+Elimina per sempre ¦ Delete forever ¦ Supprimer définitivement ¦ Endgültig löschen
+Annulla ¦ Cancel ¦ Annuler ¦ Abbrechen
+Vengono cancellati per sempre account, partita, nome pilota, classifica, messaggi in chat e casella privata, anche su questo dispositivo. ¦ Your account, game, pilot name, leaderboard entry, chat messages and private mailbox will be deleted forever, on this device too. ¦ Compte, partie, nom de pilote, classement, messages du chat et boîte privée seront effacés définitivement, y compris sur cet appareil. ¦ Konto, Spielstand, Pilotenname, Rangliste, Chatnachrichten und privates Postfach werden endgültig gelöscht, auch auf diesem Gerät.
+Per registrarti devi avere almeno 14 anni, o l’età prevista nel tuo Paese; altrimenti serve il consenso di un genitore. ¦ To sign up you must be at least 14, or the age set in your country; otherwise a parent’s consent is required. ¦ Pour vous inscrire, vous devez avoir au moins 14 ans, ou l’âge prévu dans votre pays ; sinon, l’accord d’un parent est nécessaire. ¦ Zum Registrieren musst du mindestens 14 Jahre alt sein oder das in deinem Land geltende Alter haben; sonst ist die Zustimmung eines Elternteils nötig.
+Account e dati eliminati. ¦ Account and data deleted. ¦ Compte et données supprimés. ¦ Konto und Daten gelöscht.
+Cancellazione non completata: l’account esiste ancora. Riprova tra poco. ¦ Deletion not completed: the account still exists. Try again shortly. ¦ Suppression incomplète : le compte existe encore. Réessayez bientôt. ¦ Löschung nicht abgeschlossen: Das Konto besteht noch. Versuche es gleich erneut.

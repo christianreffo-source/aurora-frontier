@@ -75,6 +75,10 @@ Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulos
 - Se il database non risponde `SH.ok` resta false e il gioco è solo giocatore singolo.
 - kungfulainate.it verrà dismesso: `server/` e `ws/` restano solo come riferimento.
 
+## Privacy
+- `game/privacy.html` (4 lingue, pubblicata in `docs/privacy.html`) si genera con `python3 tools/privacy_gen.py`. **Se cambiano i dati raccolti o i servizi usati, aggiornarla** (testi e data). Contatto provvisorio = Issues di GitHub: sostituirlo con l'email quando Chris crea il sito; valutare allora nome completo del titolare.
+- `accDelete()` cancella chat, privati, blocchi, taglie (anonimizzate), classifica, nome, salvataggio e account: ogni nuovo nodo con dati personali va aggiunto lì e nelle regole.
+
 ## GitHub
 - Repo: https://github.com/christianreffo-source/aurora-frontier (ramo `main`).
 - GitHub Pages dalla cartella `/docs` → https://christianreffo-source.github.io/aurora-frontier/ (solo giocatore singolo, salvataggio nel browser).
