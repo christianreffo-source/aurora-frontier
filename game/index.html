@@ -179,6 +179,9 @@ html,body{font-family:'Exo 2',system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
  background:radial-gradient(38% 22% at 25% 30%,rgba(62,255,200,.55),transparent 70%),radial-gradient(34% 26% at 70% 22%,rgba(180,107,255,.55),transparent 70%),radial-gradient(30% 20% at 55% 75%,rgba(255,95,210,.35),transparent 70%),radial-gradient(26% 30% at 15% 80%,rgba(127,178,255,.35),transparent 70%);
  animation:aurMove 22s ease-in-out infinite alternate}
 #screen.hang::before{opacity:.18}
+#mpChip{position:fixed;top:calc(104px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:9;font:600 12px "Exo 2",system-ui,sans-serif;color:#bff5e6;background:rgba(8,14,24,.7);border:1px solid rgba(190,220,235,.4);padding:6px 12px;border-radius:999px;cursor:pointer;touch-action:manipulation}
+#mpChat{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;width:min(460px,92vw);max-height:min(300px,70vh);overflow-y:auto;touch-action:pan-y;padding:10px;border-radius:14px;background:rgba(8,12,22,.93);border:1px solid rgba(190,220,235,.35)}
+#mpChat input{flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(2,8,20,.8);color:var(--txt);font-size:16px;font-family:inherit;-webkit-user-select:text;user-select:text}
 #spin{display:none;position:fixed;inset:0 16px 0 0;z-index:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #spin.on{cursor:grabbing}
 #screen.hang #spin{display:block}#screen.hang .wrap{position:relative;z-index:1}
@@ -350,6 +353,7 @@ html,body{font-family:'Exo 2',system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/11.10.0/firebase-database-compat.js"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -3970,11 +3974,12 @@ const ACT={
   },
   audio(){G.audio=!G.audio;save();audioInit();renderHub()},
   inv(){G.invertY=!G.invertY;save();renderHub()},
-  explore(d){audioInit();tryLandscape();if(!G.gal)initGalaxy(d&&d.sh==='0');galEnsure();startExplore(G.gal.pos)},
-  joinsh(){if(!UI.confirmSh){UI.confirmSh=true;renderHub();return}UI.confirmSh=false;initGalaxy();glog('Sei entrato nell\u2019universo condiviso.');save();renderHub()},
+  nick(){const f=()=>renderHub();f.force=true;nickAsk(f)},
+  explore(d){if(FBX.on&&shOn()&&!SH.nick&&((d&&d.sh==='1')||(G.gal&&G.gal.shared))){nickAsk(()=>ACT.explore(d));return}audioInit();tryLandscape();if(!G.gal)initGalaxy(d&&d.sh==='0');galEnsure();startExplore(G.gal.pos)},
+  joinsh(){if(!UI.confirmSh){UI.confirmSh=true;renderHub();return}if(FBX.on&&!SH.nick){nickAsk(()=>ACT.joinsh());return}UI.confirmSh=false;initGalaxy();glog('Sei entrato nell\u2019universo condiviso.');save();renderHub()},
   chat(){shChat()},
   bbsub(d){SH.tab=d.t;if(d.t==='board')shBoard(d.by||SH.by);renderDock()},
-  newgal(){if(!UI.confirmGal){UI.confirmGal=true;renderHub();return}UI.confirmGal=false;initGalaxy();glog('Una nuova galassia è stata generata.');save();renderHub()},
+  newgal(){if(!UI.confirmGal){UI.confirmGal=true;renderHub();return}UI.confirmGal=false;initGalaxy(!G.gal.shared);glog('Una nuova galassia è stata generata.');save();renderHub()},
   drefuel(){const fp=fuelPrice(),fm=Math.max(0,maxFuel()-G.gal.fuel),amt=Math.min(fm,G.cr/fp);if(amt<.05)return;G.cr-=Math.ceil(amt*fp);G.gal.fuel=Math.min(maxFuel(),G.gal.fuel+amt);save();sfx.ok();renderDock()},
   drepair(){const miss=Math.max(0,maxHull()-P.hull),cost=Math.ceil(miss*repairRate());if(!cost||G.cr<cost)return;G.cr-=cost;P.hull=maxHull();G.hull=P.hull;save();sfx.ok();renderDock()},
   undock(){undock()},
@@ -4249,7 +4254,7 @@ const AF_META='aurora_af_meta';
 function accMeta(){try{return JSON.parse(localStorage.getItem(AF_META))||{}}catch(e){return{}}}
 function accSetMeta(m){try{localStorage.setItem(AF_META,JSON.stringify(m))}catch(e){}}
 /* ---- account e salvataggi online con Firebase (Auth + Firestore) ---- */
-const FB_CFG={apiKey:"AIzaSyCLBwynMkDJb6DrKPp4HFjs-JhQtDzQS0I",authDomain:"aurora-frontier-50bb9.firebaseapp.com",projectId:"aurora-frontier-50bb9",storageBucket:"aurora-frontier-50bb9.firebasestorage.app",messagingSenderId:"833579285798",appId:"1:833579285798:web:d5242aeddf2c05f24255e7"};
+const FB_CFG={apiKey:"AIzaSyCLBwynMkDJb6DrKPp4HFjs-JhQtDzQS0I",authDomain:"aurora-frontier-50bb9.firebaseapp.com",projectId:"aurora-frontier-50bb9",databaseURL:"https://aurora-frontier-50bb9-default-rtdb.europe-west1.firebasedatabase.app",storageBucket:"aurora-frontier-50bb9.firebasestorage.app",messagingSenderId:"833579285798",appId:"1:833579285798:web:d5242aeddf2c05f24255e7"};
 const FBX={on:false,auth:null,db:null,ready:null,u:null};
 try{
   if(typeof firebase!=='undefined'&&/^https?:$/.test(location.protocol)){
@@ -4279,9 +4284,11 @@ async function fbCall(action,data){
 async function fbAuthChanged(u){
   const name=fbName(u);
   if(name===AFA.user)return;
+  if(FDB.db)rtOff();SH.ok=false;SH.nick=null;
   clearTimeout(AFA.timer);AFA.user=name;AFA.rev=null;AFA.last='';AFA.dirty=false;AFA.paused=false;
   if(u){AFA.syncing=true;accTitle();try{await accPull()}catch(e){}AFA.syncing=false;fsToast('Accesso effettuato: salvataggio online attivo')}
   accTitle();accModalRender();
+  if(u)shInit();
 }
 /* finestra account dentro il gioco */
 function accModal(open){
@@ -4327,7 +4334,7 @@ async function accModalClick(e){
   const b=e.target.closest('[data-am]');if(!b)return;const a=b.dataset.am;
   if(a==='close')return accModal(false);
   if(a==='tin'||a==='tup'){AFA.mtab=a==='tup'?'up':'in';AFA.mmsg='';return accModalRender()}
-  if(a==='out'){accFlush();await FBX.auth.signOut();return accModal(false)}
+  if(a==='out'){accFlush();if(FDB.db)rtOff();await FBX.auth.signOut();return accModal(false)}
   if(a==='google'){
     const pr=new firebase.auth.GoogleAuthProvider();
     try{await FBX.auth.signInWithPopup(pr)}catch(err){if(err&&err.code==='auth/popup-blocked'){try{await FBX.auth.signInWithRedirect(pr)}catch(e2){accMsg(fbErr(e2))}}else accMsg(fbErr(err))}
@@ -4337,7 +4344,7 @@ async function accModalClick(e){
     try{await FBX.auth.sendPasswordResetEmail(mail);accMsg('Ti ho inviato un’email per reimpostare la password.')}catch(err){accMsg(fbErr(err))}}
 }
 async function afCall(action,data,keep,ms,qs){
-  if(FBX.on)return fbCall(action,data);
+  if(FBX.on)return/^(univ|market|trade|claim|chat|board)$/.test(action)?rtCall(action,data,qs):fbCall(action,data);
   const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);
   try{
     const get=data===undefined;
@@ -4362,7 +4369,7 @@ async function accInit(){
   AFA.ok=true;AFA.canReg=!!me.canRegister;
   if(me.user){AFA.user=me.user;AFA.syncing=true;accTitle();try{await accPull()}catch(e){}AFA.syncing=false}
   accTitle();
-  if(AFA.user&&!FBX.on)shInit();
+  if(AFA.user)shInit();
 }
 async function accPull(){
   let d;try{d=await afCall('load')}catch(e){if(e.status===401)AFA.user=null;return}
@@ -4390,7 +4397,7 @@ async function accPush(force,keep){
   AFA.busy=true;let retry=0;
   try{
     const r=await afCall('save',{save:sv,baseRev:AFA.rev,force:!!force},keep);
-    AFA.rev=r.rev;AFA.last=sv;AFA.dirty=(localStorage.getItem(SAVE)!==sv);accSetMeta({u:AFA.user,rev:r.rev,dirty:AFA.dirty});
+    shStats();AFA.rev=r.rev;AFA.last=sv;AFA.dirty=(localStorage.getItem(SAVE)!==sv);accSetMeta({u:AFA.user,rev:r.rev,dirty:AFA.dirty});
   }catch(e){
     if(e.status===409){
       AFA.busy=false;
@@ -4417,10 +4424,12 @@ const shEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 function shP(sys,gi){const e=SH.mp[sys.id+':'+gi];return e?e.v*Math.pow(.5,Math.max(0,shNow()/1000-e.t)/1200):0}
 function shSetP(sid,gi,v){SH.mp[sid+':'+gi]={v,t:shNow()/1000}}
 async function shInit(){
+  if(FBX.on&&!FDB.db)return;
   try{const r=await afCall('univ');SH.ok=true;SH.rt=!!r.mp;SH.seed=r.seed;SH.off=r.now-Date.now();SH.online=r.online||0}catch(e){}
   if(UI.scr==='hub')renderHub();
 }
 async function shFetchMarket(sys){
+  if(!inShared())return;
   try{
     const r=await afCall('market',undefined,false,6000,'&sys='+encodeURIComponent(sys.id));
     SH.off=r.now-Date.now();SH.online=r.online||SH.online;Object.assign(SH.claims,r.claims||{});
@@ -4447,7 +4456,7 @@ function shClaim(b){
 function shHubLine(){
   if(!shOn())return'';
   if(G.gal.shared&&G.gal.seed!==SH.seed)return`<p style="color:var(--amber);margin-top:10px">Il universo condiviso è stato rinnovato.</p><div class="row"><button class="btn sm pri" data-act="joinsh">${UI.confirmSh?'Sicuro? Azzera la mappa':'Rientra nell’universo condiviso'}</button></div>`;
-  if(G.gal.shared)return`<p style="color:var(--teal);margin-top:10px">🌐 Universo condiviso${SH.online?` · ${SH.online} piloti attivi`:''}</p>`;
+  if(G.gal.shared)return`<p style="color:var(--teal);margin-top:10px">🌐 Universo condiviso${SH.nick?` · sei <b style="display:inline">${shEsc(SH.nick)}</b>`:''}${SH.online?` · ${SH.online} online`:''}</p>${FBX.on?`<div class="row"><button class="btn sm" data-act="nick">${SH.nick?'Cambia nome pilota':'Scegli il nome pilota'}</button></div>`:''}`;
   return`<div class="row"><button class="btn sm" data-act="joinsh">${UI.confirmSh?'Sicuro? Azzera la mappa (tieni crediti e navi)':'🌐 Passa all’universo condiviso'}</button></div>`;
 }
 const shTime=t=>new Date(t*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
@@ -4461,7 +4470,7 @@ function shBoardHTML(){
   const B=SH.board,L={cr:'Crediti',bounty:'Taglie',explored:'Sistemi',jumps:'Salti'};
   const btn=Object.keys(L).map(k=>`<button class="btn sm ${SH.by===k?'pri':''}" data-act="bbsub" data-t="board" data-by="${k}">${L[k]}</button>`).join('');
   let rows='<small style="color:var(--mut)">Carico la classifica…</small>';
-  if(B)rows=`<div style="font-size:13px;margin:6px 0;color:var(--mut)">Sei al ${B.rank}° posto su ${B.total}</div>`+B.top.map((r,i)=>`<div class="mk" style="${r.u===B.me?'background:rgba(56,225,198,.1)':''}"><div class="mkn"><b>${i+1}. ${shEsc(r.u)}</b>${r.shared?' <span class="tagb ok">🌐</span>':''}<small>${r.cr} cr · ${r.bounty} taglie · ${r.explored} sistemi · ${r.jumps} salti · ${r.ships} navi</small></div></div>`).join('');
+  if(B)rows=`<div style="font-size:13px;margin:6px 0;color:var(--mut)">${B.rank?`Sei al ${B.rank}° posto su ${B.total}`:B.top.length?'I primi 20 piloti':'Ancora nessun pilota in classifica.'}</div>`+B.top.map((r,i)=>`<div class="mk" style="${r.me||(B.me&&r.u===B.me)?'background:rgba(56,225,198,.1)':''}"><div class="mkn"><b>${i+1}. ${shEsc(r.u)}</b>${r.shared?' <span class="tagb ok">🌐</span>':''}<small>${r.cr} cr · ${r.bounty} taglie · ${r.explored} sistemi · ${r.jumps} salti · ${r.ships} navi</small></div></div>`).join('');
   return`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${btn}</div>${rows}`;
 }
 function shBbsHTML(){
@@ -4470,6 +4479,7 @@ function shBbsHTML(){
   return`<div class="panel">${sub}<div style="display:flex;gap:6px;margin-bottom:8px"><input id="chatIn" maxlength="140" placeholder="Scrivi ai piloti…" autocomplete="off" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(2,8,20,.8);color:var(--txt);font-size:16px;font-family:inherit;-webkit-user-select:text;user-select:text"><button class="btn sm pri" data-act="chat">Invia</button></div><div id="feedBox">${shFeedHTML()}</div></div>`;
 }
 async function shFeed(){
+  if(FBX.on){shFeedPaint();return}
   try{
     const r=await afCall('feed',undefined,false,6000,'&since='+Math.max(0,SH.feedT-2));
     SH.online=r.online||SH.online;
@@ -4486,8 +4496,9 @@ async function shBoard(by){
 }
 async function shChat(){
   const i=document.getElementById('chatIn');if(!i)return;const m=i.value.trim();if(!m)return;
+  if(FBX.on&&!SH.nick){nickAsk(()=>shChat());return}
   i.value='';
-  try{await afCall('chat',{m});await shFeed()}catch(e){fsToast(e.message||'Messaggio non inviato')}
+  try{await afCall('chat',{m});await shFeed()}catch(e){if(!i.value)i.value=m;fsToast(e.message||'Messaggio non inviato')}
 }
 function shPollStart(){
   clearInterval(SH.poll);shFeed();
@@ -4497,34 +4508,123 @@ document.addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='chatIn'){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();shChat()}}},true);
 document.addEventListener('keyup',e=>{if(e.target&&e.target.id==='chatIn')e.stopPropagation()},true);
 
-/* ---- multiplayer in tempo reale: piloti "fantasma" (server Node su Render) ---- */
-const MPX={ws:null,ready:false,connecting:false,since:0,id:0,peers:new Map(),sys:null,tPos:0,next:0,fail:0,bolts:[],chip:null,chipT:0};
+/* ---- multiplayer in tempo reale: piloti "fantasma", chat, mercato e taglie condivisi (Firebase Realtime Database) ---- */
+const UNI_SEED=2718281828; // galassia comune a tutti: cambiarlo = nuovo universo
+const FDB={db:null,up:false,used:0,conn:false,on:false,chat:null,chatT:0,bdT:0};
+const TS=()=>firebase.database.ServerValue.TIMESTAMP;
+function dbUse(){if(!FDB.db)return false;FDB.used=performance.now();if(!FDB.up){FDB.up=true;FDB.db.goOnline()}return true}
+const dbWait=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(Object.assign(new Error('Server non raggiungibile'),{status:0})),ms||8000))]);
+async function dbGet(q,ms){dbUse();const s=await dbWait(q.once('value'),ms);return s.val()}
+function dbInit(){
+  if(!FBX.on||!firebase.database)return;
+  try{FDB.db=firebase.database();FDB.db.goOffline()}catch(e){FDB.db=null;return}
+  FDB.db.ref('.info/serverTimeOffset').on('value',s=>{if(SH.ok||s.val())SH.off=s.val()||0});
+  // alla riconnessione il server ha già tolto la nostra nave: si rientra
+  FDB.db.ref('.info/connected').on('value',s=>{FDB.conn=!!s.val();if(!FDB.conn){FDB.on=false;MPX.ready=false;mpDrop()}});
+  setInterval(rtSec,1000);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)rtOff()});
+}
+const rtLive=()=>!!(FDB.db&&shOn()&&SH.nick&&inShared()&&F&&F.explore&&!document.hidden);
+function rtOff(){mpClose();chatOff();if(FDB.on&&FBX.u){const r=FDB.db.ref('on/'+FBX.u.uid);r.onDisconnect().cancel();r.remove().catch(()=>{});}FDB.on=false}
+function rtSec(){
+  const live=rtLive(),bbs=!!(shOn()&&SH.nick&&F&&F.docked&&UI.dTab==='bbs')||!!document.getElementById('mpChat');
+  if(live||bbs){dbUse();if(FDB.conn&&!FDB.chat)chatOn()}else if(FDB.chat)chatOff();
+  if(live&&FDB.conn&&!FDB.on){FDB.on=true;const r=FDB.db.ref('on/'+FBX.u.uid);r.onDisconnect().remove();r.set(TS()).catch(()=>{});shOnline()}
+  if(!live&&FDB.on)rtOff();
+  if(live&&performance.now()-(FDB.onT||0)>60000)shOnline();
+  if(FDB.up&&!live&&!bbs&&performance.now()-FDB.used>20000){FDB.up=false;FDB.db.goOffline()} // libera il posto: il piano gratuito ha 100 connessioni
+}
+function shOnline(){FDB.onT=performance.now();dbGet(FDB.db.ref('on')).then(v=>{SH.online=v?Object.keys(v).length:0}).catch(()=>{})}
+/* chat */
+function chatOff(){if(FDB.chat){FDB.chat.off();FDB.chat=null}}
+function chatOn(){
+  const t0=shNow();SH.feed=[];FDB.chat=FDB.db.ref('chat').limitToLast(40);
+  FDB.chat.on('child_added',s=>{const v=s.val();if(!v||typeof v.m!=='string')return;
+    const e={id:s.key,t:v.t/1000,u:v.n,k:v.k==='news'?'news':'chat',m:v.m};SH.feed.push(e);SH.feed.sort((a,b)=>a.t-b.t);if(SH.feed.length>40)SH.feed.shift();
+    if(v.t>t0&&v.u!==FBX.u.uid&&!document.getElementById('feedBox')){FDB.unread=(FDB.unread||0)+1;fsToast((e.k==='news'?'★ ':'💬 ')+e.u+(e.k==='news'?' ':': ')+e.m)}
+    shFeedPaint()},()=>{FDB.chat=null});
+}
+function shFeedPaint(){const b=document.getElementById('feedBox');if(b){b.innerHTML=shFeedHTML();FDB.unread=0}}
+async function chatSend(m,k){
+  const u=FBX.u.uid,id=FDB.db.ref('chat').push().key;dbUse();
+  try{await dbWait(FDB.db.ref().update({['chat/'+id]:{u,n:SH.nick,m,t:TS(),k:k||'chat'},['ct/'+u]:TS()}))}
+  catch(e){throw e.code==='PERMISSION_DENIED'?new Error('Aspetta un secondo tra un messaggio e l’altro'):e}
+}
+function mpChat(open){
+  let m=document.getElementById('mpChat');if(m)m.remove();if(!open)return;
+  m=document.createElement('div');m.id='mpChat';
+  m.innerHTML=`<div style="display:flex;gap:6px;margin-bottom:6px"><input id="chatIn" maxlength="140" placeholder="Scrivi ai piloti…" autocomplete="off"><button class="btn sm pri" data-c="s">Invia</button><button class="btn sm" data-c="x" aria-label="Chiudi">✕</button></div><div id="feedBox"></div>`;
+  for(const t of['pointerdown','touchstart','wheel'])m.addEventListener(t,e=>e.stopPropagation(),{passive:true});
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)b.dataset.c==='s'?shChat():mpChat(false)});
+  m.addEventListener('keydown',e=>{if(e.key==='Escape')mpChat(false)});
+  document.body.appendChild(m);shFeedPaint();if(!TOUCH)document.getElementById('chatIn').focus();
+}
+/* nome pilota pubblico: mai preso da email o account Google */
+function nickAsk(cb){
+  if(SH.nick&&!cb.force)return cb();
+  let m=document.getElementById('acctModal');if(m)m.remove();
+  m=document.createElement('div');m.id='acctModal';m.innerHTML=`<div class="card am"><button class="amx" data-n="x">✕</button><div class="mcat">MULTIPLAYER</div><h3>Scegli il tuo nome pilota</h3>
+    <p class="amt">È il nome che vedranno gli altri giocatori. Usa un soprannome: da 3 a 16 lettere senza accenti, numeri o spazi.</p>
+    <form class="amf"><input id="nkIn" maxlength="16" placeholder="Nome pilota" autocomplete="off" value="${shEsc(SH.nick||'')}"><button class="btn pri" type="submit">Conferma</button></form><p class="amm" id="nkMsg"></p></div>`;
+  m.addEventListener('click',e=>{if(e.target.closest('[data-n]'))m.remove()});
+  m.addEventListener('submit',async e=>{e.preventDefault();const n=document.getElementById('nkIn').value.trim().replace(/\s+/g,' '),o=t=>{const x=document.getElementById('nkMsg');if(x)x.textContent=t};
+    if(!/^[A-Za-z0-9_-][A-Za-z0-9 _-]{1,14}[A-Za-z0-9_-]$/.test(n))return o('Nome non valido: 3-16 lettere senza accenti, numeri o spazi.');
+    o('Attendi…');try{dbUse();await dbWait(FDB.db.ref('pil/'+FBX.u.uid).set(n));SH.nick=n;MPX.sys=null;m.remove();cb()}catch(err){o('Non riesco a salvarlo: riprova.')}});
+  document.body.appendChild(m);document.getElementById('nkIn').focus();
+}
+/* azioni dell'universo condiviso (stessa interfaccia del vecchio api.php) */
+async function rtCall(a,d,qs){
+  const u=FBX.u;if(!u||!FDB.db)throw Object.assign(new Error('Multiplayer non disponibile'),{status:404});
+  const q=new URLSearchParams(qs||''),sys=q.get('sys');
+  if(a==='univ'){SH.nick=await dbGet(FDB.db.ref('pil/'+u.uid));return{ok:true,mp:true,seed:UNI_SEED,now:shNow(),online:0}}
+  if(a==='market'){
+    const[mk,cl]=await Promise.all([dbGet(FDB.db.ref('mk/'+sys)),dbGet(FDB.db.ref('cl/'+sys).orderByKey().limitToLast(12))]);
+    const now=shNow(),mp={},claims={};for(const g in mk||{}){const e=mk[g];if(e)mp[g]=e.v*Math.pow(.5,Math.max(0,now-e.t)/1200000)}
+    for(const b in cl||{})claims[sys+':'+b]=cl[b].n;return{ok:true,now,mp,claims};
+  }
+  if(a==='trade'){dbUse();const r=await dbWait(FDB.db.ref('mk/'+d.sys+'/'+d.gi).transaction(e=>{const v=e?e.v*Math.pow(.5,Math.max(0,shNow()-e.t)/1200000):0;return{v:Math.round(clamp(v+d.d,-.5,.6)*1e4)/1e4,t:TS()}},undefined,false));return{ok:true,v:r.snapshot.val().v}}
+  if(a==='claim'){
+    if(!SH.nick)return{first:true};
+    const i=d.id.indexOf(':'),ref=FDB.db.ref('cl/'+d.id.slice(0,i)+'/'+d.id.slice(i+1));dbUse();
+    try{await dbWait(ref.set({u:u.uid,n:SH.nick,t:TS()}));chatSend('ha riscosso una taglia','news').catch(()=>{});return{first:true}}
+    catch(e){if(e.code!=='PERMISSION_DENIED')throw e;const v=await dbGet(ref);return{first:!v||v.u===u.uid,by:v?v.n:'Un altro pilota'}}
+  }
+  if(a==='chat'){if(!SH.nick)throw new Error('Scegli prima il nome pilota');await chatSend(d.m);return{ok:true}}
+  if(a==='board'){
+    const by=['cr','bounty','explored','jumps'].includes(q.get('by'))?q.get('by'):'cr',top=[];dbUse();
+    (await dbWait(FDB.db.ref('bd').orderByChild(by).limitToLast(20).once('value'))).forEach(s=>{const v=s.val();top.unshift({u:v.n,me:s.key===u.uid,cr:v.cr,bounty:v.bounty,explored:v.explored,jumps:v.jumps,ships:v.ships})});
+    return{ok:true,top};
+  }
+  throw Object.assign(new Error('Funzione non disponibile'),{status:404});
+}
+function shStats(){ // classifica: al massimo una scrittura al minuto
+  if(!FDB.db||!shOn()||!SH.nick||!inShared()||performance.now()-FDB.bdT<60000)return;FDB.bdT=performance.now()+1;dbUse();
+  FDB.db.ref('bd/'+FBX.u.uid).set({n:SH.nick,cr:Math.max(0,Math.floor(G.cr)),bounty:G.gal.bcount||0,explored:Object.keys(G.gal.visited).length,jumps:G.gal.jumps||0,ships:G.ships.length}).catch(()=>{});
+}
+
+/* piloti nello stesso sistema */
+const MPX={ref:null,me:null,ready:false,peers:new Map(),sys:null,tPos:0,last:'',tF:0,nF:0,bolts:[],chip:null,chipT:0};
 const MP_BUILD=()=>[buildMeridian,buildVagabondo,buildFalco,buildPioniere,buildSentinella,buildMastodonte,buildTitano,buildLama,buildSpettro,buildEgida];
-function mpWant(){return !!(SH.rt&&shOn()&&inShared()&&F&&F.explore&&P&&F.state==='play')}
-function mpSend(o){if(MPX.ws&&MPX.ws.readyState===1)MPX.ws.send(JSON.stringify(o))}
-function mpOut(k,p,d){if(MPX.ready&&MPX.peers.size)mpSend({t:'fx',k,p:[p.x,p.y,p.z],d:[d.x,d.y,d.z]})}
-function mpClearGhosts(){for(const g of MPX.peers.values())if(g.mesh){if(g.mesh.parent)g.mesh.parent.remove(g.mesh);g.mesh=null}for(const b of MPX.bolts)if(b.mesh.parent)b.mesh.parent.remove(b.mesh);MPX.bolts.length=0}
-function mpClose(){const w=MPX.ws;MPX.ws=null;MPX.ready=false;MPX.connecting=false;MPX.sys=null;if(w){try{w.close()}catch(e){}}mpClearGhosts();MPX.peers.clear()}
-async function mpConnect(){
-  MPX.connecting=true;MPX.since=performance.now();
-  try{
-    const r=await afCall('wstoken');
-    const ws=new WebSocket(r.url);MPX.ws=ws;
-    ws.onopen=()=>ws.send(JSON.stringify({t:'hello',token:r.token}));
-    ws.onmessage=e=>{try{mpMsg(JSON.parse(e.data))}catch(x){}};
-    ws.onerror=()=>{};
-    ws.onclose=ev=>{
-      if(MPX.ws!==ws)return;
-      MPX.ws=null;MPX.ready=false;MPX.connecting=false;MPX.sys=null;mpClearGhosts();MPX.peers.clear();MPX.fail++;
-      MPX.next=performance.now()+Math.min(15000,2500*Math.pow(1.6,Math.min(MPX.fail,6)));
-      if(ev.code===4002){MPX.next=Infinity;fsToast('Sei connesso da un altro dispositivo: i piloti in tempo reale sono sospesi qui.')}
-    };
-  }catch(e){MPX.connecting=false;MPX.fail++;MPX.next=performance.now()+Math.min(15000,2500*Math.pow(1.6,Math.min(MPX.fail,6)))}
+const mpWant=()=>rtLive()&&P&&F.state==='play';
+const n1=x=>String(+x.toFixed(1)),n3=x=>String(+x.toFixed(3));
+function mpOut(k,p,d){ // colpi: solo effetto visivo, al massimo 5 al secondo
+  if(!MPX.ready||!MPX.peers.size)return;const now=performance.now();if(k==='p'&&now-MPX.tF<200)return;MPX.tF=now;
+  MPX.me.child('f').set([k,(MPX.nF=(MPX.nF+1)%1000),n1(p.x),n1(p.y),n1(p.z),n3(d.x),n3(d.y),n3(d.z)].join(',')).catch(()=>{});
+}
+function mpPose(){const o=P.obj,p=o.position,q=o.quaternion;return[n1(p.x),n1(p.y),n1(p.z),n3(q.x),n3(q.y),n3(q.z),n3(q.w),Math.round(P.speed||0),P.boost?1:0].join(',')}
+function mpDrop(){if(MPX.ref){MPX.ref.off();MPX.ref=null}MPX.me=null;MPX.sys=null;MPX.ready=false;for(const id of[...MPX.peers.keys()])mpRemove(id);for(const b of MPX.bolts)if(b.mesh.parent)b.mesh.parent.remove(b.mesh);MPX.bolts.length=0}
+function mpClose(){const me=MPX.me;mpDrop();if(me&&FDB.conn){me.onDisconnect().cancel();return me.remove().catch(()=>{})}}
+function mpJoin(){
+  mpClose();const id=F.sys.id,uid=FBX.u.uid;MPX.sys=id;MPX.ref=FDB.db.ref('room/'+id);MPX.me=MPX.ref.child(uid);
+  MPX.last=mpPose();MPX.tPos=performance.now();
+  MPX.me.onDisconnect().remove();MPX.me.set({n:SH.nick,d:gDesign(),a:gAccent(),p:MPX.last}).then(()=>{MPX.ready=MPX.sys===id}).catch(()=>{});
+  const up=first=>s=>{if(s.key!==uid)mpPeer(s.key,s.val(),first)};
+  MPX.ref.on('child_added',up(true));MPX.ref.on('child_changed',up(false));MPX.ref.on('child_removed',s=>mpRemove(s.key));
 }
 function mpNamePlate(u){
   const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');
   x.font='bold 30px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
-  x.lineWidth=6;x.strokeStyle='rgba(0,10,20,.85)';x.strokeText(u,128,32);x.fillStyle='#3effc8';x.fillText(u,128,32);
+  x.lineWidth=6;x.strokeStyle='rgba(0,10,20,.85)';x.strokeText(u,128,32,250);x.fillStyle='#3effc8';x.fillText(u,128,32,250);
   const t=new THREE.CanvasTexture(c);
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,depthWrite:false,sizeAttenuation:false}));
   sp.scale.set(.2,.05,1);sp.renderOrder=20;return sp;
@@ -4536,59 +4636,52 @@ function mpBuild(g){
   try{MP_BUILD()[g.d%10](m,acc,[]);m.scale.setScalar(SHIPS[g.d%10].sc)}catch(e){}
   const np=mpNamePlate(g.u);np.position.set(0,11,0);grp.add(np);
   grp.position.copy(g.tp);grp.quaternion.copy(g.tq);world.add(grp);g.mesh=grp;
+  return g;
 }
-function mpAdd(p){if(p.id===MPX.id||MPX.peers.has(p.id))return;MPX.peers.set(p.id,{id:p.id,u:p.u,d:p.d|0,a:p.a|0,mesh:null,tp:new THREE.Vector3(),tq:new THREE.Quaternion(),sp:0,bo:0,t:0,has:false})}
-function mpRemove(id){const g=MPX.peers.get(id);if(g&&g.mesh&&g.mesh.parent)g.mesh.parent.remove(g.mesh);MPX.peers.delete(id)}
+function mpUnmesh(g){if(!g.mesh)return;if(g.mesh.parent)g.mesh.parent.remove(g.mesh);g.mesh.traverse(o=>{if(o.isSprite&&o.renderOrder===20){o.material.map.dispose();o.material.dispose()}});g.mesh=null}
+function mpRemove(id){const g=MPX.peers.get(id);if(g){mpUnmesh(g);MPX.peers.delete(id)}}
+function mpPeer(id,v,first){
+  if(!v||typeof v.p!=='string')return;const a=v.p.split(',').map(Number);if(a.length<9||!a.every(isFinite))return;
+  let g=MPX.peers.get(id);
+  if(!g){g={id,u:String(v.n||'Pilota'),d:v.d|0,a:v.a|0,mesh:null,tp:new THREE.Vector3(),tq:new THREE.Quaternion(),sp:0,t:0,f:v.f||'',s:''};MPX.peers.set(id,g);MPX.last='';if(!first||MPX.ready)fsToast(`🌐 ${g.u} è in questo sistema`)}
+  if((v.d|0)!==g.d||(v.a|0)!==g.a||v.n!==g.u){g.d=v.d|0;g.a=v.a|0;g.u=String(v.n||'Pilota');mpUnmesh(g)}
+  if(v.p!==g.s){g.s=v.p;g.tp.set(a[0],a[1],a[2]);g.tq.set(a[3],a[4],a[5],a[6]).normalize();g.sp=a[7];g.t=performance.now()}
+  if(v.f&&v.f!==g.f){g.f=v.f;const f=v.f.split(','),n=f.slice(2).map(Number);if(n.length===6&&n.every(isFinite))mpGhostBolt({k:f[0],p:n.slice(0,3),d:n.slice(3)})}
+}
 function mpGhostBolt(m){
-  const mesh=new THREE.Mesh(boltGeo,MAT.boltP),p=new THREE.Vector3(m.p[0],m.p[1],m.p[2]),d=new THREE.Vector3(m.d[0],m.d[1],m.d[2]);
+  if(MPX.bolts.length>60)return;
+  const mesh=new THREE.Mesh(boltGeo,MAT.boltP),p=new THREE.Vector3(...m.p),d=new THREE.Vector3(...m.d);
   mesh.position.copy(p);world.add(mesh);mesh.lookAt(p.clone().add(d));
   if(m.k==='t')mesh.scale.set(2.2,2.2,1.8);
   MPX.bolts.push({mesh,v:d.multiplyScalar(m.k==='t'?420:BOLT),life:m.k==='t'?4:1.8});
 }
-function mpMsg(m){
-  switch(m.t){
-    case 'welcome':MPX.id=m.id;MPX.fail=0;MPX.ready=true;MPX.connecting=false;MPX.sys=null;break;
-    case 'peers':mpClearGhosts();MPX.peers.clear();for(const p of m.list)mpAdd(p);break;
-    case 'join':mpAdd(m);break;
-    case 'leave':mpRemove(m.id);break;
-    case 'st':for(const e of m.a){const g=MPX.peers.get(e[0]);if(!g)continue;g.tp.set(e[1],e[2],e[3]);g.tq.set(e[4],e[5],e[6],e[7]);g.sp=e[8];g.bo=e[9];g.t=performance.now();if(!g.mesh){mpBuild(g);g.has=true}}break;
-    case 'fx':mpGhostBolt(m);break;
-  }
-}
 const _mpf=new THREE.Vector3(),_mpp=new THREE.Vector3();
 function mpTick(dt){
   const want=mpWant(),now=performance.now();
-  if(!want){if(MPX.ws||MPX.connecting)mpClose();if(MPX.chip)MPX.chip.style.display='none';return}
-  if(!MPX.ws&&now>=MPX.next&&!MPX.connecting)mpConnect();
-  if(MPX.connecting&&now-MPX.since>25000){mpClose();MPX.fail++;MPX.next=now+8000}
-  if(MPX.ready&&F){
-    if(F.sys.id!==MPX.sys){MPX.sys=F.sys.id;mpClearGhosts();MPX.peers.clear();mpSend({t:'sys',s:F.sys.id,d:gDesign(),a:gAccent()})}
-    if(now-MPX.tPos>=125){
-      MPX.tPos=now;const o=P.obj;
-      mpSend({t:'pos',p:[o.position.x,o.position.y,o.position.z],q:[o.quaternion.x,o.quaternion.y,o.quaternion.z,o.quaternion.w],s:P.speed,b:P.boost?1:0});
-    }
+  if(!want){if(MPX.me)mpClose();if(MPX.chip)MPX.chip.style.display='none';if(document.getElementById('mpChat'))mpChat(false);return}
+  if(FDB.conn&&F.sys.id!==MPX.sys)mpJoin();
+  // da soli non si trasmette nulla; con altri 4 volte al secondo, meno se la stanza è affollata
+  const n=MPX.peers.size;
+  if(MPX.ready&&n&&now-MPX.tPos>=250*Math.max(1,n/4)){
+    const s=mpPose();if(s!==MPX.last){MPX.tPos=now;MPX.last=s;MPX.me.child('p').set(s).catch(()=>{})}
   }
-  // fantasmi: estrapolazione + interpolazione morbida; spariscono se non danno segni di vita
-  const k=1-Math.exp(-12*dt);
-  for(const [id,g] of MPX.peers){
-    if(!g.mesh)continue;
-    const age=now-g.t;
-    if(age>5000){if(g.mesh.parent)g.mesh.parent.remove(g.mesh);g.mesh=null;continue}
+  const k=1-Math.exp(-7*dt);
+  for(const g of MPX.peers.values()){
+    if(!g.mesh)mpBuild(g);
     _mpf.set(0,0,-1).applyQuaternion(g.tq);
-    _mpp.copy(g.tp).addScaledVector(_mpf,g.sp*Math.min(age,400)/1000);
-    g.mesh.position.lerp(_mpp,k);g.mesh.quaternion.slerp(g.tq,k);
+    _mpp.copy(g.tp).addScaledVector(_mpf,g.sp*Math.min(now-g.t,600)/1000);
+    if(g.mesh.position.distanceToSquared(_mpp)>250000)g.mesh.position.copy(_mpp);else g.mesh.position.lerp(_mpp,k);
+    g.mesh.quaternion.slerp(g.tq,k);
   }
   for(let i=MPX.bolts.length-1;i>=0;i--){
     const b=MPX.bolts[i];b.mesh.position.addScaledVector(b.v,dt);b.life-=dt;
     if(b.life<=0){if(b.mesh.parent)b.mesh.parent.remove(b.mesh);MPX.bolts.splice(i,1)}
   }
-  // indicatore
   if(now-MPX.chipT>500){
     MPX.chipT=now;
-    if(!MPX.chip){const c=document.createElement('div');c.style.cssText='position:fixed;bottom:44px;left:50%;transform:translateX(-50%);z-index:15;font:600 11px "Exo 2",system-ui,sans-serif;color:#3effc8;background:rgba(14,9,34,.65);border:1px solid rgba(180,107,255,.55);padding:2px 9px;border-radius:999px;pointer-events:none;letter-spacing:.04em';document.body.appendChild(c);MPX.chip=c}
-    const n=MPX.peers.size;
-    MPX.chip.textContent=MPX.ready?(n?`🌐 ${n} ${n===1?'pilota':'piloti'} in questo sistema`:'🌐 online'):'🌐 connessione…';
-    MPX.chip.style.display='block';
+    if(!MPX.chip){const c=document.createElement('button');c.id='mpChip';c.type='button';c.addEventListener('pointerdown',e=>e.stopPropagation());c.addEventListener('click',e=>{e.stopPropagation();c.blur();mpChat(!document.getElementById('mpChat'))});document.body.appendChild(c);MPX.chip=c}
+    MPX.chip.textContent=MPX.ready?`🌐 ${n?`${n} ${n===1?'pilota':'piloti'} qui`:'online'} · 💬${FDB.unread?' '+FDB.unread:''}`:'🌐 connessione…';
+    MPX.chip.style.display=F.mapOpen||F.docked?'none':'block';
   }
 }
 /* ---- schermo intero ---- */
@@ -4613,6 +4706,7 @@ function toggleFS(){
 })();
 applyQuality();
 title();
+dbInit();
 accInit();
 makePlayerShip=(f=>function(){return inkify(f.apply(this,arguments))})(makePlayerShip);
 makeEnemyShip=(f=>function(){return inkify(f.apply(this,arguments))})(makeEnemyShip);

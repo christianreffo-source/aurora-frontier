@@ -26,7 +26,7 @@ Autore: Chris. Rispondi in italiano, in modo conciso. Gioca su PC Linux Mint (NV
 - Render free si addormenta dopo 15 min (prima connessione ~1 min). Alternativa valutata: Cloudflare Durable Objects (richiede riscrivere il server).
 
 ## Nomi globali da non riusare (collisioni già capitate)
-`ACC` = array colori accento · `AFA` = stato account · `SH` = universo condiviso (`SH.rt` flag tempo reale, `SH.mp` cache mercato) · `MUS` musica · `MPX` tempo reale · `G` salvataggio (localStorage `aurora_frontier_v1`) · `F` stato esplorazione · `P` nave giocatore · `MAT` materiali · `QUAL`/`QI` preset qualità.
+`ACC` = array colori accento · `AFA` = stato account · `SH` = universo condiviso (`SH.mp` cache mercato, `SH.nick` nome pilota) · `FDB` Realtime Database · `MUS` musica · `MPX` tempo reale · `G` salvataggio (localStorage `aurora_frontier_v1`) · `F` stato esplorazione · `P` nave giocatore · `MAT` materiali · `QUAL`/`QI` preset qualità.
 
 ## Grafica attuale (stile "Aurora", completato)
 Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulose con polvere, stelle scintillanti, corona solare. Cel-shading globale patchando `THREE.ShaderLib.standard` (bande di luce + rim teal/viola). Contorni a inchiostro `inkify()`/`INK_MAT` (inverted hull, spenti in qualità Bassa) su navi, stazione, ghost multiplayer e rocce. Pianeti `PLANET_F` con luce a bande, luci città, tramonto. FinalShader: ACES + split toning viola/caldo + vignetta viola. Effetti: `boom` + onda d'urto + detriti, bolla scudo, tunnel `WARP`, luci di navigazione. HUD: font Orbitron/Exo 2 in base64, pannelli vetro con bordo gradiente aurora, bottoni smussati, barre a segmenti, aurora CSS nel menu. In qualità Bassa: niente contorni, un solo nastro di aurora.
@@ -63,8 +63,10 @@ Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulos
 - Progetto Firebase `aurora-frontier-50bb9` (account Google di Chris, piano Spark gratuito). Config in `FB_CFG` dentro `game/index.html` (non è segreta).
 - Auth: Email/password + Google. Domini autorizzati: localhost, christianreffo-source.github.io.
 - Firestore (eur3): documento `saves/{uid}` con campi `g` (salvataggio JSON come stringa, <400 KB), `rev`, `t`, `v`, `name`. Regole: ogni utente legge/scrive solo il proprio documento, tutto il resto chiuso.
-- Nel gioco: `FBX` + `fbCall()` sostituiscono `api.php` per le azioni me/load/save (stessa interfaccia di `afCall`, quindi accPull/accPush invariati). Finestra account interna: `accModal()`. Universo condiviso e tempo reale non ancora portati su Firebase (prossimo passo: Realtime Database per presenza e posizioni).
+- Nel gioco: `FBX` + `fbCall()` sostituiscono `api.php` per le azioni me/load/save (stessa interfaccia di `afCall`, quindi accPull/accPush invariati). Finestra account interna: `accModal()`.
 - SDK Firebase compat 11.10.0 da gstatic (copie in `lib/`, incorporate da `build_solo.py`).
+- **Multiplayer (Realtime Database, europe-west1)**: regole in `firebase/database.rules.json` (da incollare nella console a ogni modifica). Codice `FDB`/`MPX`/`rtCall`. Nodi: `pil/{uid}` nome pilota pubblico (`SH.nick`, scelto con `nickAsk`, mai da email/Google), `on` presenza, `room/{sistema}/{uid}` = `n,d,a,p` (posa CSV) `,f` (ultimo colpo CSV), `chat` + `ct` (freno 1,5 s), `mk` mercato, `cl` taglie, `bd` classifica. Galassia comune `UNI_SEED`. Posizioni 4/s solo se c'è qualcun altro; a riposo si scollega (piano gratuito: 100 connessioni, 360 MB/giorno). I nemici restano locali a ogni giocatore; i colpi altrui sono solo visivi. `UNI_SEED` diverso = universo nuovo.
+- Se il database non risponde `SH.ok` resta false e il gioco è solo giocatore singolo.
 - kungfulainate.it verrà dismesso: `server/` e `ws/` restano solo come riferimento.
 
 ## GitHub
