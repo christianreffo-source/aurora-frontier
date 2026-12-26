@@ -2,3 +2,4 @@ ws_secret.txt
 dist/
 node_modules/
 ws/node_modules/
+__pycache__/

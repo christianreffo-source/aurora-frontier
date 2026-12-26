@@ -4,6 +4,7 @@ ROOT=_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))
 SRC=ROOT+'/game/index.html'; SRV=ROOT+'/server'; LIB=ROOT+'/lib'; ICON=ROOT+'/assets/icon.png'
 OUT=ROOT+'/dist'; D=OUT+'/af'
 shutil.rmtree(OUT,ignore_errors=True); os.makedirs(D+'/lib'); os.makedirs(D+'/data')
+import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import i18n;i18n.embed()
 s=open(SRC,encoding='utf-8').read()
 s=s.replace('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','lib/three.min.js')
 s=re.sub(r'https://cdn\.jsdelivr\.net/npm/three@0\.128\.0/examples/js/(?:loaders|shaders|postprocessing)/','lib/',s)

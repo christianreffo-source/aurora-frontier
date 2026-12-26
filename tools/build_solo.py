@@ -1,5 +1,6 @@
 import re,os
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import sys;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import i18n;i18n.embed()
 s=open(ROOT+'/game/index.html').read()
 def rep(m):
     name=m.group(1).rsplit('/',1)[1]

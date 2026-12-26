@@ -39,6 +39,12 @@ Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulos
 ## Interfaccia
 - Tema "bianco" (blocco CSS `stile Aurora "bianco"`): argento/ghiaccio, bottoni primari bianchi con testo scuro, tocchi di verde acqua; niente fucsia.
 
+## Lingue
+- Italiano, inglese, francese, tedesco. Il codice resta scritto in italiano: `tr()` + MutationObserver (`I18`, spento in italiano) traducono i testi a schermo dalla tabella `i18n/strings.txt` (`IT ¦ EN ¦ FR ¦ DE`, `#` = numero, `{}` = testo variabile), inserita in `game/index.html` da `tools/i18n.py` (lo chiamano i build).
+- **Ogni testo nuovo o modificato va aggiunto alla tabella nelle 4 lingue.** Le frasi separate da " · " si traducono pezzo per pezzo. Testi mancanti: `I18.miss=new Set()` in console.
+- Testi scritti dai giocatori (nomi, chat, privati): dentro un elemento `data-nt`, `fsToast(t,true)`. Canvas e `confirm()`: chiamare `tr()` a mano.
+- Lingua in localStorage `aurora_lang`; al primo avvio quella del browser, altrimenti inglese. Diario salvato sempre in italiano.
+
 ## Governi e pericolo dei sistemi
 - `GOV` (11 tipi: Federazione pacifica, Repubblica, Protettorato aziendale, Teocrazia, Avamposto di frontiera, Dittatura con ribelli, Guerra civile, Anarchia, Zona in quarantena, Covo di pirati, Spazio selvaggio), scelti in modo deterministico da `sysGov(s)` con pesi per fazione `GOVW` (stream `ihash(...,31)`, non tocca il salvataggio). Alba = Repubblica.
 - `sysDanger` = fazione + distanza + reputazione Kharn + `gov.d`; `dangerLv` 0..5 mostrato con pallini (`govLine`) su mappa, scheda Galassia, HUD, attracco e avviso all'arrivo.

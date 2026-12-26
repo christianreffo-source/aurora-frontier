@@ -1,0 +1,648 @@
+// Italiano ¦ English ¦ Français ¦ Deutsch     (# = numero, {} = nome o testo variabile, \n = a capo)
+Phaser a impulsi ¦ Pulse phasers ¦ Phaseurs à impulsions ¦ Impulsphaser
++#% danno per livello ¦ +#% damage per level ¦ +#% de dégâts par niveau ¦ +#% Schaden pro Stufe
+Scudi deflettori ¦ Deflector shields ¦ Boucliers déflecteurs ¦ Deflektorschilde
++# scudi per livello ¦ +# shields per level ¦ +# de bouclier par niveau ¦ +# Schilde pro Stufe
+Scafo rinforzato ¦ Reinforced hull ¦ Coque renforcée ¦ Verstärkter Rumpf
++# integrità per livello ¦ +# integrity per level ¦ +# d’intégrité par niveau ¦ +# Integrität pro Stufe
+Motori a impulso ¦ Impulse engines ¦ Moteurs à impulsion ¦ Impulstriebwerke
++#% velocità per livello ¦ +#% speed per level ¦ +#% de vitesse par niveau ¦ +#% Tempo pro Stufe
+Siluri a fotoni ¦ Photon torpedoes ¦ Torpilles à photons ¦ Photonentorpedos
++# siluri per livello ¦ +# torpedoes per level ¦ +# torpilles par niveau ¦ +# Torpedos pro Stufe
+Serbatoi di salto ¦ Jump tanks ¦ Réservoirs de saut ¦ Sprungtanks
++# anni luce di carburante per livello ¦ +# light-years of fuel per level ¦ +# années-lumière de carburant par niveau ¦ +# Lichtjahre Treibstoff pro Stufe
+Motore di salto ¦ Jump drive ¦ Moteur de saut ¦ Sprungantrieb
++# anno luce di raggio per livello ¦ +# light-year of range per level ¦ +# année-lumière de portée par niveau ¦ +# Lichtjahr Reichweite pro Stufe
+Stiva ampliata ¦ Expanded hold ¦ Soute agrandie ¦ Erweiterter Frachtraum
++# unità di carico per livello ¦ +# cargo units per level ¦ +# unités de fret par niveau ¦ +# Frachteinheiten pro Stufe
+Caccia ¦ Hunt ¦ Chasse ¦ Jagd
+Scansione ¦ Scan ¦ Scan ¦ Scan
+Difesa ¦ Defence ¦ Défense ¦ Verteidigung
+Scontro finale ¦ Final battle ¦ Combat final ¦ Endkampf
+Settore Alba ¦ Alba Sector ¦ Secteur Alba ¦ Alba-Sektor
+Pattuglia di routine ¦ Routine patrol ¦ Patrouille de routine ¦ Routinepatrouille
+Il Comando della Lega Stellare ti affida la N.E. Aurora, una nave esplorativa di classe Meridian. Il primo incarico è semplice sulla carta: pattugliare il Settore Alba, dove i sensori hanno registrato tre esploratori dei Corsari di Kharn. ¦ Stellar League Command entrusts you with the N.E. Aurora, a Meridian-class exploration ship. The first assignment is simple on paper: patrol the Alba Sector, where sensors have picked up three scouts of the Kharn Corsairs. ¦ Le Commandement de la Ligue stellaire vous confie le N.E. Aurora, un vaisseau d’exploration de classe Meridian. La première mission est simple sur le papier : patrouiller dans le secteur Alba, où les capteurs ont repéré trois éclaireurs des Corsaires de Kharn. ¦ Das Kommando der Sternenliga vertraut dir die N.E. Aurora an, ein Forschungsschiff der Meridian-Klasse. Der erste Auftrag ist auf dem Papier einfach: Patrouilliere im Alba-Sektor, wo die Sensoren drei Späher der Kharn-Korsaren erfasst haben.
+Pattuglia prudente ¦ Cautious patrol ¦ Patrouille prudente ¦ Vorsichtige Patrouille
+Ordini scudi alzati e sensori a lungo raggio. L’equipaggio apprezza la cautela e la plancia si rilassa. ¦ You order shields up and long-range sensors. The crew appreciates the caution and the bridge relaxes. ¦ Vous ordonnez boucliers levés et capteurs longue portée. L’équipage apprécie la prudence et la passerelle se détend. ¦ Du befiehlst Schilde hoch und Langstreckensensoren. Die Crew schätzt die Vorsicht, und auf der Brücke entspannt man sich.
+Attacco aggressivo ¦ Aggressive attack ¦ Attaque agressive ¦ Aggressiver Angriff
++# nemico, +# crediti ¦ +# enemy, +# credits ¦ +# ennemi, +# crédits ¦ +# Feind, +# Credits
+Carichi i phaser e punti dritto sui contatti. Il tattico sorride: questa è la rotta giusta per la gloria… e per qualche corsaro in più. ¦ You charge the phasers and head straight for the contacts. The tactical officer smiles: this is the course to glory… and to a few extra corsairs. ¦ Vous chargez les phaseurs et foncez droit sur les contacts. L’officier tactique sourit : c’est la bonne route pour la gloire… et pour quelques corsaires de plus. ¦ Du lädst die Phaser und hältst direkt auf die Kontakte zu. Der Taktikoffizier lächelt: Das ist der richtige Kurs zum Ruhm… und zu ein paar Korsaren mehr.
+Gli ultimi scafi corsari si spezzano nel vuoto. Tra i rottami recuperi un registro dati criptato, ancora caldo. ¦ The last corsair hulls break apart in the void. Among the wreckage you recover an encrypted data log, still warm. ¦ Les dernières coques corsaires se brisent dans le vide. Parmi les débris, vous récupérez un journal de données chiffré, encore chaud. ¦ Die letzten Korsarenrümpfe zerbrechen im All. In den Trümmern findest du ein verschlüsseltes Datenlogbuch, noch warm.
+Decifrarlo con l’ingegnere ¦ Decrypt it with the engineer ¦ Le déchiffrer avec l’ingénieur ¦ Mit dem Ingenieur entschlüsseln
+Dopo un’ora di lavoro, l’ingegnere estrae le coordinate di un covo nella Nebulosa Velata e un piccolo bonus da un conto non tracciato. ¦ After an hour’s work the engineer extracts the coordinates of a hideout in the Veiled Nebula and a small bonus from an untraced account. ¦ Après une heure de travail, l’ingénieur extrait les coordonnées d’un repaire dans la Nébuleuse voilée et un petit bonus provenant d’un compte intraçable. ¦ Nach einer Stunde Arbeit gewinnt der Ingenieur die Koordinaten eines Verstecks im Schleiernebel und einen kleinen Bonus von einem unauffindbaren Konto.
+Decifrato un registro corsaro: indizi sulla Nebulosa Velata. ¦ Corsair log decrypted: clues about the Veiled Nebula. ¦ Journal corsaire déchiffré : indices sur la Nébuleuse voilée. ¦ Korsarenlogbuch entschlüsselt: Hinweise auf den Schleiernebel.
+Consegnarlo al Comando ¦ Hand it over to Command ¦ Le remettre au Commandement ¦ Dem Kommando übergeben
+Il Comando ringrazia con un messaggio formale. La tua reputazione cresce. ¦ Command thanks you with a formal message. Your reputation grows. ¦ Le Commandement vous remercie par un message officiel. Votre réputation grandit. ¦ Das Kommando dankt mit einer förmlichen Nachricht. Dein Ruf wächst.
+Registro corsaro consegnato al Comando di Flotta. ¦ Corsair log handed over to Fleet Command. ¦ Journal corsaire remis au Commandement de la flotte. ¦ Korsarenlogbuch dem Flottenkommando übergeben.
+Nebulosa Velata ¦ Veiled Nebula ¦ Nébuleuse voilée ¦ Schleiernebel
+Echi nella nebbia ¦ Echoes in the mist ¦ Échos dans la brume ¦ Echos im Nebel
+La Nebulosa Velata disturba i sensori e rende ogni rotta incerta. Il tattico individua tre sorgenti anomale da scansionare e, sotto il rumore di fondo, un debole segnale di soccorso. ¦ The Veiled Nebula jams the sensors and makes every course uncertain. The tactical officer spots three anomalous sources to scan and, beneath the background noise, a faint distress signal. ¦ La Nébuleuse voilée perturbe les capteurs et rend toute route incertaine. L’officier tactique repère trois sources anormales à scanner et, sous le bruit de fond, un faible signal de détresse. ¦ Der Schleiernebel stört die Sensoren und macht jeden Kurs ungewiss. Der Taktikoffizier entdeckt drei anomale Quellen zum Scannen und unter dem Hintergrundrauschen ein schwaches Notsignal.
+Seguire il segnale di soccorso ¦ Follow the distress signal ¦ Suivre le signal de détresse ¦ Dem Notsignal folgen
++# nemici, +# crediti ¦ +# enemies, +# credits ¦ +# ennemis, +# crédits ¦ +# Feinde, +# Credits
+Alteri la rotta. Il segnale è reale: una nave civile in avaria. Ma anche i corsari l’hanno sentito, e ti aspettano. ¦ You change course. The signal is real: a civilian ship in trouble. But the corsairs heard it too, and they are waiting for you. ¦ Vous changez de cap. Le signal est réel : un vaisseau civil en panne. Mais les corsaires l’ont entendu aussi, et ils vous attendent. ¦ Du änderst den Kurs. Das Signal ist echt: ein havariertes Zivilschiff. Doch auch die Korsaren haben es gehört und warten auf dich.
+Concentrarsi sulle scansioni ¦ Focus on the scans ¦ Se concentrer sur les scans ¦ Auf die Scans konzentrieren
+Il segnale viene registrato e inoltrato al Comando. Non ti piace lasciare qualcuno indietro, ma la missione viene prima. ¦ The signal is logged and forwarded to Command. You don’t like leaving anyone behind, but the mission comes first. ¦ Le signal est enregistré et transmis au Commandement. Vous n’aimez pas abandonner quelqu’un, mais la mission passe avant tout. ¦ Das Signal wird aufgezeichnet und ans Kommando weitergeleitet. Du lässt ungern jemanden zurück, aber die Mission geht vor.
+Le scansioni rivelano una sonda aliena dormiente, di fattura velari, incagliata nella nebulosa. Il suo nucleo dati è ancora attivo. ¦ The scans reveal a dormant alien probe of Velari make, stranded in the nebula. Its data core is still active. ¦ Les scans révèlent une sonde extraterrestre en sommeil, de facture velari, échouée dans la nébuleuse. Son noyau de données est encore actif. ¦ Die Scans enthüllen eine ruhende Alien-Sonde aus velarischer Fertigung, gestrandet im Nebel. Ihr Datenkern ist noch aktiv.
+Restituirla ai Velari ¦ Return it to the Velari ¦ La rendre aux Velari ¦ Den Velari zurückgeben
+Contatti i Velari e restituisci la sonda. Un loro emissario ti ringrazia con grande cerimonia: hai guadagnato un amico. ¦ You contact the Velari and return the probe. One of their envoys thanks you with great ceremony: you have made a friend. ¦ Vous contactez les Velari et rendez la sonde. L’un de leurs émissaires vous remercie en grande cérémonie : vous avez gagné un ami. ¦ Du kontaktierst die Velari und gibst die Sonde zurück. Ein Gesandter dankt dir feierlich: Du hast einen Freund gewonnen.
+Sonda restituita ai Velari: alleanza informale. ¦ Probe returned to the Velari: informal alliance. ¦ Sonde rendue aux Velari : alliance informelle. ¦ Sonde den Velari zurückgegeben: informelles Bündnis.
+Tenerla per studio ¦ Keep it for study ¦ La garder pour l’étudier ¦ Zur Untersuchung behalten
+Gli scienziati della Lega pagano bene per un reperto simile. I Velari, se lo scoprissero, sarebbero meno contenti. ¦ The League’s scientists pay well for such a find. The Velari, should they find out, would be less pleased. ¦ Les scientifiques de la Ligue paient bien pour une telle trouvaille. Les Velari, s’ils l’apprenaient, seraient moins contents. ¦ Die Wissenschaftler der Liga zahlen gut für so ein Fundstück. Die Velari wären weniger erfreut, wenn sie davon erführen.
+Sonda velari trattenuta per studio. ¦ Velari probe kept for study. ¦ Sonde velari conservée pour étude. ¦ Velari-Sonde zur Untersuchung behalten.
+Cintura di Karnak ¦ Karnak Belt ¦ Ceinture de Karnak ¦ Karnak-Gürtel
+Predoni tra i detriti ¦ Raiders in the debris ¦ Pillards parmi les débris ¦ Plünderer in den Trümmern
+La Cintura di Karnak è un labirinto di rocce, perfetto per chi vuole nascondersi. Quattro predoni a bordo di incursori pesanti ne controllano il centro e taglieggiano i convogli. ¦ The Karnak Belt is a maze of rocks, perfect for anyone who wants to hide. Four raiders in heavy strike ships control its centre and extort the convoys. ¦ La Ceinture de Karnak est un labyrinthe de rochers, parfait pour qui veut se cacher. Quatre pillards à bord d’intercepteurs lourds en contrôlent le centre et rançonnent les convois. ¦ Der Karnak-Gürtel ist ein Felsenlabyrinth, perfekt für alle, die sich verstecken wollen. Vier Plünderer in schweren Angriffsschiffen beherrschen das Zentrum und erpressen die Konvois.
+Tendere un’imboscata ¦ Set an ambush ¦ Tendre une embuscade ¦ Einen Hinterhalt legen
++# crediti ¦ +# credits ¦ +# crédits ¦ +# Credits
+Spegni i motori e lasci che i predoni vengano da te, nascosta tra le rocce. Rischioso, ma redditizio. ¦ You cut the engines and let the raiders come to you, hidden among the rocks. Risky, but profitable. ¦ Vous coupez les moteurs et laissez les pillards venir à vous, caché parmi les rochers. Risqué, mais rentable. ¦ Du schaltest die Triebwerke ab und lässt die Plünderer zu dir kommen, verborgen zwischen den Felsen. Riskant, aber lohnend.
+Chiedere rinforzi ¦ Request reinforcements ¦ Demander des renforts ¦ Verstärkung anfordern
+-# nemico, -# crediti ¦ -# enemy, -# credits ¦ -# ennemi, -# crédits ¦ -# Feind, -# Credits
+Il Comando manda un cacciatorpediniere a coprirti il fianco: meno nemici, ma anche meno gloria. ¦ Command sends a destroyer to cover your flank: fewer enemies, but less glory too. ¦ Le Commandement envoie un destroyer pour couvrir votre flanc : moins d’ennemis, mais aussi moins de gloire. ¦ Das Kommando schickt einen Zerstörer, der dir die Flanke deckt: weniger Feinde, aber auch weniger Ruhm.
+Offrire una resa onorevole ¦ Offer an honourable surrender ¦ Proposer une reddition honorable ¦ Eine ehrenvolle Kapitulation anbieten
++#% scudi ¦ +#% shields ¦ +#% de boucliers ¦ +#% Schilde
+La risposta è una risata e una salva di colpi. Almeno hai guadagnato il tempo di potenziare gli scudi. ¦ The answer is a laugh and a volley of fire. At least you bought time to boost the shields. ¦ La réponse est un éclat de rire et une salve de tirs. Au moins, vous avez gagné le temps de renforcer les boucliers. ¦ Die Antwort ist Gelächter und eine Salve. Immerhin hast du Zeit gewonnen, die Schilde zu verstärken.
+Tra i relitti galleggiano capsule di salvataggio con alcuni sopravvissuti corsari, feriti e spaventati. ¦ Among the wrecks float escape pods with a few corsair survivors, wounded and frightened. ¦ Parmi les épaves flottent des capsules de sauvetage avec quelques survivants corsaires, blessés et effrayés. ¦ Zwischen den Wracks treiben Rettungskapseln mit einigen überlebenden Korsaren, verletzt und verängstigt.
+Interrogarli ¦ Interrogate them ¦ Les interroger ¦ Verhören
+Parlano in fretta: il loro capo, il Corsaro Rosso, si nasconde nel Cuore dell’Eclisse. Ottieni anche rotte e dati utili. ¦ They talk quickly: their leader, the Red Corsair, is hiding in the Heart of the Eclipse. You also get useful routes and data. ¦ Ils parlent vite : leur chef, le Corsaire rouge, se cache au Cœur de l’Éclipse. Vous obtenez aussi des routes et des données utiles. ¦ Sie reden schnell: Ihr Anführer, der Rote Korsar, versteckt sich im Herzen der Finsternis. Du erhältst außerdem nützliche Routen und Daten.
+Interrogatorio: posizione del Corsaro Rosso. ¦ Interrogation: location of the Red Corsair. ¦ Interrogatoire : position du Corsaire rouge. ¦ Verhör: Position des Roten Korsaren.
+Lasciarli andare con un messaggio ¦ Let them go with a message ¦ Les laisser partir avec un message ¦ Mit einer Botschaft ziehen lassen
+Li lasci con una capsula-radio e un avvertimento. L’equipaggio apprezza la tua clemenza. ¦ You leave them with a radio pod and a warning. The crew appreciates your mercy. ¦ Vous les laissez avec une capsule radio et un avertissement. L’équipage apprécie votre clémence. ¦ Du lässt sie mit einer Funkkapsel und einer Warnung zurück. Die Crew schätzt deine Milde.
+Prigionieri liberati con un monito. ¦ Prisoners freed with a warning. ¦ Prisonniers libérés avec un avertissement. ¦ Gefangene mit einer Warnung freigelassen.
+Avamposto Velari ¦ Velari Outpost ¦ Avant-poste velari ¦ Velari-Außenposten
+Difendere la stazione ¦ Defend the station ¦ Défendre la station ¦ Die Station verteidigen
+I Velari ricordano la sonda restituita e ti accolgono come un’amica. La loro stazione è però minacciata: i corsari preparano un assalto a ondate. L’emissario ti offre scudi di supporto per l’avamposto. ¦ The Velari remember the returned probe and welcome you as a friend. But their station is under threat: the corsairs are preparing an assault in waves. The envoy offers you support shields for the outpost. ¦ Les Velari se souviennent de la sonde rendue et vous accueillent en ami. Mais leur station est menacée : les corsaires préparent un assaut par vagues. L’émissaire vous offre des boucliers de soutien pour l’avant-poste. ¦ Die Velari erinnern sich an die zurückgegebene Sonde und empfangen dich als Freund. Doch ihre Station ist bedroht: Die Korsaren bereiten einen Angriff in Wellen vor. Der Gesandte bietet dir Unterstützungsschilde für den Außenposten an.
+L’avamposto dei Velari chiede aiuto: i corsari preparano un assalto a ondate. Non ti conoscono, e la loro diffidenza è palpabile. ¦ The Velari outpost asks for help: the corsairs are preparing an assault in waves. They don’t know you, and their distrust is palpable. ¦ L’avant-poste des Velari demande de l’aide : les corsaires préparent un assaut par vagues. Ils ne vous connaissent pas, et leur méfiance est palpable. ¦ Der Außenposten der Velari bittet um Hilfe: Die Korsaren bereiten einen Angriff in Wellen vor. Sie kennen dich nicht, und ihr Misstrauen ist spürbar.
+Proporre un’alleanza difensiva ¦ Propose a defensive alliance ¦ Proposer une alliance défensive ¦ Ein Verteidigungsbündnis vorschlagen
+I Velari accettano di mettere a disposizione ogni risorsa… e di restare in prima linea al tuo fianco. ¦ The Velari agree to commit every resource… and to stand on the front line beside you. ¦ Les Velari acceptent de mettre toutes leurs ressources à disposition… et de rester en première ligne à vos côtés. ¦ Die Velari stellen alle Mittel zur Verfügung… und bleiben an deiner Seite an vorderster Front.
+Offrire solo scorta tecnica ¦ Offer technical escort only ¦ N’offrir qu’une escorte technique ¦ Nur technische Eskorte anbieten
++#% scudi, stazione più fragile ¦ +#% shields, weaker station ¦ +#% de boucliers, station plus fragile ¦ +#% Schilde, schwächere Station
+Mantieni la nave libera di manovrare, lasciando che la stazione regga con i propri mezzi. ¦ You keep the ship free to manoeuvre, leaving the station to hold out on its own. ¦ Vous gardez le vaisseau libre de manœuvrer et laissez la station tenir par ses propres moyens. ¦ Du hältst das Schiff manövrierfähig und lässt die Station mit eigenen Mitteln standhalten.
+Quando l’ultima ondata si disperde, l’emissario velari si avvicina con due offerte. ¦ When the last wave scatters, the Velari envoy approaches with two offers. ¦ Quand la dernière vague se disperse, l’émissaire velari s’approche avec deux offres. ¦ Als sich die letzte Welle zerstreut, tritt der velarische Gesandte mit zwei Angeboten an dich heran.
+Accettare il dono: motori sperimentali ¦ Accept the gift: experimental engines ¦ Accepter le cadeau : moteurs expérimentaux ¦ Das Geschenk annehmen: experimentelle Triebwerke
+I tecnici velari installano un nucleo a impulso sperimentale. La Aurora ora è più veloce. ¦ Velari technicians install an experimental impulse core. The Aurora is faster now. ¦ Les techniciens velari installent un noyau à impulsion expérimental. L’Aurora est désormais plus rapide. ¦ Velarische Techniker bauen einen experimentellen Impulskern ein. Die Aurora ist jetzt schneller.
+Motori velari installati sulla Aurora. ¦ Velari engines installed on the Aurora. ¦ Moteurs velari installés sur l’Aurora. ¦ Velari-Triebwerke in die Aurora eingebaut.
+Chiedere un trattato commerciale ¦ Ask for a trade treaty ¦ Demander un traité commercial ¦ Um einen Handelsvertrag bitten
+Firmi un trattato che apre nuove rotte alla Lega. I crediti arrivano subito. ¦ You sign a treaty that opens new routes to the League. The credits arrive at once. ¦ Vous signez un traité qui ouvre de nouvelles routes à la Ligue. Les crédits arrivent aussitôt. ¦ Du unterzeichnest einen Vertrag, der der Liga neue Routen öffnet. Die Credits kommen sofort.
+Trattato commerciale con i Velari. ¦ Trade treaty with the Velari. ¦ Traité commercial avec les Velari. ¦ Handelsvertrag mit den Velari.
+Cuore dell’Eclisse ¦ Heart of the Eclipse ¦ Cœur de l’Éclipse ¦ Herz der Finsternis
+Il Corsaro Rosso ¦ The Red Corsair ¦ Le Corsaire rouge ¦ Der Rote Korsar
+Il Cuore dell’Eclisse è un sistema morente, dove una nana rossa illumina il rifugio del Corsaro Rosso. È la resa dei conti: la sua ammiraglia, la Falce Cremisi, è circondata da incursori. ¦ The Heart of the Eclipse is a dying system, where a red dwarf lights the Red Corsair’s refuge. This is the showdown: his flagship, the Crimson Scythe, is surrounded by raiders. ¦ Le Cœur de l’Éclipse est un système mourant où une naine rouge éclaire le refuge du Corsaire rouge. C’est l’heure des comptes : son vaisseau amiral, la Faux cramoisie, est entouré d’intercepteurs. ¦ Das Herz der Finsternis ist ein sterbendes System, in dem ein roter Zwerg die Zuflucht des Roten Korsaren erhellt. Es ist die Stunde der Abrechnung: Sein Flaggschiff, die Purpursense, ist von Angreifern umringt.
+Assalto frontale ¦ Frontal assault ¦ Assaut frontal ¦ Frontalangriff
+Nessun giro di parole: carichi tutto sull’ammiraglia. Il tattico approva in silenzio. ¦ No beating about the bush: you throw everything at the flagship. The tactical officer silently approves. ¦ Pas de détours : vous misez tout sur le vaisseau amiral. L’officier tactique approuve en silence. ¦ Ohne Umschweife: Du setzt alles auf das Flaggschiff. Der Taktikoffizier nickt schweigend.
+Attacco coordinato ¦ Coordinated attack ¦ Attaque coordonnée ¦ Koordinierter Angriff
+-# nemici di scorta, +#% scudi ¦ -# escort enemies, +#% shields ¦ -# ennemis d’escorte, +#% de boucliers ¦ -# Eskortfeinde, +#% Schilde
+Richiede: alleanza Velari o dati dai prigionieri ¦ Requires: Velari alliance or prisoners’ data ¦ Nécessite : alliance velari ou données des prisonniers ¦ Erfordert: Velari-Bündnis oder Daten der Gefangenen
+Grazie agli alleati e alle informazioni raccolte, colpisci i punti deboli del nemico: meno scorta, più scudi. ¦ Thanks to your allies and the intelligence gathered, you hit the enemy’s weak points: less escort, more shields. ¦ Grâce aux alliés et aux informations recueillies, vous frappez les points faibles de l’ennemi : moins d’escorte, plus de boucliers. ¦ Dank der Verbündeten und der gesammelten Informationen triffst du die Schwachstellen des Feindes: weniger Eskorte, mehr Schilde.
+La Falce Cremisi si spezza in due. Dalla plancia in fiamme, il Corsaro Rosso chiede una tregua. ¦ The Crimson Scythe breaks in two. From the burning bridge, the Red Corsair asks for a truce. ¦ La Faux cramoisie se brise en deux. Depuis la passerelle en flammes, le Corsaire rouge demande une trêve. ¦ Die Purpursense bricht entzwei. Von der brennenden Brücke bittet der Rote Korsar um Waffenruhe.
+Arrestarlo e consegnarlo alla Lega ¦ Arrest him and hand him to the League ¦ L’arrêter et le livrer à la Ligue ¦ Verhaften und der Liga übergeben
+Il Corsaro Rosso viene consegnato alle autorità. Le rotte commerciali della zona tornano sicure. ¦ The Red Corsair is handed over to the authorities. The area’s trade routes are safe again. ¦ Le Corsaire rouge est remis aux autorités. Les routes commerciales de la zone redeviennent sûres. ¦ Der Rote Korsar wird den Behörden übergeben. Die Handelsrouten der Gegend sind wieder sicher.
+Il Corsaro Rosso è in custodia della Lega. ¦ The Red Corsair is in League custody. ¦ Le Corsaire rouge est détenu par la Ligue. ¦ Der Rote Korsar ist in Gewahrsam der Liga.
+Offrirgli un posto nella flotta ¦ Offer him a place in the fleet ¦ Lui offrir une place dans la flotte ¦ Ihm einen Platz in der Flotte anbieten
+Una scommessa audace: un ex corsaro che conosce ogni rotta oscura. Il Comando è perplesso, ma i risultati parleranno. ¦ A bold gamble: a former corsair who knows every dark route. Command is puzzled, but the results will speak. ¦ Un pari audacieux : un ancien corsaire qui connaît toutes les routes obscures. Le Commandement est perplexe, mais les résultats parleront. ¦ Eine kühne Wette: ein Ex-Korsar, der jede dunkle Route kennt. Das Kommando ist skeptisch, aber die Ergebnisse werden für sich sprechen.
+Il Corsaro Rosso entra in flotta, in prova. ¦ The Red Corsair joins the fleet, on probation. ¦ Le Corsaire rouge rejoint la flotte, à l’essai. ¦ Der Rote Korsar tritt der Flotte bei, auf Probe.
+Diario di bordo aperto: la N.E. Aurora lascia il Molo Stellare. ¦ Ship’s log opened: the N.E. Aurora leaves the Stellar Dock. ¦ Journal de bord ouvert : le N.E. Aurora quitte le Quai stellaire. ¦ Logbuch eröffnet: Die N.E. Aurora verlässt das Sternendock.
+Nave distrutta: recuperata alla deriva (-# crediti{}). ¦ Ship destroyed: recovered adrift (-# credits{}). ¦ Vaisseau détruit : récupéré à la dérive (-# crédits{}). ¦ Schiff zerstört: treibend geborgen (-# Credits{}).
+, perso il carico: # unità ¦ , cargo lost: # units ¦ , cargaison perdue : # unités ¦ , Fracht verloren: # Einheiten
+Esploratore bilanciato ¦ Balanced explorer ¦ Explorateur équilibré ¦ Ausgewogener Erkunder
+Cargo leggero ¦ Light freighter ¦ Cargo léger ¦ Leichter Frachter
+Intercettore veloce ¦ Fast interceptor ¦ Intercepteur rapide ¦ Schneller Abfangjäger
+Esploratore a lungo raggio ¦ Long-range explorer ¦ Explorateur longue portée ¦ Langstreckenerkunder
+Pattugliatore ¦ Patrol ship ¦ Patrouilleur ¦ Patrouillenschiff
+Trasporto pesante ¦ Heavy transport ¦ Transport lourd ¦ Schwertransporter
+Incrociatore pesante ¦ Heavy cruiser ¦ Croiseur lourd ¦ Schwerer Kreuzer
+Cacciatorpediniere ¦ Destroyer ¦ Destroyer ¦ Zerstörer
+Corvetta furtiva ¦ Stealth corvette ¦ Corvette furtive ¦ Tarnkorvette
+Nave ammiraglia ¦ Flagship ¦ Vaisseau amiral ¦ Flaggschiff
+Armi ¦ Weapons ¦ Armes ¦ Waffen
++#% danno dei phaser ¦ +#% phaser damage ¦ +#% de dégâts des phaseurs ¦ +#% Phaserschaden
+Cannone a ripetizione ¦ Repeating cannon ¦ Canon à répétition ¦ Schnellfeuerkanone
+Cadenza di fuoco +#% ¦ Rate of fire +#% ¦ Cadence de tir +#% ¦ Feuerrate +#%
+Rack siluri ¦ Torpedo rack ¦ Râtelier à torpilles ¦ Torpedogestell
++# siluri trasportabili ¦ +# torpedo capacity ¦ +# torpilles transportables ¦ +# Torpedos an Bord
+Condensatori degli scudi ¦ Shield capacitors ¦ Condensateurs de bouclier ¦ Schildkondensatoren
++# scudi massimi ¦ +# maximum shields ¦ +# de bouclier maximum ¦ +# maximale Schilde
+Rigeneratore di scudi ¦ Shield regenerator ¦ Régénérateur de bouclier ¦ Schildregenerator
+Gli scudi si ricaricano il doppio più in fretta ¦ Shields recharge twice as fast ¦ Les boucliers se rechargent deux fois plus vite ¦ Schilde laden doppelt so schnell
+Corazza ablativa ¦ Ablative armour ¦ Blindage ablatif ¦ Ablativpanzerung
++# scafo massimo ¦ +# maximum hull ¦ +# de coque maximum ¦ +# maximaler Rumpf
+Squadra di riparazione ¦ Repair crew ¦ Équipe de réparation ¦ Reparaturtrupp
+Lo scafo si ripara da solo se non vieni colpito ¦ The hull repairs itself while you are not being hit ¦ La coque se répare seule tant que vous n’êtes pas touché ¦ Der Rumpf repariert sich selbst, solange du nicht getroffen wirst
+Postbruciatore ¦ Afterburner ¦ Postcombustion ¦ Nachbrenner
+Motori ¦ Engines ¦ Moteurs ¦ Triebwerke
+Boost più potente e che consuma meno energia ¦ Stronger boost that uses less energy ¦ Boost plus puissant et moins gourmand en énergie ¦ Stärkerer Boost bei geringerem Energieverbrauch
+Propulsori di manovra ¦ Manoeuvring thrusters ¦ Propulseurs de manœuvre ¦ Manövrierdüsen
+Virata più rapida (+#%) ¦ Faster turning (+#%) ¦ Virage plus rapide (+#%) ¦ Schnelleres Wenden (+#%)
+Scanner a lungo raggio ¦ Long-range scanner ¦ Scanner longue portée ¦ Langstreckenscanner
+Esplorazione ¦ Exploration ¦ Exploration ¦ Erkundung
+Scansioni più veloci e mappa estesa di # anni luce ¦ Faster scans and map extended by # light-years ¦ Scans plus rapides et carte étendue de # années-lumière ¦ Schnellere Scans und um # Lichtjahre erweiterte Karte
+Raccoglitore ottimizzato ¦ Optimised scoop ¦ Collecteur optimisé ¦ Optimierter Sammler
+Raccolta di idrogeno molto più rapida ¦ Much faster hydrogen collection ¦ Collecte d’hydrogène bien plus rapide ¦ Viel schnelleres Wasserstoffsammeln
+Serbatoio ausiliario ¦ Auxiliary tank ¦ Réservoir auxiliaire ¦ Zusatztank
++# carburante di salto ¦ +# jump fuel ¦ +# de carburant de saut ¦ +# Sprungtreibstoff
+Amplificatore di salto ¦ Jump amplifier ¦ Amplificateur de saut ¦ Sprungverstärker
++# anno luce di raggio di salto ¦ +# light-year of jump range ¦ +# année-lumière de portée de saut ¦ +# Lichtjahr Sprungreichweite
+Stiva modulare ¦ Modular hold ¦ Soute modulaire ¦ Modularer Frachtraum
+Commercio ¦ Trade ¦ Commerce ¦ Handel
++# unità di carico ¦ +# cargo units ¦ +# unités de fret ¦ +# Frachteinheiten
+Stiva schermata ¦ Shielded hold ¦ Soute blindée ¦ Abgeschirmter Frachtraum
+#% di probabilità di superare un controllo di polizia col contrabbando ¦ #% chance of passing a police check with contraband ¦ #% de chances de passer un contrôle de police avec de la contrebande ¦ #% Chance, mit Schmuggelware durch eine Polizeikontrolle zu kommen
+Parte del carico non entra più: persa. ¦ Part of the cargo no longer fits: lost. ¦ Une partie de la cargaison ne rentre plus : perdue. ¦ Ein Teil der Fracht passt nicht mehr: verloren.
+Lega Stellare ¦ Stellar League ¦ Ligue stellaire ¦ Sternenliga
+Corsari di Kharn ¦ Kharn Corsairs ¦ Corsaires de Kharn ¦ Kharn-Korsaren
+Indipendenti ¦ Independents ¦ Indépendants ¦ Unabhängige
+Disabitato ¦ Uninhabited ¦ Inhabité ¦ Unbewohnt
+Nana rossa{} ¦ Red dwarf{} ¦ Naine rouge{} ¦ Roter Zwerg{}
+Nana arancione{} ¦ Orange dwarf{} ¦ Naine orange{} ¦ Oranger Zwerg{}
+Stella gialla{} ¦ Yellow star{} ¦ Étoile jaune{} ¦ Gelber Stern{}
+Stella bianco-gialla{} ¦ Yellow-white star{} ¦ Étoile jaune-blanc{} ¦ Gelbweißer Stern{}
+Stella bianca{} ¦ White star{} ¦ Étoile blanche{} ¦ Weißer Stern{}
+Gigante blu{} ¦ Blue giant{} ¦ Géante bleue{} ¦ Blauer Riese{}
+Gigante rossa{} ¦ Red giant{} ¦ Géante rouge{} ¦ Roter Riese{}
+Nana bianca{} ¦ White dwarf{} ¦ Naine blanche{} ¦ Weißer Zwerg{}
+Mondo oceanico ¦ Ocean world ¦ Monde océanique ¦ Ozeanwelt
+Gigante gassoso ¦ Gas giant ¦ Géante gazeuse ¦ Gasriese
+Mondo roccioso ¦ Rocky world ¦ Monde rocheux ¦ Felswelt
+Mondo di lava ¦ Lava world ¦ Monde de lave ¦ Lavawelt
+Mondo ghiacciato ¦ Ice world ¦ Monde glacé ¦ Eiswelt
+WebGL non disponibile ¦ WebGL not available ¦ WebGL indisponible ¦ WebGL nicht verfügbar
+Questo dispositivo o browser non riesce ad avviare la grafica 3D necessaria al gioco. Prova con un browser aggiornato. ¦ This device or browser cannot start the 3D graphics the game needs. Try an up-to-date browser. ¦ Cet appareil ou ce navigateur ne peut pas lancer les graphismes 3D nécessaires au jeu. Essayez un navigateur à jour. ¦ Dieses Gerät oder dieser Browser kann die nötige 3D-Grafik nicht starten. Versuche es mit einem aktuellen Browser.
+Basso ¦ Low ¦ Bas ¦ Niedrig
+Medio ¦ Medium ¦ Moyen ¦ Mittel
+Alto ¦ High ¦ Élevé ¦ Hoch
+Covo di relitti ¦ Wreck den ¦ Repaire d’épaves ¦ Wrack-Unterschlupf
+Avamposto su asteroide ¦ Asteroid outpost ¦ Avant-poste sur astéroïde ¦ Asteroiden-Außenposten
+Piattaforma industriale ¦ Industrial platform ¦ Plateforme industrielle ¦ Industrieplattform
+Porto spaziale ¦ Spaceport ¦ Port spatial ¦ Raumhafen
+Metropoli orbitale ¦ Orbital metropolis ¦ Métropole orbitale ¦ Orbitalmetropole
+Sviluppo ¦ Development ¦ Développement ¦ Entwicklung
+Stazione: ¦ Station: ¦ Station : ¦ Station:
+Missione completata ¦ Mission complete ¦ Mission accomplie ¦ Mission erfüllt
+Nave distrutta ¦ Ship destroyed ¦ Vaisseau détruit ¦ Schiff zerstört
+Cibo e provviste ¦ Food and supplies ¦ Vivres et provisions ¦ Nahrung und Vorräte
+Acqua e ghiaccio ¦ Water and ice ¦ Eau et glace ¦ Wasser und Eis
+Minerali grezzi ¦ Raw minerals ¦ Minerais bruts ¦ Rohmineralien
+Metalli rari ¦ Rare metals ¦ Métaux rares ¦ Seltene Metalle
+Isotopi ¦ Isotopes ¦ Isotopes ¦ Isotope
+Elettronica ¦ Electronics ¦ Électronique ¦ Elektronik
+Macchinari ¦ Machinery ¦ Machines ¦ Maschinen
+Medicinali ¦ Medicines ¦ Médicaments ¦ Medikamente
+Beni di lusso ¦ Luxury goods ¦ Produits de luxe ¦ Luxusgüter
+Armi leggere ¦ Small arms ¦ Armes légères ¦ Handfeuerwaffen
+Emporio commerciale ¦ Trading post ¦ Comptoir commercial ¦ Handelsposten
+Colonia agricola ¦ Farming colony ¦ Colonie agricole ¦ Agrarkolonie
+Complesso industriale ¦ Industrial complex ¦ Complexe industriel ¦ Industriekomplex
+Stazione mineraria ¦ Mining station ¦ Station minière ¦ Bergbaustation
+Covo dei Corsari ¦ Corsair den ¦ Repaire des Corsaires ¦ Korsarennest
+Merce illegale in questo sistema ¦ Illegal goods in this system ¦ Marchandise illégale dans ce système ¦ In diesem System illegale Ware
+Stiva piena ¦ Hold full ¦ Soute pleine ¦ Frachtraum voll
+Crediti insufficienti ¦ Not enough credits ¦ Crédits insuffisants ¦ Nicht genug Credits
+Niente da vendere ¦ Nothing to sell ¦ Rien à vendre ¦ Nichts zu verkaufen
+Federazione pacifica ¦ Peaceful federation ¦ Fédération pacifique ¦ Friedliche Föderation
+Mondi in pace e pattuglie ovunque: i pirati si vedono di rado e la polizia arriva in fretta. ¦ Worlds at peace and patrols everywhere: pirates are rarely seen and the police arrive fast. ¦ Mondes en paix et patrouilles partout : les pirates se font rares et la police arrive vite. ¦ Friedliche Welten und überall Patrouillen: Piraten sieht man selten, und die Polizei ist schnell da.
+Repubblica ¦ Republic ¦ République ¦ Republik
+Governo eletto, polizia efficiente, commercio regolare. ¦ Elected government, efficient police, regular trade. ¦ Gouvernement élu, police efficace, commerce régulier. ¦ Gewählte Regierung, tüchtige Polizei, geregelter Handel.
+Protettorato aziendale ¦ Corporate protectorate ¦ Protectorat d’entreprise ¦ Konzernprotektorat
+Un consorzio minerario controlla il sistema: la sua sicurezza privata protegge i convogli, non te. ¦ A mining consortium controls the system: its private security protects the convoys, not you. ¦ Un consortium minier contrôle le système : sa sécurité privée protège les convois, pas vous. ¦ Ein Bergbaukonsortium kontrolliert das System: Seine private Sicherheit schützt die Konvois, nicht dich.
+Teocrazia ¦ Theocracy ¦ Théocratie ¦ Theokratie
+Leggi severe: controlli frequenti, il contrabbando è vietato e le multe sono pesanti. ¦ Strict laws: frequent checks, smuggling is banned and fines are heavy. ¦ Lois sévères : contrôles fréquents, contrebande interdite et lourdes amendes. ¦ Strenge Gesetze: häufige Kontrollen, Schmuggel ist verboten und die Strafen sind hoch.
+Avamposto di frontiera ¦ Frontier outpost ¦ Avant-poste frontalier ¦ Grenzaußenposten
+Coloni isolati ai margini: gli aiuti arrivano tardi, se arrivano. ¦ Isolated settlers on the fringe: help comes late, if at all. ¦ Colons isolés aux confins : les secours arrivent tard, s’ils arrivent. ¦ Einsame Siedler am Rand: Hilfe kommt spät, wenn überhaupt.
+Dittatura con ribelli ¦ Dictatorship with rebels ¦ Dictature avec rebelles ¦ Diktatur mit Rebellen
+Il regime governa col pugno di ferro e i ribelli attaccano le sue pattuglie. Aiutare il regime conviene, ma non tutti la pensano così. ¦ The regime rules with an iron fist and the rebels attack its patrols. Helping the regime pays, but not everyone agrees. ¦ Le régime gouverne d’une main de fer et les rebelles attaquent ses patrouilles. Aider le régime rapporte, mais tout le monde n’est pas de cet avis. ¦ Das Regime herrscht mit eiserner Faust, und Rebellen greifen seine Patrouillen an. Dem Regime zu helfen lohnt sich, doch nicht alle sehen das so.
+Guerra civile ¦ Civil war ¦ Guerre civile ¦ Bürgerkrieg
+Due fazioni si contendono il sistema: battaglie frequenti tra navi governative e insorti. ¦ Two factions fight over the system: frequent battles between government ships and insurgents. ¦ Deux factions se disputent le système : batailles fréquentes entre vaisseaux gouvernementaux et insurgés. ¦ Zwei Fraktionen kämpfen um das System: häufige Gefechte zwischen Regierungsschiffen und Aufständischen.
+Anarchia ¦ Anarchy ¦ Anarchie ¦ Anarchie
+Nessuna legge: niente polizia, contrabbando libero, pirati ovunque. ¦ No law: no police, free smuggling, pirates everywhere. ¦ Aucune loi : pas de police, contrebande libre, pirates partout. ¦ Kein Gesetz: keine Polizei, freier Schmuggel, überall Piraten.
+Zona in quarantena ¦ Quarantine zone ¦ Zone de quarantaine ¦ Quarantänezone
+Un esperimento fallito ha liberato sciami di droni impazziti che attaccano qualunque nave. ¦ A failed experiment released swarms of rogue drones that attack any ship. ¦ Une expérience ratée a libéré des essaims de drones fous qui attaquent tout vaisseau. ¦ Ein gescheitertes Experiment hat Schwärme verrückter Drohnen freigesetzt, die jedes Schiff angreifen.
+Covo di pirati ¦ Pirate den ¦ Repaire de pirates ¦ Piratennest
+Roccaforte dei Corsari: gruppi numerosi e, a volte, il loro signore in persona. ¦ Corsair stronghold: large groups and, sometimes, their lord in person. ¦ Bastion des Corsaires : groupes nombreux et, parfois, leur seigneur en personne. ¦ Hochburg der Korsaren: große Gruppen und manchmal ihr Anführer persönlich.
+Spazio selvaggio ¦ Wild space ¦ Espace sauvage ¦ Wilder Raum
+Nessun governo: solo predoni, cercatori e rottami. ¦ No government: only raiders, prospectors and scrap. ¦ Aucun gouvernement : seulement des pillards, des prospecteurs et des épaves. ¦ Keine Regierung: nur Plünderer, Schürfer und Schrott.
+Pericolo ¦ Danger ¦ Danger ¦ Gefahr
+Pericolo #/# ¦ Danger #/# ¦ Danger #/# ¦ Gefahr #/#
+Agente di polizia abbattuto ¦ Police officer shot down ¦ Policier abattu ¦ Polizist abgeschossen
+Mercantile distrutto ¦ Merchant ship destroyed ¦ Navire marchand détruit ¦ Handelsschiff zerstört
+Il signore dei pirati è qui! ¦ The pirate lord is here! ¦ Le seigneur des pirates est là ! ¦ Der Piratenfürst ist hier!
+Contatti ostili: pirati! ¦ Hostile contacts: pirates! ¦ Contacts hostiles : pirates ! ¦ Feindkontakte: Piraten!
+Battaglia in corso: guerra civile ¦ Battle in progress: civil war ¦ Bataille en cours : guerre civile ¦ Laufende Schlacht: Bürgerkrieg
+Scontro tra regime e ribelli ¦ Clash between regime and rebels ¦ Affrontement entre régime et rebelles ¦ Gefecht zwischen Regime und Rebellen
+Sciame di droni in avvicinamento ¦ Drone swarm approaching ¦ Essaim de drones en approche ¦ Drohnenschwarm nähert sich
+Nessuna polizia in questo sistema ¦ No police in this system ¦ Pas de police dans ce système ¦ Keine Polizei in diesem System
+La polizia non ti aiuterà: sei ricercato ¦ The police won’t help you: you are wanted ¦ La police ne vous aidera pas : vous êtes recherché ¦ Die Polizei hilft dir nicht: Du wirst gesucht
+PATTUGLIA IN ARRIVO ({}) ¦ PATROL INBOUND ({}) ¦ PATROUILLE EN ROUTE ({}) ¦ PATROUILLE IM ANFLUG ({})
+Segnale di emergenza: mercantile attaccato ¦ Distress signal: merchant ship under attack ¦ Signal de détresse : navire marchand attaqué ¦ Notsignal: Handelsschiff wird angegriffen
+La polizia richiede un controllo ¦ The police request an inspection ¦ La police demande un contrôle ¦ Die Polizei verlangt eine Kontrolle
+CONTRABBANDO SEQUESTRATO ¦ CONTRABAND SEIZED ¦ CONTREBANDE SAISIE ¦ SCHMUGGELWARE BESCHLAGNAHMT
+multa # cr ¦ fine # cr ¦ amende # cr ¦ Strafe # cr
+Controllo di polizia: sequestrato {}; multa di # crediti. ¦ Police check: {} seized; fine of # credits. ¦ Contrôle de police : {} saisi ; amende de # crédits. ¦ Polizeikontrolle: {} beschlagnahmt; Strafe von # Credits.
+INSORTO ABBATTUTO +# cr ¦ INSURGENT DOWN +# cr ¦ INSURGÉ ABATTU +# cr ¦ AUFSTÄNDISCHER ABGESCHOSSEN +# cr
+RIBELLE ABBATTUTO +# cr ¦ REBEL DOWN +# cr ¦ REBELLE ABATTU +# cr ¦ REBELL ABGESCHOSSEN +# cr
+DRONE DISTRUTTO +# cr ¦ DRONE DESTROYED +# cr ¦ DRONE DÉTRUIT +# cr ¦ DROHNE ZERSTÖRT +# cr
+SCIAME ELIMINATO +# cr ¦ SWARM ELIMINATED +# cr ¦ ESSAIM ÉLIMINÉ +# cr ¦ SCHWARM VERNICHTET +# cr
+Hai distrutto uno sciame di droni: +# crediti. ¦ You destroyed a drone swarm: +# credits. ¦ Vous avez détruit un essaim de drones : +# crédits. ¦ Du hast einen Drohnenschwarm zerstört: +# Credits.
+SIGNORE DEI PIRATI ABBATTUTO +# cr ¦ PIRATE LORD DOWN +# cr ¦ SEIGNEUR DES PIRATES ABATTU +# cr ¦ PIRATENFÜRST ABGESCHOSSEN +# cr
+Hai abbattuto il signore dei pirati di {}: +# crediti. ¦ You shot down the pirate lord of {}: +# credits. ¦ Vous avez abattu le seigneur des pirates de {} : +# crédits. ¦ Du hast den Piratenfürsten von {} abgeschossen: +# Credits.
+PIRATA ABBATTUTO +# cr{} ¦ PIRATE DOWN +# cr{} ¦ PIRATE ABATTU +# cr{} ¦ PIRAT ABGESCHOSSEN +# cr{}
+MERCANTILE PERDUTO ¦ MERCHANT SHIP LOST ¦ NAVIRE MARCHAND PERDU ¦ HANDELSSCHIFF VERLOREN
+MERCANTILE SALVO +# cr ¦ MERCHANT SHIP SAVED +# cr ¦ NAVIRE MARCHAND SAUVÉ +# cr ¦ HANDELSSCHIFF GERETTET +# cr
+Salvato un mercantile dai pirati: +# crediti. ¦ Merchant ship saved from pirates: +# credits. ¦ Navire marchand sauvé des pirates : +# crédits. ¦ Handelsschiff vor Piraten gerettet: +# Credits.
+I corsari ti riconoscono e ti lasciano passare ¦ The corsairs recognise you and let you pass ¦ Les corsaires vous reconnaissent et vous laissent passer ¦ Die Korsaren erkennen dich und lassen dich passieren
+Polizia ¦ Police ¦ Police ¦ Polizei
+Nemico ¦ Enemy ¦ Ennemi ¦ Feind
+Ostile ¦ Hostile ¦ Hostile ¦ Feindselig
+Neutrale ¦ Neutral ¦ Neutre ¦ Neutral
+Amico ¦ Friend ¦ Ami ¦ Freund
+Alleato ¦ Ally ¦ Allié ¦ Verbündeter
+Pirata ricercato ¦ Wanted pirate ¦ Pirate recherché ¦ Gesuchter Pirat
+Capitano corsaro ¦ Corsair captain ¦ Capitaine corsaire ¦ Korsarenkapitän
+Signore dei pirati ¦ Pirate lord ¦ Seigneur des pirates ¦ Piratenfürst
+Occhio Nero ¦ Black Eye ¦ Œil Noir ¦ Schwarzauge
+Lama Rossa ¦ Red Blade ¦ Lame Rouge ¦ Rote Klinge
+il Macellaio ¦ the Butcher ¦ le Boucher ¦ der Schlächter
+l’Ombra ¦ the Shadow ¦ l’Ombre ¦ der Schatten
+Mano Fredda ¦ Cold Hand ¦ Main Froide ¦ Kalte Hand
+il Corvo ¦ the Raven ¦ le Corbeau ¦ der Rabe
+la Vedova ¦ the Widow ¦ la Veuve ¦ die Witwe
+Tempesta ¦ Storm ¦ Tempête ¦ Sturm
+{} «{}» ¦ {} “{}” ¦ {} « {} » ¦ {} „{}“
+Offerta non più disponibile ¦ Offer no longer available ¦ Offre plus disponible ¦ Angebot nicht mehr verfügbar
+Puoi avere al massimo # taglie attive ¦ You can have at most # active bounties ¦ Vous pouvez avoir au maximum # primes actives ¦ Du kannst höchstens # aktive Kopfgelder haben
+Serve reputazione #+ con {} ¦ Reputation #+ with {} required ¦ Réputation #+ requise auprès de : {} ¦ Ruf #+ nötig bei: {}
+Taglia accettata: {} ({}) nel sistema {}, # crediti. ¦ Bounty accepted: {} ({}) in the {} system, # credits. ¦ Prime acceptée : {} ({}) dans le système {}, # crédits. ¦ Kopfgeld angenommen: {} ({}) im System {}, # Credits.
+Taglia scaduta: {}. ¦ Bounty expired: {}. ¦ Prime expirée : {}. ¦ Kopfgeld abgelaufen: {}.
+TAGLIA SCADUTA: {} ¦ BOUNTY EXPIRED: {} ¦ PRIME EXPIRÉE : {} ¦ KOPFGELD ABGELAUFEN: {}
+RICERCATO INDIVIDUATO: {} ¦ WANTED TARGET SPOTTED: {} ¦ CIBLE RECHERCHÉE REPÉRÉE : {} ¦ GESUCHTER ENTDECKT: {}
+TAGLIA RISCOSSA +# cr ¦ BOUNTY COLLECTED +# cr ¦ PRIME ENCAISSÉE +# cr ¦ KOPFGELD KASSIERT +# cr
+Taglia riscossa: {} eliminato, # crediti ({} +# reputazione). ¦ Bounty collected: {} eliminated, # credits ({} +# reputation). ¦ Prime encaissée : {} éliminé, # crédits ({} +# de réputation). ¦ Kopfgeld kassiert: {} ausgeschaltet, # Credits ({} +# Ruf).
+Taglia: {} ¦ Bounty: {} ¦ Prime : {} ¦ Kopfgeld: {}
+{} — {} (# al) ¦ {} — {} (# ly) ¦ {} — {} (# al) ¦ {} — {} (# Lj)
+Taglie attive ¦ Active bounties ¦ Primes actives ¦ Aktive Kopfgelder
+Taglie attive #/# ¦ Active bounties #/# ¦ Primes actives #/# ¦ Aktive Kopfgelder #/#
+Pattuglia ostile: sei ricercato! ¦ Hostile patrol: you are wanted! ¦ Patrouille hostile : vous êtes recherché ! ¦ Feindliche Patrouille: Du wirst gesucht!
+AGENTE ABBATTUTO ¦ OFFICER DOWN ¦ POLICIER ABATTU ¦ POLIZIST ABGESCHOSSEN
+FUOCO AMICO! ATTENTO A DOVE SPARI ¦ FRIENDLY FIRE! WATCH WHERE YOU SHOOT ¦ TIR AMI ! REGARDEZ OÙ VOUS TIREZ ¦ EIGENBESCHUSS! PASS AUF, WOHIN DU SCHIESST
+Hai abbattuto un agente di polizia: la reputazione con le forze dell'ordine è crollata. ¦ You shot down a police officer: your reputation with law enforcement has collapsed. ¦ Vous avez abattu un policier : votre réputation auprès des forces de l’ordre s’est effondrée. ¦ Du hast einen Polizisten abgeschossen: Dein Ruf bei den Ordnungskräften ist eingebrochen.
+Hai distrutto un mercantile innocente. ¦ You destroyed an innocent merchant ship. ¦ Vous avez détruit un navire marchand innocent. ¦ Du hast ein unschuldiges Handelsschiff zerstört.
+Arrivo nel sistema {}. ¦ Arrival in the {} system. ¦ Arrivée dans le système {}. ¦ Ankunft im System {}.
+Scansione di {}… #% ¦ Scanning {}… #% ¦ Scan de {}… #% ¦ Scanne {}… #%
+{} SCANSIONATO +# cr ¦ {} SCANNED +# cr ¦ {} SCANNÉ +# cr ¦ {} GESCANNT +# cr
+Scansionato {} ({}): +# crediti. ¦ Scanned {} ({}): +# credits. ¦ {} scanné ({}) : +# crédits. ¦ {} gescannt ({}): +# Credits.
+Sistema {} mappato per intero: +# crediti. ¦ {} system fully mapped: +# credits. ¦ Système {} entièrement cartographié : +# crédits. ¦ System {} vollständig kartiert: +# Credits.
+SISTEMA MAPPATO +# cr ¦ SYSTEM MAPPED +# cr ¦ SYSTÈME CARTOGRAPHIÉ +# cr ¦ SYSTEM KARTIERT +# cr
+Raccolta idrogeno ¦ Collecting hydrogen ¦ Collecte d’hydrogène ¦ Sammle Wasserstoff
+Scansione della polizia in corso… #% ¦ Police scan in progress… #% ¦ Scan de police en cours… #% ¦ Polizeiscan läuft… #%
+CONTROLLO SUPERATO: NESSUNA ANOMALIA ¦ CHECK PASSED: NO ANOMALIES ¦ CONTRÔLE PASSÉ : AUCUNE ANOMALIE ¦ KONTROLLE BESTANDEN: KEINE AUFFÄLLIGKEITEN
+La stiva schermata ha ingannato i sensori della polizia. ¦ The shielded hold fooled the police sensors. ¦ La soute blindée a trompé les capteurs de la police. ¦ Der abgeschirmte Frachtraum hat die Polizeisensoren getäuscht.
+Salto verso {}: # anni luce. ¦ Jump to {}: # light-years. ¦ Saut vers {} : # années-lumière. ¦ Sprung nach {}: # Lichtjahre.
+Avvicinati alla stazione ¦ Get closer to the station ¦ Approchez-vous de la station ¦ Fliege näher an die Station
+Nemici in zona: impossibile attraccare ¦ Enemies nearby: cannot dock ¦ Ennemis à proximité : amarrage impossible ¦ Feinde in der Nähe: Andocken unmöglich
+{}: ATTRACCO NEGATO, SEI UN NEMICO ¦ {}: DOCKING DENIED, YOU ARE AN ENEMY ¦ {} : AMARRAGE REFUSÉ, VOUS ÊTES UN ENNEMI ¦ {}: ANDOCKEN VERWEIGERT, DU BIST EIN FEIND
+Rallenta per attraccare ¦ Slow down to dock ¦ Ralentissez pour vous amarrer ¦ Zum Andocken langsamer werden
+Carburante di salto ¦ Jump fuel ¦ Carburant de saut ¦ Sprungtreibstoff
+# cr per anno luce ¦ # cr per light-year ¦ # cr par année-lumière ¦ # cr pro Lichtjahr
+Integrità dello scafo ¦ Hull integrity ¦ Intégrité de la coque ¦ Rumpfintegrität
+Reputazione ¦ Reputation ¦ Réputation ¦ Ruf
+Reputazione alta: sconti su carburante, riparazioni e merci. Sotto −# la polizia ti dà la caccia; sotto −# ti negano l'attracco. ¦ High reputation: discounts on fuel, repairs and goods. Below −# the police hunt you; below −# you are denied docking. ¦ Réputation élevée : remises sur le carburant, les réparations et les marchandises. Sous −#, la police vous traque ; sous −#, l’amarrage vous est refusé. ¦ Hoher Ruf: Rabatte auf Treibstoff, Reparaturen und Waren. Unter −# jagt dich die Polizei; unter −# wird dir das Andocken verweigert.
+Pieno ¦ Full ¦ Plein ¦ Voll
+Quanto posso ¦ What I can ¦ Au maximum ¦ So viel wie möglich
+Ripara ¦ Repair ¦ Réparer ¦ Reparieren
+Integro ¦ Intact ¦ Intacte ¦ Unbeschädigt
+Paga un'ammenda ¦ Pay a fine ¦ Payer une amende ¦ Strafe zahlen
+# cr (+# reputazione) ¦ # cr (+# reputation) ¦ # cr (+# de réputation) ¦ # cr (+# Ruf)
+Il Covo non ha bacheca ufficiale: qui non si fanno domande. ¦ The Den has no official board: no questions are asked here. ¦ Le Repaire n’a pas de tableau officiel : ici, on ne pose pas de questions. ¦ Das Nest hat kein offizielles Brett: Hier werden keine Fragen gestellt.
+Avamposto automatico: nessuna bacheca. ¦ Automated outpost: no board. ¦ Avant-poste automatisé : pas de tableau. ¦ Automatischer Außenposten: kein Brett.
+Nessuna. Accetta un incarico e vai nel sistema indicato: il bersaglio comparirà poco dopo l'arrivo. Il pagamento è immediato. ¦ None. Accept a contract and go to the system shown: the target will appear shortly after you arrive. Payment is immediate. ¦ Aucune. Acceptez un contrat et rendez-vous dans le système indiqué : la cible apparaîtra peu après votre arrivée. Le paiement est immédiat. ¦ Keine. Nimm einen Auftrag an und fliege ins angegebene System: Das Ziel erscheint kurz nach der Ankunft. Die Bezahlung erfolgt sofort.
+richiede reputazione #+ ¦ requires reputation #+ ¦ réputation #+ requise ¦ erfordert Ruf #+
+richiede reputazione -#+ ¦ requires reputation -#+ ¦ réputation -#+ requise ¦ erfordert Ruf -#+
+Bloccata ¦ Locked ¦ Bloquée ¦ Gesperrt
+Accetta ¦ Accept ¦ Accepter ¦ Annehmen
+# al ¦ # ly ¦ # al ¦ # Lj
+Nessuna offerta al momento. Torna dopo qualche salto. ¦ No offers right now. Come back after a few jumps. ¦ Aucune offre pour le moment. Revenez après quelques sauts. ¦ Derzeit keine Angebote. Komm nach ein paar Sprüngen wieder.
+# attivi ¦ # active ¦ # actifs ¦ # aktiv
+Mercato condiviso: i prezzi cambiano con gli scambi di tutti i piloti ¦ Shared market: prices change with every pilot’s trades ¦ Marché partagé : les prix évoluent selon les échanges de tous les pilotes ¦ Gemeinsamer Markt: Die Preise ändern sich mit den Geschäften aller Piloten
+Illegale qui ¦ Illegal here ¦ Illégal ici ¦ Hier illegal
+Offerta ¦ Bargain ¦ Bonne affaire ¦ Günstig
+Richiesta ¦ In demand ¦ Demandé ¦ Gefragt
+hai # (medio #{} ¦ you have # (average #{} ¦ vous en avez # (moyenne #{} ¦ du hast # (Schnitt #{}
+Compra # ¦ Buy # ¦ Achat # ¦ Kauf #
+Vendi # ¦ Sell # ¦ Vente # ¦ Verkauf #
+Compra ¦ Buy ¦ Acheter ¦ Kaufen
+Tutto ¦ All ¦ Tout ¦ Alles
+Avamposto automatico ¦ Automated outpost ¦ Avant-poste automatisé ¦ Automatischer Außenposten
+Servizi ¦ Services ¦ Services ¦ Dienste
+Mercato ¦ Market ¦ Marché ¦ Markt
+Taglie ¦ Bounties ¦ Primes ¦ Kopfgelder
+Riparti ¦ Undock ¦ Repartir ¦ Ablegen
+Bacheca ¦ Board ¦ Tableau ¦ Brett
+raggio di salto ¦ jump range ¦ portée de saut ¦ Sprungreichweite
+# / # al ¦ # / # ly ¦ # / # al ¦ # / # Lj
+raggio # al ¦ range # ly ¦ portée # al ¦ Reichweite # Lj
+Tocca un sistema sulla mappa per selezionarlo. Trascina per spostarti, rotella o + / − per lo zoom. ¦ Tap a system on the map to select it. Drag to move, wheel or + / − to zoom. ¦ Touchez un système sur la carte pour le sélectionner. Faites glisser pour vous déplacer, molette ou + / − pour zoomer. ¦ Tippe auf ein System, um es auszuwählen. Ziehen zum Bewegen, Mausrad oder + / − zum Zoomen.
+Sei già qui ¦ You are already here ¦ Vous y êtes déjà ¦ Du bist schon hier
+Fuori portata ¦ Out of range ¦ Hors de portée ¦ Außer Reichweite
+Servono # al di carburante ¦ # ly of fuel needed ¦ # al de carburant nécessaires ¦ # Lj Treibstoff nötig
+dominio sconosciuto ¦ unknown control ¦ contrôle inconnu ¦ unbekannte Herrschaft
+Distanza # al ¦ Distance # ly ¦ Distance # al ¦ Entfernung # Lj
+costo # al ¦ cost # ly ¦ coût # al ¦ Kosten # Lj
+stazione ¦ station ¦ station ¦ Station
+cintura ¦ belt ¦ ceinture ¦ Gürtel
+Pianeti: # ¦ Planets: # ¦ Planètes : # ¦ Planeten: #
+Scansionati: #/# ¦ Scanned: #/# ¦ Scannées : #/# ¦ Gescannt: #/#
+Non ancora visitato ¦ Not visited yet ¦ Pas encore visité ¦ Noch nicht besucht
+SALTA ¦ JUMP ¦ SAUTER ¦ SPRINGEN
+Nemici nelle vicinanze: impossibile calcolare il salto. ¦ Enemies nearby: cannot calculate the jump. ¦ Ennemis à proximité : impossible de calculer le saut. ¦ Feinde in der Nähe: Sprung kann nicht berechnet werden.
+Troppo vicino a un pianeta: allontanati per calcolare la rotta. ¦ Too close to a planet: move away to calculate the course. ¦ Trop près d’une planète : éloignez-vous pour calculer la route. ¦ Zu nah an einem Planeten: Entferne dich, um den Kurs zu berechnen.
+Troppo vicino alla stazione: allontanati per calcolare la rotta. ¦ Too close to the station: move away to calculate the course. ¦ Trop près de la station : éloignez-vous pour calculer la route. ¦ Zu nah an der Station: Entferne dich, um den Kurs zu berechnen.
+SALTO VERSO {} ¦ JUMP TO {} ¦ SAUT VERS {} ¦ SPRUNG NACH {}
+Esplorazione sospesa nel sistema {}. ¦ Exploration paused in the {} system. ¦ Exploration suspendue dans le système {}. ¦ Erkundung im System {} unterbrochen.
+Limite del settore ¦ Sector boundary ¦ Limite du secteur ¦ Sektorgrenze
+Stazione perduta ¦ Station lost ¦ Station perdue ¦ Station verloren
+Scansione in corso #% ¦ Scanning #% ¦ Scan en cours #% ¦ Scan läuft #%
+Anomalia scansionata ¦ Anomaly scanned ¦ Anomalie scannée ¦ Anomalie gescannt
+Nuova ondata in arrivo ¦ New wave incoming ¦ Nouvelle vague en approche ¦ Neue Welle im Anflug
+Elimina i nemici: # ¦ Eliminate the enemies: # ¦ Éliminez les ennemis : # ¦ Feinde ausschalten: #
+Scansiona le anomalie: #/# ¦ Scan the anomalies: #/# ¦ Scannez les anomalies : #/# ¦ Anomalien scannen: #/#
+Ostili nel settore: # ¦ Hostiles in the sector: # ¦ Hostiles dans le secteur : # ¦ Feinde im Sektor: #
+Difendi la stazione: # s ¦ Defend the station: # s ¦ Défendez la station : # s ¦ Station verteidigen: # s
+Elimina gli ultimi attaccanti ¦ Eliminate the last attackers ¦ Éliminez les derniers assaillants ¦ Letzte Angreifer ausschalten
+Integrità stazione: #% ¦ Station integrity: #% ¦ Intégrité de la station : #% ¦ Stationsintegrität: #%
+Ostili: # ¦ Hostiles: # ¦ Hostiles : # ¦ Feinde: #
+Distruggi la Falce Cremisi: #% ¦ Destroy the Crimson Scythe: #% ¦ Détruisez la Faux cramoisie : #% ¦ Zerstöre die Purpursense: #%
+Ammiraglia distrutta! ¦ Flagship destroyed! ¦ Vaisseau amiral détruit ! ¦ Flaggschiff zerstört!
+Scorta rimasta: # ¦ Escort remaining: # ¦ Escorte restante : # ¦ Verbleibende Eskorte: #
+polizia in zona ¦ police in the area ¦ police dans la zone ¦ Polizei in der Nähe
+Pianeti scansionati #/# ¦ Planets scanned #/# ¦ Planètes scannées #/# ¦ Planeten gescannt #/#
+VEL # ¦ SPD # ¦ VIT # ¦ TEMPO #
+ACC #% ¦ THR #% ¦ GAZ #% ¦ SCHUB #%
+SILURI # ¦ TORPS # ¦ TORP # ¦ TORP #
+CARB #/# ¦ FUEL #/# ¦ CARB #/# ¦ TREIB #/#
+STIVA #/# ¦ HOLD #/# ¦ SOUTE #/# ¦ FRACHT #/#
+Pausa ¦ Paused ¦ Pause ¦ Pause
+Sterzo col mouse attivo ¦ Mouse steering on ¦ Pilotage à la souris activé ¦ Maussteuerung an
+Solo tastiera ¦ Keyboard only ¦ Clavier seul ¦ Nur Tastatur
+CONFERMA? ¦ CONFIRM? ¦ CONFIRMER ? ¦ BESTÄTIGEN?
+ESCI ¦ EXIT ¦ QUITTER ¦ VERLASSEN
+Trascina per ruotare ¦ Drag to rotate ¦ Glissez pour faire pivoter ¦ Ziehen zum Drehen
+pizzica per lo zoom ¦ pinch to zoom ¦ pincez pour zoomer ¦ Finger spreizen zum Zoomen
+rotella per lo zoom ¦ wheel to zoom ¦ molette pour zoomer ¦ Mausrad zum Zoomen
+Esplora. Scegli. Combatti. ¦ Explore. Choose. Fight. ¦ Explorez. Choisissez. Combattez. ¦ Erkunde. Entscheide. Kämpfe.
+Grafica: {} ¦ Graphics: {} ¦ Graphismes : {} ¦ Grafik: {}
+Schermo intero ¦ Full screen ¦ Plein écran ¦ Vollbild
+Comandi touch ¦ Touch controls ¦ Commandes tactiles ¦ Touch-Steuerung
+joystick a sinistra per virare, ▲▼ per l’acceleratore, FUOCO, SILURO e BOOST a destra. ¦ joystick on the left to steer, ▲▼ for the throttle, FIRE, TORPEDO and BOOST on the right. ¦ joystick à gauche pour virer, ▲▼ pour les gaz, FEU, TORPILLE et BOOST à droite. ¦ Joystick links zum Lenken, ▲▼ für den Schub, FEUER, TORPEDO und BOOST rechts.
+mouse per dirigere la nave ¦ mouse to steer the ship ¦ souris pour diriger le vaisseau ¦ Maus zum Lenken
+click sinistro phaser ¦ left click phasers ¦ clic gauche phaseurs ¦ Linksklick Phaser
+click destro siluro ¦ right click torpedo ¦ clic droit torpille ¦ Rechtsklick Torpedo
+rotella acceleratore. ¦ wheel throttle. ¦ molette gaz. ¦ Mausrad Schub.
+Tastiera ¦ Keyboard ¦ Clavier ¦ Tastatur
+W/S acceleratore ¦ W/S throttle ¦ W/S gaz ¦ W/S Schub
+frecce o A/D virata ¦ arrows or A/D turn ¦ flèches ou A/D virage ¦ Pfeile oder A/D Lenken
+Spazio phaser ¦ Space phasers ¦ Espace phaseurs ¦ Leertaste Phaser
+F siluro ¦ F torpedo ¦ F torpille ¦ F Torpedo
+Maiusc boost ¦ Shift boost ¦ Maj boost ¦ Umschalt Boost
+#/#/# energia ¦ #/#/# power ¦ #/#/# énergie ¦ #/#/# Energie
+T bersaglio ¦ T target ¦ T cible ¦ T Ziel
+P pausa ¦ P pause ¦ P pause ¦ P Pause
+M mouse on/off ¦ M mouse on/off ¦ M souris on/off ¦ M Maus an/aus
+H aiuto. ¦ H help. ¦ H aide. ¦ H Hilfe.
+Sincronizzo con il server… ¦ Syncing with the server… ¦ Synchronisation avec le serveur… ¦ Synchronisiere mit dem Server…
+Sicuro? Cancella il salvataggio ¦ Sure? Delete the save ¦ Sûr ? Effacer la sauvegarde ¦ Sicher? Spielstand löschen
+Nuova partita ¦ New game ¦ Nouvelle partie ¦ Neues Spiel
+Continua ¦ Continue ¦ Continuer ¦ Fortsetzen
+Mappa ¦ Map ¦ Carte ¦ Karte
+Galassia ¦ Galaxy ¦ Galaxie ¦ Galaxie
+Nave ¦ Ship ¦ Vaisseau ¦ Schiff
+Hangar ¦ Hangar ¦ Hangar ¦ Hangar
+Moduli ¦ Modules ¦ Modules ¦ Module
+Diario ¦ Log ¦ Journal ¦ Logbuch
+Universo condiviso ¦ Shared universe ¦ Univers partagé ¦ Gemeinsames Universum
+Galassia privata ¦ Private galaxy ¦ Galaxie privée ¦ Private Galaxie
+Genera la galassia e parti ¦ Generate the galaxy and go ¦ Générer la galaxie et partir ¦ Galaxie erzeugen und starten
+Nell'universo condiviso tutti i piloti hanno la stessa mappa, lo stesso mercato e le stesse taglie. ¦ In the shared universe all pilots have the same map, the same market and the same bounties. ¦ Dans l’univers partagé, tous les pilotes ont la même carte, le même marché et les mêmes primes. ¦ Im gemeinsamen Universum haben alle Piloten dieselbe Karte, denselben Markt und dieselben Kopfgelder.
+Esplorazione libera ¦ Free exploration ¦ Exploration libre ¦ Freie Erkundung
+Una galassia generata a caso, tutta da scoprire: salta tra i sistemi stellari entro # anni luce, scansiona i pianeti per guadagnare crediti, raccogli idrogeno dai giganti gassosi e rifornisciti alle stazioni. ¦ A randomly generated galaxy, yours to discover: jump between star systems within # light-years, scan planets to earn credits, collect hydrogen from gas giants and refuel at stations. ¦ Une galaxie générée au hasard, à découvrir entièrement : sautez entre les systèmes stellaires à moins de # années-lumière, scannez les planètes pour gagner des crédits, collectez l’hydrogène des géantes gazeuses et ravitaillez-vous aux stations. ¦ Eine zufällig erzeugte Galaxie voller Entdeckungen: Springe zwischen Sternsystemen im Umkreis von # Lichtjahren, scanne Planeten für Credits, sammle Wasserstoff von Gasriesen und tanke an Stationen.
+Carburante # / # al ¦ Fuel # / # ly ¦ Carburant # / # al ¦ Treibstoff # / # Lj
+raggio di salto # al ¦ jump range # ly ¦ portée de saut # al ¦ Sprungreichweite # Lj
+Sistemi noti # ¦ Known systems # ¦ Systèmes connus # ¦ Bekannte Systeme #
+visitati # ¦ visited # ¦ visités # ¦ besucht #
+pianeti scansionati # ¦ planets scanned # ¦ planètes scannées # ¦ gescannte Planeten #
+# al percorsi ¦ # ly travelled ¦ # al parcourues ¦ # Lj zurückgelegt
+Taglie riscosse # ¦ Bounties collected # ¦ Primes encaissées # ¦ Kassierte Kopfgelder #
+Parti in esplorazione ¦ Start exploring ¦ Partir en exploration ¦ Erkundung starten
+stazione orbitale ¦ orbital station ¦ station orbitale ¦ Orbitalstation
+cintura di asteroidi ¦ asteroid belt ¦ ceinture d’astéroïdes ¦ Asteroidengürtel
+Sicuro? Azzera la mappa ¦ Sure? Reset the map ¦ Sûr ? Réinitialiser la carte ¦ Sicher? Karte zurücksetzen
+Azzera la mia mappa ¦ Reset my map ¦ Réinitialiser ma carte ¦ Meine Karte zurücksetzen
+Nuova galassia ¦ New galaxy ¦ Nouvelle galaxie ¦ Neue Galaxie
+Missione interrotta ¦ Mission interrupted ¦ Mission interrompue ¦ Mission unterbrochen
+{}: salvata all'avvio. Puoi riprenderla dall'inizio. ¦ {}: saved at launch. You can restart it from the beginning. ¦ {} : sauvegardée au lancement. Vous pouvez la reprendre depuis le début. ¦ {}: beim Start gespeichert. Du kannst sie von vorn beginnen.
+Riprendi ¦ Resume ¦ Reprendre ¦ Fortsetzen
+Scarta ¦ Discard ¦ Abandonner ¦ Verwerfen
+Completata ¦ Completed ¦ Terminée ¦ Abgeschlossen
+Ripeti ¦ Replay ¦ Rejouer ¦ Wiederholen
+Rotta ¦ Set course ¦ Cap ¦ Kurs setzen
+Slot #/# ¦ Slots #/# ¦ Emplacements #/# ¦ Plätze #/#
+Compra una volta, monta su qualunque nave (un solo esemplare per nave). ¦ Buy once, fit on any ship (one of each per ship). ¦ Achetez une fois, montez sur n’importe quel vaisseau (un exemplaire par vaisseau). ¦ Einmal kaufen, in jedes Schiff einbauen (ein Exemplar pro Schiff).
+Compra una volta, monta su qualunque nave (un solo esemplare per nave).{} ¦ Buy once, fit on any ship (one of each per ship).{} ¦ Achetez une fois, montez sur n’importe quel vaisseau (un exemplaire par vaisseau).{} ¦ Einmal kaufen, in jedes Schiff einbauen (ein Exemplar pro Schiff).{}
+Smonta ¦ Remove ¦ Démonter ¦ Ausbauen
+Monta ¦ Fit ¦ Monter ¦ Einbauen
+Slot pieni ¦ Slots full ¦ Emplacements pleins ¦ Plätze voll
+Montato ¦ Fitted ¦ Monté ¦ Eingebaut
+Posseduto ¦ Owned ¦ Possédé ¦ Im Besitz
+Modello personalizzato ¦ Custom model ¦ Modèle personnalisé ¦ Eigenes Modell
+Modello originale ¦ Original model ¦ Modèle d’origine ¦ Originalmodell
+Carica GLB ¦ Load GLB ¦ Charger un GLB ¦ GLB laden
+Ruota #° ¦ Rotate #° ¦ Pivoter de #° ¦ Um #° drehen
+Ripristina ¦ Restore ¦ Rétablir ¦ Zurücksetzen
+Salto +# ¦ Jump +# ¦ Saut +# ¦ Sprung +#
+Scafo # ¦ Hull # ¦ Coque # ¦ Rumpf #
+Scudi # ¦ Shields # ¦ Boucliers # ¦ Schilde #
+Vel #% ¦ Speed #% ¦ Vit #% ¦ Tempo #%
+Stiva # ¦ Hold # ¦ Soute # ¦ Fracht #
+Carb # ¦ Fuel # ¦ Carb # ¦ Treibst. #
+In anteprima: ¦ Previewing: ¦ En aperçu : ¦ In der Vorschau:
+Cantiere navale ¦ Shipyard ¦ Chantier naval ¦ Werft
+# modelli, premi 👁 per vederli e trascina la nave per ruotarla. Gli upgrade restano a bordo di qualunque nave. ¦ # models, press 👁 to view them and drag the ship to rotate it. Upgrades stay aboard whichever ship you use. ¦ # modèles, appuyez sur 👁 pour les voir et faites glisser le vaisseau pour le faire pivoter. Les améliorations restent à bord de n’importe quel vaisseau. ¦ # Modelle: Drücke 👁 zum Ansehen und ziehe das Schiff, um es zu drehen. Upgrades bleiben auf jedem Schiff erhalten.
+Colore degli accenti ¦ Accent colour ¦ Couleur des accents ¦ Akzentfarbe
+Colore # ¦ Colour # ¦ Couleur # ¦ Farbe #
+Avanzato: puoi anche usare un tuo modello 3D in formato ¦ Advanced: you can also use your own 3D model in the format ¦ Avancé : vous pouvez aussi utiliser votre propre modèle 3D au format ¦ Fortgeschritten: Du kannst auch ein eigenes 3D-Modell verwenden, im Format
+. Se appare girato, usa «Ruota #°». ¦ . If it appears turned, use “Rotate #°”. ¦ . S’il apparaît tourné, utilisez « Pivoter de #° ». ¦ . Wenn es verdreht erscheint, nutze „Um #° drehen“.
+In uso ¦ In use ¦ Utilisé ¦ In Gebrauch
+Posseduta ¦ Owned ¦ Possédé ¦ Im Besitz
+Chiudi ¦ Close ¦ Fermer ¦ Schließen
+Guarda ¦ View ¦ Voir ¦ Ansehen
+Equipaggia ¦ Use ¦ Équiper ¦ Verwenden
+Modello GLB: giocatore ¦ GLB model: player ¦ Modèle GLB : joueur ¦ GLB-Modell: Spieler
+Sostituisce lo scafo scelto sopra ¦ Replaces the hull chosen above ¦ Remplace la coque choisie ci-dessus ¦ Ersetzt den oben gewählten Rumpf
+Modello GLB: nemici ¦ GLB model: enemies ¦ Modèle GLB : ennemis ¦ GLB-Modell: Feinde
+Usato per corsari e ammiraglia ¦ Used for corsairs and flagship ¦ Utilisé pour les corsaires et le vaisseau amiral ¦ Für Korsaren und Flaggschiff
+Diario di bordo ¦ Ship’s log ¦ Journal de bord ¦ Logbuch
+Audio: attivo ¦ Sound: on ¦ Son : activé ¦ Ton: an
+Audio: spento ¦ Sound: off ¦ Son : coupé ¦ Ton: aus
+Musica: attiva ¦ Music: on ¦ Musique : activée ¦ Musik: an
+Musica: spenta ¦ Music: off ¦ Musique : coupée ¦ Musik: aus
+Asse Y: invertito ¦ Y axis: inverted ¦ Axe Y : inversé ¦ Y-Achse: invertiert
+Asse Y: normale ¦ Y axis: normal ¦ Axe Y : normal ¦ Y-Achse: normal
+Plancia di comando ¦ Command bridge ¦ Passerelle ¦ Kommandobrücke
+Hai già completato questa missione. Puoi ripeterla per guadagnare crediti (#% della ricompensa) e allenarti. ¦ You have already completed this mission. You can replay it to earn credits (#% of the reward) and practise. ¦ Vous avez déjà terminé cette mission. Vous pouvez la rejouer pour gagner des crédits (#% de la récompense) et vous entraîner. ¦ Du hast diese Mission schon abgeschlossen. Du kannst sie wiederholen, um Credits (#% der Belohnung) zu verdienen und zu üben.
+Decolla ¦ Launch ¦ Décoller ¦ Starten
+Indietro ¦ Back ¦ Retour ¦ Zurück
+Avvia missione ¦ Start mission ¦ Lancer la mission ¦ Mission starten
+Missione fallita ¦ Mission failed ¦ Mission échouée ¦ Mission gescheitert
+La Aurora è stata costretta a ritirarsi, gravemente danneggiata. L’equipaggio ha salvato lo scafo (restano solo il #% dell’integrità) ma i costi di recupero ammontano a # crediti. ¦ The Aurora was forced to withdraw, badly damaged. The crew saved the hull (only #% integrity left), but recovery costs come to # credits. ¦ L’Aurora a dû se replier, gravement endommagée. L’équipage a sauvé la coque (il ne reste que #% d’intégrité), mais les frais de récupération s’élèvent à # crédits. ¦ Die Aurora musste sich schwer beschädigt zurückziehen. Die Crew hat den Rumpf gerettet (nur noch #% Integrität), doch die Bergung kostet # Credits.
+Torna in plancia ¦ Back to the bridge ¦ Retour à la passerelle ¦ Zurück zur Brücke
+Nemici abbattuti: ¦ Enemies shot down: ¦ Ennemis abattus : ¦ Abgeschossene Feinde:
+Ricompensa: ¦ Reward: ¦ Récompense : ¦ Belohnung:
+La Frontiera è al sicuro ¦ The Frontier is safe ¦ La Frontière est en sécurité ¦ Die Grenze ist sicher
+Fine del primo capitolo ¦ End of the first chapter ¦ Fin du premier chapitre ¦ Ende des ersten Kapitels
+Il Corsaro Rosso non minaccia più i Settori Esterni, e il nome della N.E. Aurora è noto da un capo all’altro della Lega Stellare. ¦ The Red Corsair no longer threatens the Outer Sectors, and the name of the N.E. Aurora is known from one end of the Stellar League to the other. ¦ Le Corsaire rouge ne menace plus les Secteurs extérieurs, et le nom du N.E. Aurora est connu d’un bout à l’autre de la Ligue stellaire. ¦ Der Rote Korsar bedroht die Äußeren Sektoren nicht mehr, und der Name der N.E. Aurora ist in der ganzen Sternenliga bekannt.
+Crediti ¦ Credits ¦ Crédits ¦ Credits
+Morale ¦ Morale ¦ Moral ¦ Moral
+Puoi continuare a ripetere le missioni per guadagnare crediti e potenziare la nave. ¦ You can keep replaying missions to earn credits and upgrade the ship. ¦ Vous pouvez continuer à rejouer les missions pour gagner des crédits et améliorer le vaisseau. ¦ Du kannst die Missionen weiter wiederholen, um Credits zu verdienen und das Schiff zu verbessern.
+Ripreso dal salvataggio automatico ¦ Resumed from autosave ¦ Reprise depuis la sauvegarde automatique ¦ Vom automatischen Speicherstand fortgesetzt
+Potenziamento installato: {} (livello #). ¦ Upgrade installed: {} (level #). ¦ Amélioration installée : {} (niveau #). ¦ Upgrade eingebaut: {} (Stufe #).
+Sei entrato nell’universo condiviso. ¦ You joined the shared universe. ¦ Vous avez rejoint l’univers partagé. ¦ Du bist dem gemeinsamen Universum beigetreten.
+Una nuova galassia è stata generata. ¦ A new galaxy has been generated. ¦ Une nouvelle galaxie a été générée. ¦ Eine neue Galaxie wurde erzeugt.
+Acquistato il modulo {} per # crediti. ¦ Bought the module {} for # credits. ¦ Module {} acheté pour # crédits. ¦ Modul {} für # Credits gekauft.
+Acquistata la nave {} per # crediti. ¦ Bought the ship {} for # credits. ¦ Vaisseau {} acheté pour # crédits. ¦ Schiff {} für # Credits gekauft.
+Caricamento… ¦ Loading… ¦ Chargement… ¦ Lädt…
+Impossibile leggere il file: serve un GLB valido. ¦ Cannot read the file: a valid GLB is required. ¦ Impossible de lire le fichier : un GLB valide est nécessaire. ¦ Datei nicht lesbar: Es wird ein gültiges GLB benötigt.
+Email non valida. ¦ Invalid email. ¦ E-mail non valide. ¦ Ungültige E-Mail.
+Inserisci la password. ¦ Enter the password. ¦ Saisissez le mot de passe. ¦ Gib das Passwort ein.
+Password troppo corta (almeno # caratteri). ¦ Password too short (at least # characters). ¦ Mot de passe trop court (au moins # caractères). ¦ Passwort zu kurz (mindestens # Zeichen).
+Questa email ha già un account: usa Accedi. ¦ This email already has an account: use Sign in. ¦ Cette adresse a déjà un compte : utilisez Connexion. ¦ Diese E-Mail hat schon ein Konto: Nutze Anmelden.
+Email o password errate. ¦ Wrong email or password. ¦ E-mail ou mot de passe incorrect. ¦ E-Mail oder Passwort falsch.
+Nessun account con questa email. ¦ No account with this email. ¦ Aucun compte avec cette adresse. ¦ Kein Konto mit dieser E-Mail.
+Troppi tentativi: riprova tra qualche minuto. ¦ Too many attempts: try again in a few minutes. ¦ Trop de tentatives : réessayez dans quelques minutes. ¦ Zu viele Versuche: Probiere es in ein paar Minuten erneut.
+Connessione assente. ¦ No connection. ¦ Pas de connexion. ¦ Keine Verbindung.
+Finestra di Google chiusa. ¦ Google window closed. ¦ Fenêtre Google fermée. ¦ Google-Fenster geschlossen.
+Accesso annullato. ¦ Sign-in cancelled. ¦ Connexion annulée. ¦ Anmeldung abgebrochen.
+Questo sito non è autorizzato in Firebase. ¦ This site is not authorised in Firebase. ¦ Ce site n’est pas autorisé dans Firebase. ¦ Diese Seite ist in Firebase nicht autorisiert.
+Permesso negato dal server. ¦ Permission denied by the server. ¦ Autorisation refusée par le serveur. ¦ Vom Server verweigert.
+Server non raggiungibile. ¦ Server unreachable. ¦ Serveur injoignable. ¦ Server nicht erreichbar.
+Errore ¦ Error ¦ Erreur ¦ Fehler
+Accesso effettuato: salvataggio online attivo ¦ Signed in: online saving active ¦ Connecté : sauvegarde en ligne active ¦ Angemeldet: Online-Speicherung aktiv
+ACCOUNT ¦ ACCOUNT ¦ COMPTE ¦ KONTO
+La partita si salva online da sola: accedendo da un altro dispositivo con lo stesso account ritrovi i tuoi progressi. ¦ The game saves online by itself: sign in from another device with the same account to find your progress. ¦ La partie se sauvegarde en ligne toute seule : connectez-vous depuis un autre appareil avec le même compte pour retrouver votre progression. ¦ Das Spiel speichert automatisch online: Melde dich auf einem anderen Gerät mit demselben Konto an, um deinen Fortschritt wiederzufinden.
+Crea un account ¦ Create an account ¦ Créer un compte ¦ Konto erstellen
+Accedi ¦ Sign in ¦ Connexion ¦ Anmelden
+Registrati ¦ Sign up ¦ Inscription ¦ Registrieren
+Accedi con Google ¦ Sign in with Google ¦ Se connecter avec Google ¦ Mit Google anmelden
+I progressi su questo dispositivo vengono caricati sull'account al primo accesso. ¦ Progress on this device is uploaded to the account at first sign-in. ¦ La progression de cet appareil est envoyée sur le compte à la première connexion. ¦ Der Fortschritt auf diesem Gerät wird bei der ersten Anmeldung ins Konto übertragen.
+Crea account ¦ Create account ¦ Créer le compte ¦ Konto erstellen
+Password dimenticata? ¦ Forgot password? ¦ Mot de passe oublié ? ¦ Passwort vergessen?
+Password ¦ Password ¦ Mot de passe ¦ Passwort
+Password (almeno # caratteri) ¦ Password (at least # characters) ¦ Mot de passe (au moins # caractères) ¦ Passwort (mindestens # Zeichen)
+Email ¦ Email ¦ E-mail ¦ E-Mail
+Attendi… ¦ Please wait… ¦ Patientez… ¦ Bitte warten…
+Scrivi la tua email qui sopra, poi premi di nuovo. ¦ Type your email above, then press again. ¦ Saisissez votre e-mail ci-dessus, puis appuyez de nouveau. ¦ Gib oben deine E-Mail ein und drücke erneut.
+Ti ho inviato un’email per reimpostare la password. ¦ An email to reset your password has been sent. ¦ Un e-mail de réinitialisation du mot de passe vous a été envoyé. ¦ Eine E-Mail zum Zurücksetzen des Passworts wurde gesendet.
+Accedi o registrati per salvare online ¦ Sign in or sign up to save online ¦ Connectez-vous ou inscrivez-vous pour sauvegarder en ligne ¦ Anmelden oder registrieren, um online zu speichern
+Il server ha una partita salvata{}, ma su questo dispositivo ce n’è un’altra. OK = usa la partita del SERVER (consigliato) Annulla = tieni quella di QUESTO dispositivo e sostituisci il server ¦ The server has a saved game{}, but there is a different one on this device.\n\nOK = use the SERVER game (recommended)\nCancel = keep the one on THIS device and replace the server’s ¦ Le serveur a une partie sauvegardée{}, mais il y en a une autre sur cet appareil.\n\nOK = utiliser la partie du SERVEUR (recommandé)\nAnnuler = garder celle de CET appareil et remplacer celle du serveur ¦ Auf dem Server gibt es einen Spielstand{}, auf diesem Gerät aber einen anderen.\n\nOK = Spielstand vom SERVER verwenden (empfohlen)\nAbbrechen = den auf DIESEM Gerät behalten und den Server ersetzen
+Sul server c’è una partita più recente (altro dispositivo). OK = sostituisci il server con la partita di questo dispositivo Annulla = non sincronizzare più in questa sessione ¦ The server has a newer game (another device).\n\nOK = replace the server’s with this device’s game\nCancel = stop syncing for this session ¦ Le serveur a une partie plus récente (autre appareil).\n\nOK = remplacer celle du serveur par celle de cet appareil\nAnnuler = ne plus synchroniser pendant cette session ¦ Auf dem Server liegt ein neuerer Spielstand (anderes Gerät).\n\nOK = Server mit dem Spielstand dieses Geräts ersetzen\nAbbrechen = in dieser Sitzung nicht mehr synchronisieren
+Salvataggio online sospeso: ricarica la pagina per riprendere. ¦ Online saving paused: reload the page to resume. ¦ Sauvegarde en ligne suspendue : rechargez la page pour reprendre. ¦ Online-Speicherung pausiert: Lade die Seite neu, um fortzufahren.
+Sessione scaduta: accedi di nuovo. ¦ Session expired: sign in again. ¦ Session expirée : reconnectez-vous. ¦ Sitzung abgelaufen: Melde dich erneut an.
+{} ha incassato la taglia su {} prima di te: il compenso scende di # crediti. ¦ {} collected the bounty on {} before you: the reward drops by # credits. ¦ {} a encaissé la prime sur {} avant vous : la récompense baisse de # crédits. ¦ {} hat das Kopfgeld auf {} vor dir kassiert: Die Belohnung sinkt um # Credits.
+{} HA INCASSATO PRIMA ¦ {} COLLECTED FIRST ¦ {} A ENCAISSÉ AVANT ¦ {} HAT ZUERST KASSIERT
+Rientra nell’universo condiviso ¦ Rejoin the shared universe ¦ Rejoindre l’univers partagé ¦ Gemeinsamem Universum wieder beitreten
+Il universo condiviso è stato rinnovato. ¦ The shared universe has been renewed. ¦ L’univers partagé a été renouvelé. ¦ Das gemeinsame Universum wurde erneuert.
+sei ¦ you are ¦ vous êtes ¦ du bist
+# online ¦ # online ¦ # en ligne ¦ # online
+Messaggi ¦ Messages ¦ Messages ¦ Nachrichten
+Messaggi (#) ¦ Messages (#) ¦ Messages (#) ¦ Nachrichten (#)
+Cambia nome pilota ¦ Change pilot name ¦ Changer de nom de pilote ¦ Pilotennamen ändern
+Scegli il nome pilota ¦ Choose a pilot name ¦ Choisir un nom de pilote ¦ Pilotennamen wählen
+Sicuro? Azzera la mappa (tieni crediti e navi) ¦ Sure? Resets the map (you keep credits and ships) ¦ Sûr ? Réinitialise la carte (crédits et vaisseaux conservés) ¦ Sicher? Setzt die Karte zurück (Credits und Schiffe bleiben)
+Passa all’universo condiviso ¦ Switch to the shared universe ¦ Passer à l’univers partagé ¦ Zum gemeinsamen Universum wechseln
+Nessun messaggio ancora. Scrivi tu il primo! ¦ No messages yet. Write the first one! ¦ Aucun message pour l’instant. Écrivez le premier ! ¦ Noch keine Nachrichten. Schreib die erste!
+Sistemi ¦ Systems ¦ Systèmes ¦ Systeme
+Salti ¦ Jumps ¦ Sauts ¦ Sprünge
+Carico la classifica… ¦ Loading the leaderboard… ¦ Chargement du classement… ¦ Lade die Rangliste…
+I primi # piloti ¦ Top # pilots ¦ Les # premiers pilotes ¦ Top-#-Piloten
+Ancora nessun pilota in classifica. ¦ No pilots on the leaderboard yet. ¦ Aucun pilote au classement pour l’instant. ¦ Noch keine Piloten in der Rangliste.
+# taglie ¦ # bounties ¦ # primes ¦ # Kopfgelder
+# sistemi ¦ # systems ¦ # systèmes ¦ # Systeme
+# salti ¦ # jumps ¦ # sauts ¦ # Sprünge
+# navi ¦ # ships ¦ # vaisseaux ¦ # Schiffe
+# piloti attivi ¦ # active pilots ¦ # pilotes actifs ¦ # aktive Piloten
+Classifica ¦ Leaderboard ¦ Classement ¦ Rangliste
+Invia ¦ Send ¦ Envoyer ¦ Senden
+Scrivi ai piloti… ¦ Write to the pilots… ¦ Écrivez aux pilotes… ¦ Schreib den Piloten…
+Messaggio non inviato ¦ Message not sent ¦ Message non envoyé ¦ Nachricht nicht gesendet
+Aspetta un secondo tra un messaggio e l’altro ¦ Wait a second between messages ¦ Attendez une seconde entre deux messages ¦ Warte eine Sekunde zwischen den Nachrichten
+Hai un messaggio privato ¦ You have a private message ¦ Vous avez un message privé ¦ Du hast eine private Nachricht
+Hai # messaggi privati ¦ You have # private messages ¦ Vous avez # messages privés ¦ Du hast # private Nachrichten
+Non inviato: aspetta un secondo, oppure questo pilota non accetta i tuoi messaggi ¦ Not sent: wait a second, or this pilot does not accept your messages ¦ Non envoyé : attendez une seconde, ou ce pilote n’accepte pas vos messages ¦ Nicht gesendet: Warte eine Sekunde, oder dieser Pilot nimmt deine Nachrichten nicht an
+Pilota ¦ Pilot ¦ Pilote ¦ Pilot
+Operazione non riuscita: riprova ¦ Operation failed: try again ¦ Échec de l’opération : réessayez ¦ Fehlgeschlagen: Versuche es erneut
+Tutti ¦ Everyone ¦ Tous ¦ Alle
+Privato ¦ Private ¦ Privé ¦ Privat
+Scrivi a {} in privato ¦ Write privately to {} ¦ Écrire à {} en privé ¦ Privat an {} schreiben
+Scrivi a tutti… ¦ Write to everyone… ¦ Écrivez à tous… ¦ An alle schreiben…
+qui ¦ here ¦ ici ¦ hier
+Piloti online ¦ Pilots online ¦ Pilotes en ligne ¦ Piloten online
+Nessun altro pilota online adesso. Puoi anche toccare un nome nella chat: leggerà il messaggio al prossimo accesso. ¦ No other pilot online right now. You can also tap a name in the chat: they will read the message next time they sign in. ¦ Aucun autre pilote en ligne pour l’instant. Vous pouvez aussi toucher un nom dans le chat : il lira le message à sa prochaine connexion. ¦ Gerade ist kein anderer Pilot online. Du kannst auch auf einen Namen im Chat tippen: Er liest die Nachricht beim nächsten Anmelden.
+Sblocca {} ¦ Unblock {} ¦ Débloquer {} ¦ {} freigeben
+Sblocca ¦ Unblock ¦ Débloquer ¦ Freigeben
+Bloccati ¦ Blocked ¦ Bloqués ¦ Blockiert
+Hai bloccato {}. ¦ You blocked {}. ¦ Vous avez bloqué {}. ¦ Du hast {} blockiert.
+Nessun messaggio ancora. ¦ No messages yet. ¦ Aucun message pour l’instant. ¦ Noch keine Nachrichten.
+Blocca {} ¦ Block {} ¦ Bloquer {} ¦ {} blockieren
+Sicuro? Tocca ancora per bloccare ¦ Sure? Tap again to block ¦ Sûr ? Touchez encore pour bloquer ¦ Sicher? Zum Blockieren erneut tippen
+Scegli il tuo nome pilota ¦ Choose your pilot name ¦ Choisissez votre nom de pilote ¦ Wähle deinen Pilotennamen
+È il nome che vedranno gli altri giocatori. Usa un soprannome: da # a # lettere senza accenti, numeri o spazi. ¦ This is the name other players will see. Use a nickname: # to # letters without accents, numbers or spaces. ¦ C’est le nom que verront les autres joueurs. Utilisez un pseudo : de # à # lettres sans accents, chiffres ou espaces. ¦ Diesen Namen sehen die anderen Spieler. Nimm einen Spitznamen: # bis # Buchstaben ohne Umlaute, Ziffern oder Leerzeichen.
+Nome pilota ¦ Pilot name ¦ Nom de pilote ¦ Pilotenname
+Conferma ¦ Confirm ¦ Confirmer ¦ Bestätigen
+Nome non valido: #-# lettere senza accenti, numeri o spazi. ¦ Invalid name: #-# letters without accents, numbers or spaces. ¦ Nom non valide : #-# lettres sans accents, chiffres ou espaces. ¦ Ungültiger Name: #-# Buchstaben ohne Umlaute, Ziffern oder Leerzeichen.
+Non riesco a salvarlo: riprova. ¦ Couldn’t save it: try again. ¦ Impossible de l’enregistrer : réessayez. ¦ Speichern fehlgeschlagen: Versuche es erneut.
+Multiplayer non disponibile ¦ Multiplayer not available ¦ Multijoueur indisponible ¦ Mehrspieler nicht verfügbar
+ha riscosso una taglia ¦ collected a bounty ¦ a encaissé une prime ¦ hat ein Kopfgeld kassiert
+Un altro pilota ¦ Another pilot ¦ Un autre pilote ¦ Ein anderer Pilot
+Scegli prima il nome pilota ¦ Choose a pilot name first ¦ Choisissez d’abord un nom de pilote ¦ Wähle zuerst einen Pilotennamen
+{} è in questo sistema ¦ {} is in this system ¦ {} est dans ce système ¦ {} ist in diesem System
+# pilota qui ¦ # pilot here ¦ # pilote ici ¦ # Pilot hier
+# piloti qui ¦ # pilots here ¦ # pilotes ici ¦ # Piloten hier
+online ¦ online ¦ en ligne ¦ online
+connessione… ¦ connecting… ¦ connexion… ¦ verbinde…
+Su iPhone: tocca Condividi → «Aggiungi a Home», poi aprilo dall’icona per averlo a schermo intero. ¦ On iPhone: tap Share → “Add to Home Screen”, then open it from the icon for full screen. ¦ Sur iPhone : touchez Partager → « Sur l’écran d’accueil », puis ouvrez-le depuis l’icône pour le plein écran. ¦ Auf dem iPhone: Teilen → „Zum Home-Bildschirm“, dann für Vollbild über das Symbol öffnen.
+Schermo intero non consentito qui. Apri il gioco nel browser, oppure usa «Aggiungi a schermata Home». ¦ Full screen is not allowed here. Open the game in the browser, or use “Add to Home screen”. ¦ Plein écran non autorisé ici. Ouvrez le jeu dans le navigateur ou utilisez « Ajouter à l’écran d’accueil ». ¦ Vollbild ist hier nicht erlaubt. Öffne das Spiel im Browser oder nutze „Zum Startbildschirm hinzufügen“.
+SCAFO ¦ HULL ¦ COQUE ¦ RUMPF
+SCUDI ¦ SHIELDS ¦ BOUCLIERS ¦ SCHILDE
+ENERGIA ¦ ENERGY ¦ ÉNERGIE ¦ ENERGIE
+MAPPA ¦ MAP ¦ CARTE ¦ KARTE
+ATTRACCA ¦ DOCK ¦ AMARRER ¦ ANDOCKEN
+Salvato ¦ Saved ¦ Sauvegardé ¦ Gespeichert
+Mouse ¦ Mouse ¦ Souris ¦ Maus
+dirigi la nave ¦ steer the ship ¦ dirigez le vaisseau ¦ Schiff lenken
+click sx ¦ left click ¦ clic gauche ¦ Linksklick
+click dx ¦ right click ¦ clic droit ¦ Rechtsklick
+phaser ¦ phasers ¦ phaseurs ¦ Phaser
+siluro ¦ torpedo ¦ torpille ¦ Torpedo
+rotella ¦ wheel ¦ molette ¦ Mausrad
+acceleratore ¦ throttle ¦ gaz ¦ Schub
+o frecce virata ¦ or arrows turn ¦ ou flèches virage ¦ oder Pfeile Lenken
+Maiusc ¦ Shift ¦ Maj ¦ Umschalt
+Spazio ¦ Space ¦ Espace ¦ Leertaste
+cambia bersaglio ¦ change target ¦ changer de cible ¦ Ziel wechseln
+mouse on/off ¦ mouse on/off ¦ souris on/off ¦ Maus an/aus
+mostra/nascondi ¦ show/hide ¦ afficher/masquer ¦ ein-/ausblenden
+mappa stellare e salto ¦ star map and jump ¦ carte stellaire et saut ¦ Sternenkarte und Sprung
+attracca alla stazione ¦ dock at the station ¦ s’amarrer à la station ¦ an der Station andocken
+FUOCO ¦ FIRE ¦ FEU ¦ FEUER
+MAPPA STELLARE ¦ STAR MAP ¦ CARTE STELLAIRE ¦ STERNENKARTE
+Ruota il telefono in orizzontale ¦ Turn your phone sideways ¦ Tournez le téléphone à l’horizontale ¦ Drehe das Handy ins Querformat
+Aurora Frontier si gioca in modalità landscape. ¦ Aurora Frontier is played in landscape mode. ¦ Aurora Frontier se joue en mode paysage. ¦ Aurora Frontier wird im Querformat gespielt.
+Se non gira, disattiva il blocco rotazione. ¦ If it doesn’t rotate, turn off rotation lock. ¦ S’il ne pivote pas, désactivez le verrouillage de rotation. ¦ Wenn es sich nicht dreht, schalte die Drehsperre aus.
+Siluri # ¦ Torpedoes # ¦ Torpilles # ¦ Torpedos #
+{} ha riscosso una taglia ¦ {} collected a bounty ¦ {} a encaissé une prime ¦ {} hat ein Kopfgeld kassiert
+Lingua ¦ Language ¦ Langue ¦ Sprache
+Stiva #/# ¦ Hold #/# ¦ Soute #/# ¦ Fracht #/#
+Esci ¦ Sign out ¦ Se déconnecter ¦ Abmelden
+energia ¦ power ¦ énergie ¦ Energie
+pausa ¦ pause ¦ pause ¦ Pause
+Accesso richiesto ¦ Sign-in required ¦ Connexion requise ¦ Anmeldung erforderlich
+Salvataggio troppo grande ¦ Save too large ¦ Sauvegarde trop volumineuse ¦ Spielstand zu groß
+Funzione non disponibile ¦ Feature not available ¦ Fonction indisponible ¦ Funktion nicht verfügbar
+Server non raggiungibile ¦ Server unreachable ¦ Serveur injoignable ¦ Server nicht erreichbar
+il {} ¦ on {} ¦ du {} ¦ vom {}
