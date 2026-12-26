@@ -13,7 +13,32 @@
       ".read": "auth != null",
       "$u": {
         ".write": "auth != null && auth.uid === $u",
-        ".validate": "newData.val() === now"
+        ".validate": "newData.val() === root.child('pil').child(auth.uid).val()"
+      }
+    },
+    "blk": {
+      "$o": {
+        ".read": "auth != null && auth.uid === $o",
+        "$u": {
+          ".write": "auth != null && auth.uid === $o",
+          ".validate": "newData.isString() && newData.val().length <= 16"
+        }
+      }
+    },
+    "pm": {
+      "$o": {
+        ".read": "auth != null && auth.uid === $o && query.limitToLast <= 80",
+        "$m": {
+          ".write": "auth != null && ((auth.uid === $o && data.exists() && !newData.exists()) || (!data.exists() && newData.exists() && newData.child('u').val() === auth.uid && newData.parent().parent().parent().child('ct').child(auth.uid).val() === now && !root.child('blk').child($o).child(auth.uid).exists()))",
+          ".validate": "newData.hasChildren(['u','n','to','tn','m','t']) && ($o === newData.child('u').val() || $o === newData.child('to').val())",
+          "u": { ".validate": "newData.val() === auth.uid" },
+          "n": { ".validate": "newData.val() === root.child('pil').child(auth.uid).val()" },
+          "to": { ".validate": "newData.isString() && newData.val().length <= 128 && newData.val() !== auth.uid" },
+          "tn": { ".validate": "newData.isString() && newData.val().length <= 16" },
+          "m": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 300" },
+          "t": { ".validate": "newData.val() === now" },
+          "$x": { ".validate": false }
+        }
       }
     },
     "room": {

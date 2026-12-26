@@ -180,7 +180,14 @@ html,body{font-family:'Exo 2',system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
  animation:aurMove 22s ease-in-out infinite alternate}
 #screen.hang::before{opacity:.18}
 #mpChip{position:fixed;top:calc(104px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));z-index:9;font:600 12px "Exo 2",system-ui,sans-serif;color:#bff5e6;background:rgba(8,14,24,.7);border:1px solid rgba(190,220,235,.4);padding:6px 12px;border-radius:999px;cursor:pointer;touch-action:manipulation}
-#mpChat{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;width:min(460px,92vw);max-height:min(300px,70vh);overflow-y:auto;touch-action:pan-y;padding:10px;border-radius:14px;background:rgba(8,12,22,.93);border:1px solid rgba(190,220,235,.35)}
+#mpChat{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:30;width:min(480px,92vw);max-height:min(340px,74vh);display:flex;flex-direction:column;gap:7px;padding:10px;border-radius:14px;background:rgba(8,12,22,.94);border:1px solid rgba(190,220,235,.35);font-size:14px}
+#mpChat .pmh,#mpChat .pmr{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+#mpChat .pmt{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;touch-action:pan-x;scrollbar-width:none}
+#mpChat .pmt button{flex:0 0 auto;border:1px solid var(--line);background:rgba(20,28,44,.8);color:var(--txt);border-radius:999px;padding:7px 12px;font:600 13px "Exo 2",system-ui,sans-serif;cursor:pointer}
+#mpChat .pmt button.on{background:#eef4f8;color:#0b1220}#mpChat .pmt i{font-style:normal;background:#ff5a5a;color:#fff;border-radius:9px;padding:0 6px;font-size:11px}
+#mpChat .pmb{overflow-y:auto;touch-action:pan-y;min-height:40px;overflow-wrap:anywhere}#mpChat small{color:var(--mut)}
+#mpChat .pml{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#mpChat .pmm{width:fit-content;max-width:85%;margin:4px 0;padding:5px 10px;border-radius:12px;background:rgba(40,54,78,.8)}#mpChat .pmm.me{margin-left:auto;background:rgba(56,140,120,.5)}
 #mpChat input{flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(2,8,20,.8);color:var(--txt);font-size:16px;font-family:inherit;-webkit-user-select:text;user-select:text}
 #spin{display:none;position:fixed;inset:0 16px 0 0;z-index:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 #spin.on{cursor:grabbing}
@@ -8601,6 +8608,7 @@ const ACT={
   },
   audio(){G.audio=!G.audio;save();audioInit();renderHub()},
   inv(){G.invertY=!G.invertY;save();renderHub()},
+  msgs(){mpChat(true)},
   nick(){const f=()=>renderHub();f.force=true;nickAsk(f)},
   explore(d){if(FBX.on&&shOn()&&!SH.nick&&((d&&d.sh==='1')||(G.gal&&G.gal.shared))){nickAsk(()=>ACT.explore(d));return}audioInit();tryLandscape();if(!G.gal)initGalaxy(d&&d.sh==='0');galEnsure();startExplore(G.gal.pos)},
   joinsh(){if(!UI.confirmSh){UI.confirmSh=true;renderHub();return}if(FBX.on&&!SH.nick){nickAsk(()=>ACT.joinsh());return}UI.confirmSh=false;initGalaxy();glog('Sei entrato nell\u2019universo condiviso.');save();renderHub()},
@@ -8961,7 +8969,7 @@ async function accModalClick(e){
   const b=e.target.closest('[data-am]');if(!b)return;const a=b.dataset.am;
   if(a==='close')return accModal(false);
   if(a==='tin'||a==='tup'){AFA.mtab=a==='tup'?'up':'in';AFA.mmsg='';return accModalRender()}
-  if(a==='out'){accFlush();if(FDB.db)rtOff();await FBX.auth.signOut();return accModal(false)}
+  if(a==='out'){accFlush();if(FDB.db){rtOff();mpChat(false)}await FBX.auth.signOut();return accModal(false)}
   if(a==='google'){
     const pr=new firebase.auth.GoogleAuthProvider();
     try{await FBX.auth.signInWithPopup(pr)}catch(err){if(err&&err.code==='auth/popup-blocked'){try{await FBX.auth.signInWithRedirect(pr)}catch(e2){accMsg(fbErr(e2))}}else accMsg(fbErr(err))}
@@ -9083,7 +9091,7 @@ function shClaim(b){
 function shHubLine(){
   if(!shOn())return'';
   if(G.gal.shared&&G.gal.seed!==SH.seed)return`<p style="color:var(--amber);margin-top:10px">Il universo condiviso è stato rinnovato.</p><div class="row"><button class="btn sm pri" data-act="joinsh">${UI.confirmSh?'Sicuro? Azzera la mappa':'Rientra nell’universo condiviso'}</button></div>`;
-  if(G.gal.shared)return`<p style="color:var(--teal);margin-top:10px">🌐 Universo condiviso${SH.nick?` · sei <b style="display:inline">${shEsc(SH.nick)}</b>`:''}${SH.online?` · ${SH.online} online`:''}</p>${FBX.on?`<div class="row"><button class="btn sm" data-act="nick">${SH.nick?'Cambia nome pilota':'Scegli il nome pilota'}</button></div>`:''}`;
+  if(G.gal.shared)return`<p style="color:var(--teal);margin-top:10px">🌐 Universo condiviso${SH.nick?` · sei <b style="display:inline">${shEsc(SH.nick)}</b>`:''}${SH.online?` · ${SH.online} online`:''}</p>${FBX.on?`<div class="row">${SH.ok?`<button class="btn sm pri" id="pmHub" data-act="msgs">💬 Messaggi</button>`:""}<button class="btn sm" data-act="nick">${SH.nick?'Cambia nome pilota':'Scegli il nome pilota'}</button></div>`:''}`;
   return`<div class="row"><button class="btn sm" data-act="joinsh">${UI.confirmSh?'Sicuro? Azzera la mappa (tieni crediti e navi)':'🌐 Passa all’universo condiviso'}</button></div>`;
 }
 const shTime=t=>new Date(t*1000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
@@ -9091,7 +9099,7 @@ function shFeedHTML(){
   if(!SH.feed.length)return'<small style="color:var(--mut)">Nessun messaggio ancora. Scrivi tu il primo!</small>';
   return SH.feed.slice(-25).reverse().map(e=>e.k==='news'
     ?`<div style="padding:3px 0;color:var(--amber);font-size:13px">★ <b>${shEsc(e.u||'')}</b> ${shEsc(e.m)} <small style="color:var(--mut)">${shTime(e.t)}</small></div>`
-    :`<div style="padding:3px 0;font-size:14px"><b style="color:var(--teal)">${shEsc(e.u||'')}</b> ${shEsc(e.m)} <small style="color:var(--mut)">${shTime(e.t)}</small></div>`).join('');
+    :`<div style="padding:3px 0;font-size:14px"><b ${e.uid&&FBX.u&&e.uid!==FBX.u.uid?`data-pm="${shEsc(e.uid)}" data-n="${shEsc(e.u)}" style="color:var(--teal);cursor:pointer;text-decoration:underline dotted"`:'style="color:var(--teal)"'}>${shEsc(e.u||'')}</b> ${shEsc(e.m)} <small style="color:var(--mut)">${shTime(e.t)}</small></div>`).join('');
 }
 function shBoardHTML(){
   const B=SH.board,L={cr:'Crediti',bounty:'Taglie',explored:'Sistemi',jumps:'Salti'};
@@ -9101,7 +9109,7 @@ function shBoardHTML(){
   return`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${btn}</div>${rows}`;
 }
 function shBbsHTML(){
-  const sub=`<div style="display:flex;gap:6px;margin-bottom:10px"><button class="btn sm ${SH.tab==='chat'?'pri':''}" data-act="bbsub" data-t="chat">Messaggi</button><button class="btn sm ${SH.tab==='board'?'pri':''}" data-act="bbsub" data-t="board">Classifica</button>${SH.online?`<span style="margin-left:auto;color:var(--mut);font-size:12px;align-self:center">${SH.online} piloti attivi</span>`:''}</div>`;
+  const sub=`<div style="display:flex;gap:6px;margin-bottom:10px"><button class="btn sm ${SH.tab==='chat'?'pri':''}" data-act="bbsub" data-t="chat">Messaggi</button><button class="btn sm ${SH.tab==='board'?'pri':''}" data-act="bbsub" data-t="board">Classifica</button>${FBX.on?`<button class="btn sm" id="pmHub" data-act="msgs">💬 Messaggi</button>`:""}${SH.online?`<span style="margin-left:auto;color:var(--mut);font-size:12px;align-self:center">${SH.online} piloti attivi</span>`:''}</div>`;
   if(SH.tab==='board')return`<div class="panel">${sub}<div id="boardBox">${shBoardHTML()}</div></div>`;
   return`<div class="panel">${sub}<div style="display:flex;gap:6px;margin-bottom:8px"><input id="chatIn" maxlength="140" placeholder="Scrivi ai piloti…" autocomplete="off" style="flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(2,8,20,.8);color:var(--txt);font-size:16px;font-family:inherit;-webkit-user-select:text;user-select:text"><button class="btn sm pri" data-act="chat">Invia</button></div><div id="feedBox">${shFeedHTML()}</div></div>`;
 }
@@ -9156,36 +9164,99 @@ function rtOff(){mpClose();chatOff();if(FDB.on&&FBX.u){const r=FDB.db.ref('on/'+
 function rtSec(){
   const live=rtLive(),bbs=!!(shOn()&&SH.nick&&F&&F.docked&&UI.dTab==='bbs')||!!document.getElementById('mpChat');
   if(live||bbs){dbUse();if(FDB.conn&&!FDB.chat)chatOn()}else if(FDB.chat)chatOff();
-  if(live&&FDB.conn&&!FDB.on){FDB.on=true;const r=FDB.db.ref('on/'+FBX.u.uid);r.onDisconnect().remove();r.set(TS()).catch(()=>{});shOnline()}
+  if(document.getElementById('mpChat')&&performance.now()-(FDB.onT||0)>15000&&FDB.conn)shOnline();
+  if(live&&FDB.conn&&!FDB.on){FDB.on=true;const r=FDB.db.ref('on/'+FBX.u.uid);r.onDisconnect().remove();r.set(SH.nick).catch(()=>{});shOnline()}
   if(!live&&FDB.on)rtOff();
   if(live&&performance.now()-(FDB.onT||0)>60000)shOnline();
   if(FDB.up&&!live&&!bbs&&performance.now()-FDB.used>20000){FDB.up=false;FDB.db.goOffline()} // libera il posto: il piano gratuito ha 100 connessioni
 }
-function shOnline(){FDB.onT=performance.now();dbGet(FDB.db.ref('on')).then(v=>{SH.online=v?Object.keys(v).length:0}).catch(()=>{})}
+function shOnline(){FDB.onT=performance.now();dbGet(FDB.db.ref('on')).then(v=>{SH.on=v||{};SH.online=Object.keys(SH.on).length;pmPaint()}).catch(()=>{})}
 /* chat */
-function chatOff(){if(FDB.chat){FDB.chat.off();FDB.chat=null}}
+function chatOff(){if(FDB.chat){FDB.chat.off();FDB.chat=null}pmOff()}
 function chatOn(){
-  const t0=shNow();SH.feed=[];FDB.chat=FDB.db.ref('chat').limitToLast(40);
+  const t0=shNow();SH.feed=[];pmOn();FDB.chat=FDB.db.ref('chat').limitToLast(40);
   FDB.chat.on('child_added',s=>{const v=s.val();if(!v||typeof v.m!=='string')return;
-    const e={id:s.key,t:v.t/1000,u:v.n,k:v.k==='news'?'news':'chat',m:v.m};SH.feed.push(e);SH.feed.sort((a,b)=>a.t-b.t);if(SH.feed.length>40)SH.feed.shift();
-    if(v.t>t0&&v.u!==FBX.u.uid&&!document.getElementById('feedBox')){FDB.unread=(FDB.unread||0)+1;fsToast((e.k==='news'?'★ ':'💬 ')+e.u+(e.k==='news'?' ':': ')+e.m)}
+    if(PM.blk[v.u])return;
+    const e={id:s.key,t:v.t/1000,u:v.n,uid:v.u,k:v.k==='news'?'news':'chat',m:v.m};SH.feed.push(e);SH.feed.sort((a,b)=>a.t-b.t);if(SH.feed.length>40)SH.feed.shift();
+    if(v.t>t0&&v.u!==FBX.u.uid&&!document.getElementById('feedBox')&&!pmShown('')){FDB.unread=(FDB.unread||0)+1;fsToast((e.k==='news'?'★ ':'💬 ')+e.u+(e.k==='news'?' ':': ')+e.m)}
     shFeedPaint()},()=>{FDB.chat=null});
 }
-function shFeedPaint(){const b=document.getElementById('feedBox');if(b){b.innerHTML=shFeedHTML();FDB.unread=0}}
+function shFeedPaint(){const b=document.getElementById('feedBox');if(b){b.innerHTML=shFeedHTML();FDB.unread=0}pmPaint()}
 async function chatSend(m,k){
   const u=FBX.u.uid,id=FDB.db.ref('chat').push().key;dbUse();
   try{await dbWait(FDB.db.ref().update({['chat/'+id]:{u,n:SH.nick,m,t:TS(),k:k||'chat'},['ct/'+u]:TS()}))}
   catch(e){throw e.code==='PERMISSION_DENIED'?new Error('Aspetta un secondo tra un messaggio e l’altro'):e}
 }
-function mpChat(open){
-  let m=document.getElementById('mpChat');if(m)m.remove();if(!open)return;
-  m=document.createElement('div');m.id='mpChat';
-  m.innerHTML=`<div style="display:flex;gap:6px;margin-bottom:6px"><input id="chatIn" maxlength="140" placeholder="Scrivi ai piloti…" autocomplete="off"><button class="btn sm pri" data-c="s">Invia</button><button class="btn sm" data-c="x" aria-label="Chiudi">✕</button></div><div id="feedBox"></div>`;
-  for(const t of['pointerdown','touchstart','wheel'])m.addEventListener(t,e=>e.stopPropagation(),{passive:true});
-  m.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)b.dataset.c==='s'?shChat():mpChat(false)});
-  m.addEventListener('keydown',e=>{if(e.key==='Escape')mpChat(false)});
-  document.body.appendChild(m);shFeedPaint();if(!TOUCH)document.getElementById('chatIn').focus();
+/* messaggi privati: ogni pilota ha la sua casella pm/{uid}, leggibile solo da lui; il mittente scrive una copia anche nella propria */
+const PM={ref:null,list:[],blk:{},tab:'',to:{},read:null,uid:null};
+const pmRead=()=>{if(!PM.read){try{PM.read=JSON.parse(localStorage.getItem('aurora_pm_read'))||{}}catch(e){PM.read={}}}return PM.read};
+const pmOther=e=>e.u===PM.uid?{id:e.to,n:e.tn}:{id:e.u,n:e.n};
+const pmUnread=id=>PM.list.filter(e=>e.u!==PM.uid&&(!id||e.u===id)&&!PM.blk[e.u]&&e.t>(pmRead()[e.u]||0)).length;
+const pmTotal=()=>(FDB.unread||0)+pmUnread();
+const pmShown=t=>!!document.getElementById('mpChat')&&PM.tab===t;
+function pmOff(){if(PM.ref){PM.ref.off();PM.ref=null}if(FDB.blkR){FDB.blkR.off();FDB.blkR=null}}
+function pmOn(){
+  pmOff();const u=FBX.u.uid;if(PM.uid!==u){PM.uid=u;PM.to={};PM.tab=''}PM.list=[];const t0=shNow();let late=0;
+  FDB.blkR=FDB.db.ref('blk/'+u);FDB.blkR.on('value',s=>{PM.blk=s.val()||{};pmPaint()},()=>{});
+  PM.ref=FDB.db.ref('pm/'+u).limitToLast(80);
+  PM.ref.on('child_added',s=>{const v=s.val();if(!v||typeof v.m!=='string')return;const e={k:s.key,u:v.u,n:String(v.n),to:v.to,tn:String(v.tn),m:v.m,t:v.t};
+    PM.list.push(e);PM.list.sort((a,b)=>a.t-b.t);const o=pmOther(e);PM.to[o.id]=o.n;
+    if(v.u!==u&&!PM.blk[v.u]&&!pmShown(v.u)&&v.t>(pmRead()[v.u]||0)){if(v.t>t0)fsToast(`✉ ${e.n}: ${e.m}`);else{late++;clearTimeout(PM.lt);PM.lt=setTimeout(()=>fsToast(late===1?'✉ Hai un messaggio privato':`✉ Hai ${late} messaggi privati`),900)}}
+    pmPaint()},()=>{PM.ref=null});
+  // pulizia: oltre gli ultimi 80 si cancellano
+  PM.ref.on('child_removed',s=>{const i=PM.list.findIndex(e=>e.k===s.key);if(i<0)return;const old=PM.list.length>=80&&i===0;PM.list.splice(i,1);if(old)FDB.db.ref('pm/'+u+'/'+s.key).remove().catch(()=>{});pmPaint()});
 }
+async function pmSend(to,tn,m){
+  const u=FBX.u.uid,id=FDB.db.ref('pm/'+u).push().key,v={u,n:SH.nick,to,tn:String(tn).slice(0,16),m,t:TS()};dbUse();
+  try{await dbWait(FDB.db.ref().update({['pm/'+to+'/'+id]:v,['pm/'+u+'/'+id]:v,['ct/'+u]:TS()}))}
+  catch(e){throw e.code==='PERMISSION_DENIED'?new Error('Non inviato: aspetta un secondo, oppure questo pilota non accetta i tuoi messaggi'):e}
+}
+function pmBlock(id,on){dbUse();return dbWait(FDB.db.ref('blk/'+FBX.u.uid+'/'+id).set(on?String(PM.to[id]||'Pilota').slice(0,16):null)).then(()=>{if(on)SH.feed=SH.feed.filter(e=>e.uid!==id);pmPaint();shFeedPaint()}).catch(()=>fsToast('Operazione non riuscita: riprova'))}
+function pmOpen(id,n){if(id&&FBX.u&&id===FBX.u.uid)return;if(id&&n)PM.to[id]=n;mpChat(true,id||'')}
+function pmPaint(){
+  const m=document.getElementById('mpChat');if(!m){pmHub();return}
+  const T=PM.tab,ids=Object.keys(PM.to).filter(id=>id===T||(!PM.blk[id]&&PM.list.some(e=>pmOther(e).id===id)));
+  const last=id=>{for(let i=PM.list.length-1;i>=0;i--)if(pmOther(PM.list[i]).id===id)return PM.list[i].t;return shNow()};ids.sort((a,b)=>last(b)-last(a));
+  if(T&&T!=='+'){const l=PM.list.filter(e=>e.u===T).pop();if(l&&l.t>(pmRead()[T]||0)){PM.read[T]=l.t;try{localStorage.setItem('aurora_pm_read',JSON.stringify(PM.read))}catch(e){}}}else if(!T)FDB.unread=0;
+  const b=(id,t,n)=>`<button type="button" class="${T===id?'on':''}" data-t="${shEsc(id)}">${t}${n?` <i>${n}</i>`:''}</button>`;
+  m.querySelector('.pmt').innerHTML=b('','Tutti',FDB.unread||0)+ids.map(id=>b(id,'✉ '+shEsc(PM.to[id]),pmUnread(id))).join('')+b('+','＋ Privato');
+  const row=m.querySelector('.pmr'),box=m.querySelector('.pmb'),inp=m.querySelector('input');row.style.display=T==='+'||PM.blk[T]?'none':'flex';
+  inp.placeholder=T?`Scrivi a ${PM.to[T]||'…'} in privato`:'Scrivi a tutti…';inp.maxLength=T?300:140;
+  if(T==='+'){
+    const on=Object.entries(SH.on||{}).filter(([id])=>id!==PM.uid&&!PM.blk[id]),bl=Object.entries(PM.blk);
+    box.innerHTML=(on.length?`<small>Piloti online</small><div class="pml">${on.map(([id,n])=>`<button type="button" class="btn sm" data-pm="${shEsc(id)}" data-n="${shEsc(n)}">✉ ${shEsc(n)}${MPX.peers.has(id)?' · qui':''}</button>`).join('')}</div>`:'<small>Nessun altro pilota online adesso. Puoi anche toccare un nome nella chat: leggerà il messaggio al prossimo accesso.</small>')
+      +(bl.length?`<small>Bloccati</small><div class="pml">${bl.map(([id,n])=>`<button type="button" class="btn sm" data-ub="${shEsc(id)}">Sblocca ${shEsc(n)}</button>`).join('')}</div>`:'');
+  }else if(T){
+    const l=PM.list.filter(e=>pmOther(e).id===T);
+    box.innerHTML=PM.blk[T]?`<small>Hai bloccato ${shEsc(PM.to[T])}.</small> <button type="button" class="btn sm" data-ub="${shEsc(T)}">Sblocca</button>`
+      :(l.length?l.slice().reverse().map(e=>`<div class="pmm ${e.u===PM.uid?'me':''}">${shEsc(e.m)} <small>${shTime(e.t/1000)}</small></div>`).join(''):'<small>Nessun messaggio ancora.</small>')+`<div class="pml"><button type="button" class="btn sm" data-bk="${shEsc(T)}">🚫 Blocca ${shEsc(PM.to[T])}</button></div>`;
+  }else box.innerHTML=shFeedHTML();
+  pmHub();
+}
+function pmHub(){const e=document.getElementById('pmHub');if(e){const n=pmTotal();e.textContent='💬 Messaggi'+(n?` (${n})`:'')}}
+function mpChat(open,tab){
+  let m=document.getElementById('mpChat');if(!open){if(m)m.remove();return}
+  if(!shOn())return;if(!SH.nick){nickAsk(()=>mpChat(true,tab));return}
+  PM.tab=tab===undefined?(pmUnread()?PM.list.filter(e=>e.u!==PM.uid&&!PM.blk[e.u]&&e.t>(pmRead()[e.u]||0)).pop().u:''):tab;
+  if(!m){
+    m=document.createElement('div');m.id='mpChat';
+    m.innerHTML='<div class="pmh"><div class="pmt"></div><button class="btn sm" type="button" data-c="x" aria-label="Chiudi">✕</button></div><div class="pmr"><input autocomplete="off"><button class="btn sm pri" type="button" data-c="s">Invia</button></div><div class="pmb"></div>';
+    for(const t of['pointerdown','touchstart','wheel','keyup'])m.addEventListener(t,e=>e.stopPropagation(),{passive:true});
+    m.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')mpChat(false);else if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();pmGo()}});
+    m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.pm)return;const d=b.dataset;
+      if(d.c==='x')mpChat(false);else if(d.c==='s')pmGo();else if(d.ub)pmBlock(d.ub,false);
+      else if(d.bk){if(b.dataset.ok)pmBlock(d.bk,true);else{b.dataset.ok=1;b.textContent='Sicuro? Tocca ancora per bloccare'}}
+      else if(d.t!==undefined){PM.tab=d.t;if(d.t==='+'&&FDB.conn)shOnline();pmPaint();if(!TOUCH)m.querySelector('input').focus()}});
+    document.body.appendChild(m);
+  }
+  dbUse();pmPaint();if(!TOUCH)m.querySelector('input').focus();
+}
+async function pmGo(){
+  const m=document.getElementById('mpChat'),i=m&&m.querySelector('input'),t=i?i.value.trim():'',T=PM.tab;if(!t||T==='+'||PM.busy)return;
+  PM.busy=true;i.value='';try{if(T)await pmSend(T,PM.to[T]||'Pilota',t);else await chatSend(t)}catch(e){if(!i.value)i.value=t;fsToast(e.message||'Messaggio non inviato')}PM.busy=false;
+}
+// toccando un nome in chat si apre il privato
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pm]');if(b){e.stopPropagation();pmOpen(b.dataset.pm,b.dataset.n)}},true);
 /* nome pilota pubblico: mai preso da email o account Google */
 function nickAsk(cb){
   if(SH.nick&&!cb.force)return cb();
@@ -9285,7 +9356,7 @@ function mpGhostBolt(m){
 const _mpf=new THREE.Vector3(),_mpp=new THREE.Vector3();
 function mpTick(dt){
   const want=mpWant(),now=performance.now();
-  if(!want){if(MPX.me)mpClose();if(MPX.chip)MPX.chip.style.display='none';if(document.getElementById('mpChat'))mpChat(false);return}
+  if(!want){if(MPX.me)mpClose();if(MPX.chip)MPX.chip.style.display='none';return}
   if(FDB.conn&&F.sys.id!==MPX.sys)mpJoin();
   // da soli non si trasmette nulla; con altri 4 volte al secondo, meno se la stanza è affollata
   const n=MPX.peers.size;
@@ -9307,7 +9378,7 @@ function mpTick(dt){
   if(now-MPX.chipT>500){
     MPX.chipT=now;
     if(!MPX.chip){const c=document.createElement('button');c.id='mpChip';c.type='button';c.addEventListener('pointerdown',e=>e.stopPropagation());c.addEventListener('click',e=>{e.stopPropagation();c.blur();mpChat(!document.getElementById('mpChat'))});document.body.appendChild(c);MPX.chip=c}
-    MPX.chip.textContent=MPX.ready?`🌐 ${n?`${n} ${n===1?'pilota':'piloti'} qui`:'online'} · 💬${FDB.unread?' '+FDB.unread:''}`:'🌐 connessione…';
+    MPX.chip.textContent=MPX.ready?`🌐 ${n?`${n} ${n===1?'pilota':'piloti'} qui`:'online'} · 💬${pmTotal()?' '+pmTotal():''}`:'🌐 connessione…';
     MPX.chip.style.display=F.mapOpen||F.docked?'none':'block';
   }
 }
