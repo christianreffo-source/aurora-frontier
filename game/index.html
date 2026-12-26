@@ -179,6 +179,12 @@ html,body{font-family:'Exo 2',system-ui,-apple-system,"Segoe UI",Roboto,sans-ser
  background:radial-gradient(38% 22% at 25% 30%,rgba(62,255,200,.55),transparent 70%),radial-gradient(34% 26% at 70% 22%,rgba(180,107,255,.55),transparent 70%),radial-gradient(30% 20% at 55% 75%,rgba(255,95,210,.35),transparent 70%),radial-gradient(26% 30% at 15% 80%,rgba(127,178,255,.35),transparent 70%);
  animation:aurMove 22s ease-in-out infinite alternate}
 #screen.hang::before{opacity:.18}
+#spin{display:none;position:fixed;inset:0 16px 0 0;z-index:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#spin.on{cursor:grabbing}
+#screen.hang #spin{display:block}#screen.hang .wrap{position:relative;z-index:1}
+#spin span{position:absolute;left:78%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:40%;text-align:center;font-size:12px;color:var(--mut);background:rgba(8,12,22,.6);border-radius:12px;padding:5px 11px;pointer-events:none;transition:opacity .5s}
+#spin.used span{opacity:0}
+@media (orientation:portrait){#screen.hang{display:block;padding-top:42vh;background:linear-gradient(180deg,rgba(2,4,10,0) 34%,rgba(2,4,10,.86) 46%)}#spin{inset:0}#spin span{left:50%;bottom:auto;top:calc(36vh - 8px);max-width:90%}}
 @keyframes aurMove{0%{transform:translate3d(-4%,-2%,0) rotate(-3deg) scale(1)}50%{transform:translate3d(3%,2%,0) rotate(2deg) scale(1.08)}100%{transform:translate3d(-2%,4%,0) rotate(5deg) scale(1.02)}}
 @keyframes auShift{0%{background-position:0% 50%}100%{background-position:200% 50%}}
 .logo{font-family:var(--disp);font-weight:700;letter-spacing:.14em;background:linear-gradient(100deg,#fff 0%,#3effc8 20%,#7fb2ff 40%,#b46bff 60%,#ff5fd2 80%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(140,110,255,.55));animation:auShift 9s linear infinite}
@@ -2218,9 +2224,10 @@ function buildScenery(D){
 let F=null,P=null,bShip=null,bEnemy=null,orbitA=0,curBD=0;
 function hangarPreview(on){
   if(on&&innerWidth>innerHeight)camera.setViewOffset(innerWidth,innerHeight,-innerWidth*.24,0,innerWidth,innerHeight);
+  else if(on)camera.setViewOffset(innerWidth,innerHeight,0,innerHeight*.29,innerWidth,innerHeight);
   else camera.clearViewOffset();
   if(bEnemy){world.remove(bEnemy);bEnemy=null}
-  if(on&&bShip&&UI.pv==null){bEnemy=makeEnemyShip('raider');markShadows(bEnemy);bEnemy.position.set(15,0,-3);bEnemy.rotation.y=-.6;world.add(bEnemy)}
+  if(on&&bShip&&UI.pv==null&&CUS.enemy){bEnemy=makeEnemyShip('raider');markShadows(bEnemy);bEnemy.position.set(15,0,-3);bEnemy.rotation.y=-.6;world.add(bEnemy)}
 }
 function buildBackdrop(si){
   clearWorld();F=null;P=null;bEnemy=null;curBD=si;camera.clearViewOffset();pClear();dust.visible=false;
@@ -2228,15 +2235,25 @@ function buildBackdrop(si){
   {const keep=G?G.design:0;if(G&&UI.pv!=null&&UI.tab==='hangar')G.design=UI.pv;try{bShip=makePlayerShip()}finally{if(G)G.design=keep}}markShadows(bShip);world.add(bShip);
   camera.fov=65;camera.updateProjectionMatrix();
 }
+// visore dell'hangar: az/el/d = angoli e distanza, va/ve = inerzia, idle = secondi dall'ultimo tocco (dopo 8 s riparte il giro automatico)
+const INS={el:.27,d:27,va:0,ve:0,idle:99,drag:false,p:new Map(),pd:0};
+const insMin=()=>{const u=bShip.userData;if(!u.insR)u.insR=new THREE.Box3().setFromObject(u.model||bShip).getSize(new THREE.Vector3()).length()/2||8;return u.insR*1.05+1};
 function updOrbit(dt){
   if(!bShip)return;
-  orbitA+=dt*.15;
-  const cx=bEnemy?7:0,cz=bEnemy?-1.5:0;
-  camera.position.set(cx+Math.cos(orbitA)*(bEnemy?34:26),7+Math.sin(orbitA*.7)*3,cz+Math.sin(orbitA)*(bEnemy?34:26));
+  const hang=scr.classList.contains('hang'),cx=bEnemy?7:0,cz=bEnemy?-1.5:0,flat=bEnemy?34:26;
+  if(!hang){INS.idle=99;INS.drag=false;INS.p.clear()}
+  if(!INS.drag)INS.idle+=dt;
+  if(INS.idle>8){ // giro automatico
+    orbitA+=dt*.15;const h=7+Math.sin(orbitA*.7)*3,k=hang?1-Math.exp(-1.5*dt):1;
+    INS.el+=(Math.atan2(h,flat)-INS.el)*k;INS.d+=(Math.hypot(h,flat)-INS.d)*k;INS.va=INS.ve=0;
+  }else if(!INS.drag){orbitA+=INS.va*dt;INS.el=clamp(INS.el+INS.ve*dt,-1.45,1.45);const f=Math.exp(-3.2*dt);INS.va*=f;INS.ve*=f}
+  if(hang)INS.d=Math.max(INS.d,insMin());
+  const c=Math.cos(INS.el)*INS.d;
+  camera.position.set(cx+Math.cos(orbitA)*c,Math.sin(INS.el)*INS.d,cz+Math.sin(orbitA)*c);
   camera.up.set(0,1,0);camera.lookAt(cx,0,cz);
   if(bEnemy)bEnemy.rotation.y+=dt*.4;
   shadowFollow(_zero);fillFollow(_zero);
-  const s=1+Math.sin(orbitA*8)*.08;for(const e of bShip.userData.eng)e.scale.setScalar(s);
+  const s=1+Math.sin(performance.now()*.0012)*.08;for(const e of bShip.userData.eng)e.scale.setScalar(s);
 }
 
 /* =====================================================================
@@ -3721,6 +3738,22 @@ H.abort.addEventListener('click',()=>{
    ===================================================================== */
 const scr=$('#screen'),wrap=scr.querySelector('.wrap');
 const UI={tab:'map',i:0,picked:null,confirmNew:false,pPicked:null};
+(function insSetup(){
+  const el=document.createElement('div');el.id='spin';el.innerHTML=`<span>Trascina per ruotare · ${TOUCH?'pizzica':'rotella'} per lo zoom</span>`;scr.prepend(el);
+  const zoom=k=>{INS.d=clamp(INS.d*k,insMin(),70);INS.idle=0;el.classList.add('used')};
+  const gap=()=>{const[a,b]=[...INS.p.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+  let lt=0;
+  el.addEventListener('pointerdown',e=>{if(e.button>0||!bShip)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}
+    INS.p.set(e.pointerId,{x:e.clientX,y:e.clientY});INS.drag=true;INS.idle=0;INS.va=INS.ve=0;lt=e.timeStamp;if(INS.p.size===2)INS.pd=gap();el.classList.add('on','used')});
+  el.addEventListener('pointermove',e=>{const q=INS.p.get(e.pointerId);if(!q||!bShip)return;
+    const dx=e.clientX-q.x,dy=e.clientY-q.y;q.x=e.clientX;q.y=e.clientY;INS.idle=0;
+    if(INS.p.size>=2){const g=gap();if(INS.pd>10&&g>10)zoom(INS.pd/g);INS.pd=g;return}
+    const K=4.2/Math.min(innerWidth,innerHeight),a=dx*K,b=dy*K,t=Math.max(.008,(e.timeStamp-lt)/1000);lt=e.timeStamp;
+    orbitA+=a;INS.el=clamp(INS.el+b,-1.45,1.45);INS.va=clamp(INS.va*.6+a/t*.4,-6,6);INS.ve=clamp(INS.ve*.6+b/t*.4,-6,6)});
+  const up=e=>{if(!INS.p.delete(e.pointerId))return;if(INS.p.size){INS.pd=0;INS.va=INS.ve=0;return}INS.drag=false;INS.idle=0;if(e.timeStamp-lt>90)INS.va=INS.ve=0;el.classList.remove('on')};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();if(bShip)zoom(Math.exp(clamp(e.deltaY,-120,120)*.0014))},{passive:false});
+})();
 function show(html,hang){wrap.innerHTML=html;scr.classList.remove('hidden');scr.classList.toggle('hang',!!hang);scr.scrollTop=0}
 function hideScreen(){scr.classList.add('hidden');wrap.innerHTML=''}
 
@@ -3791,7 +3824,7 @@ function renderHub(){
     const row=(role,title,desc)=>{const c=CUS[role];return`<div class="card"><div><b>${title}</b><small>${desc}</small><span class="tagb ${c?'ok':''}">${c?'Modello personalizzato':'Modello originale'}</span></div>
       <div class="col" style="gap:6px;margin:0"><button class="btn sm pri" data-act="glb" data-r="${role}">Carica GLB</button>${c?`<button class="btn sm" data-act="glbrot" data-r="${role}">Ruota 90°</button><button class="btn sm" data-act="glbdel" data-r="${role}">Ripristina</button>`:''}</div></div>`};
     const cur=gDesign(),st=x=>`Scafo ${x.hull} · Scudi ${x.sh} · Vel ${Math.round(x.spd*100)}% · Siluri ${x.torp} · Stiva ${x.cargo} · Carb ${x.tank}${x.jump?' · Salto +'+x.jump:''}`;
-    body=`<div class="card" style="display:block"><b>Cantiere navale</b><small>${UI.pv!=null?`In anteprima: <span style="color:var(--teal);font-weight:800">${SHIPS[UI.pv].n}</span> · `:''}${SHIPS.length} modelli, premi 👁 per vederli. Gli upgrade restano a bordo di qualunque nave.${UI.shipMsg?` <span style="color:var(--amber)">${UI.shipMsg}</span>`:''}</small></div>`+SHIPS.map((x,k)=>{
+    body=`<div class="card" style="display:block"><b>Cantiere navale</b><small>${UI.pv!=null?`In anteprima: <span style="color:var(--teal);font-weight:800">${SHIPS[UI.pv].n}</span> · `:''}${SHIPS.length} modelli, premi 👁 per vederli e trascina la nave per ruotarla. Gli upgrade restano a bordo di qualunque nave.${UI.shipMsg?` <span style="color:var(--amber)">${UI.shipMsg}</span>`:''}</small></div>`+SHIPS.map((x,k)=>{
       const own=G.ships.includes(k),use=cur===k,pv=UI.pv===k;
       return`<div class="card ${use||pv?'sel':''}"><div style="min-width:0"><b>${x.n}</b> <span class="tagb ${own?'ok':''}">${use?'In uso':own?'Posseduta':x.role}</span><small>${own?x.role+'<br>':''}${st(x)}</small></div>
       <div class="col" style="gap:6px;margin:0;flex:0 0 auto">${use?'':`<button class="btn sm" data-act="pview" data-k="${k}">${pv?'✕ Chiudi':'👁 Guarda'}</button>`}
