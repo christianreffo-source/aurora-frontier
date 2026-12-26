@@ -41,6 +41,29 @@
         }
       }
     },
+    "adm": {
+      "$u": { ".read": "auth != null && auth.uid === $u" }
+    },
+    "fbg": {
+      ".write": "newData.exists() && (!data.exists() || data.val() < now - 3000)",
+      ".validate": "newData.val() === now"
+    },
+    "fb": {
+      ".read": "auth != null && (root.child('adm').child(auth.uid).val() === true || (query.orderByChild === 'u' && query.equalTo === auth.uid))",
+      ".indexOn": ["u"],
+      "$m": {
+        ".write": "(!data.exists() && newData.exists() && newData.parent().parent().child('fbg').val() === now) || (auth != null && data.exists() && !newData.exists() && (data.child('u').val() === auth.uid || root.child('adm').child(auth.uid).val() === true))",
+        ".validate": "newData.hasChildren(['m','c','l','d','t'])",
+        "m": { ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 1000" },
+        "c": { ".validate": "newData.val() === 'idea' || newData.val() === 'bug' || newData.val() === 'altro'" },
+        "l": { ".validate": "newData.isString() && newData.val().length === 2" },
+        "d": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "t": { ".validate": "newData.val() === now" },
+        "u": { ".validate": "auth != null && newData.val() === auth.uid" },
+        "n": { ".validate": "auth != null && newData.val() === root.child('pil').child(auth.uid).val()" },
+        "$x": { ".validate": false }
+      }
+    },
     "room": {
       "$s": {
         ".read": "auth != null",

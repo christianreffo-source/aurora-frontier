@@ -654,3 +654,17 @@ Vengono cancellati per sempre account, partita, nome pilota, classifica, messagg
 Per registrarti devi avere almeno 14 anni, o l’età prevista nel tuo Paese; altrimenti serve il consenso di un genitore. ¦ To sign up you must be at least 14, or the age set in your country; otherwise a parent’s consent is required. ¦ Pour vous inscrire, vous devez avoir au moins 14 ans, ou l’âge prévu dans votre pays ; sinon, l’accord d’un parent est nécessaire. ¦ Zum Registrieren musst du mindestens 14 Jahre alt sein oder das in deinem Land geltende Alter haben; sonst ist die Zustimmung eines Elternteils nötig.
 Account e dati eliminati. ¦ Account and data deleted. ¦ Compte et données supprimés. ¦ Konto und Daten gelöscht.
 Cancellazione non completata: l’account esiste ancora. Riprova tra poco. ¦ Deletion not completed: the account still exists. Try again shortly. ¦ Suppression incomplète : le compte existe encore. Réessayez bientôt. ¦ Löschung nicht abgeschlossen: Das Konto besteht noch. Versuche es gleich erneut.
+Suggerimenti ¦ Suggestions ¦ Suggestions ¦ Vorschläge
+Aiutaci a migliorare il gioco ¦ Help us improve the game ¦ Aidez-nous à améliorer le jeu ¦ Hilf uns, das Spiel zu verbessern
+Idea ¦ Idea ¦ Idée ¦ Idee
+Problema ¦ Problem ¦ Problème ¦ Problem
+Altro ¦ Other ¦ Autre ¦ Sonstiges
+Cosa ti piace? Cosa cambieresti? Cosa non funziona? ¦ What do you like? What would you change? What doesn’t work? ¦ Qu’est-ce qui vous plaît ? Que changeriez-vous ? Qu’est-ce qui ne marche pas ? ¦ Was gefällt dir? Was würdest du ändern? Was funktioniert nicht?
+Inviamo anche lingua, tipo di dispositivo e qualità grafica. Non scrivere dati personali. ¦ We also send language, device type and graphics quality. Do not include personal data. ¦ Nous envoyons aussi la langue, le type d’appareil et la qualité graphique. N’indiquez pas de données personnelles. ¦ Wir senden auch Sprache, Gerätetyp und Grafikqualität mit. Bitte keine persönlichen Daten angeben.
+Inviamo anche lingua, tipo di dispositivo e qualità grafica, e il tuo nome pilota per poterti rispondere. Non scrivere dati personali. ¦ We also send language, device type and graphics quality, plus your pilot name so we can reply. Do not include personal data. ¦ Nous envoyons aussi la langue, le type d’appareil, la qualité graphique et votre nom de pilote pour pouvoir vous répondre. N’indiquez pas de données personnelles. ¦ Wir senden auch Sprache, Gerätetyp, Grafikqualität und deinen Pilotennamen mit, um antworten zu können. Bitte keine persönlichen Daten angeben.
+Scrivi qualche parola in più. ¦ Write a few more words. ¦ Écrivez quelques mots de plus. ¦ Schreib noch ein paar Worte.
+Per inviare serve la versione online del gioco. ¦ Sending requires the online version of the game. ¦ L’envoi nécessite la version en ligne du jeu. ¦ Zum Senden brauchst du die Online-Version des Spiels.
+Non inviato. Il testo è ancora qui: riprova tra poco. ¦ Not sent. Your text is still here: try again shortly. ¦ Non envoyé. Votre texte est toujours là : réessayez bientôt. ¦ Nicht gesendet. Dein Text ist noch da: Versuche es gleich erneut.
+Grazie! Il tuo suggerimento è arrivato. ¦ Thank you! Your suggestion has arrived. ¦ Merci ! Votre suggestion est bien arrivée. ¦ Danke! Dein Vorschlag ist angekommen.
+Leggi suggerimenti ¦ Read suggestions ¦ Lire les suggestions ¦ Vorschläge lesen
+# da leggere ¦ # to read ¦ # à lire ¦ # zu lesen
