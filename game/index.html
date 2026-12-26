@@ -2044,7 +2044,7 @@ function sysDev(s){
   const r=mulberry(ihash(GC.seed,s.cx,s.cy,47))();
   return clamp(Math.round(b+(r-.5)*1.7-Math.min(.3,Math.hypot(s.x,s.y,s.z)*.012)),1,4);
 }
-function devLine(s){const l=sysDev(s);return`Stazione: <b>${STN[l].n}</b>${l?` · Sviluppo <span style="color:#9fe6c8;letter-spacing:1px">${'▮'.repeat(l)}${'▯'.repeat(4-l)}</span>`:''}`}
+function devLine(s){const l=sysDev(s);return`Stazione: <span style="font-weight:800">${STN[l].n}</span>${l?` · Sviluppo <span style="color:#9fe6c8;letter-spacing:1px">${'▮'.repeat(l)}${'▯'.repeat(4-l)}</span>`:''}`}
 const _sta=new Map();
 function staModel(fac,lv){
   const key=fac+lv;if(_sta.has(key))return _sta.get(key);
