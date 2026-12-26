@@ -45,7 +45,9 @@ Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulos
 - Effetti: `pol` (probabilità e rapidità della polizia, 0 = nessuna), `strict` (contrabbando vietato anche fuori Lega/Velari, multe ×1,6), `black` (niente merci illegali), `rebels` → `spawnRebelBattle` (polizia del regime contro ribelli, +55 cr e reputazione), `swarm` → `spawnSwarm` (Vespe-drone, +25 cr l'una, +120 a sciame finito), `boss` → signore dei pirati nei covi (+600 cr). Frequenza incontri più alta nei sistemi pericolosi.
 
 ## Navi
-- Giocatore: 10 modelli (`SHIPS` + `build*`), la Meridian è il riferimento di stile. Kit dettagli condiviso: `kNac` (gondola), `kCockpit`, `kWin`, `kTurret`, `kAnt`, `kRCS`, `kRadiator`, `kGreeble`, materiali `MAT.k*` creati da `KM()`. Helper `pz()`/`finZ()` per scrivere le sagome in coordinate z reali (prua verso -z).
+- **Stile in corso (ramo `navi-militari`)**: fantascienza militare "vissuta", disegni originali ispirati a mezzi reali (portaerei, jet, sommergibili, cargo). Mai copiare navi riconoscibili di serie/film. Fatte: Meridian, Falco, Egida. Da fare: le altre 7.
+- Kit industriale: `loft()`/`hull()` (scafi a sezioni ottagonali), `wornMat()` (pannelli, sporco e colature nello shader), `IM()` materiali `MAT.i*`, `iPaint` colore di reparto, `iBell` ugelli, `iTurret`, `iPipe`, `iClutter`, `iDecal` sigle. `m.userData.nav` = posizioni luci. `bakeShip()` unisce i pezzi per materiale (poche draw call).
+- Giocatore: 10 modelli (`SHIPS` + `build*`). Kit dettagli condiviso: `kNac` (gondola), `kCockpit`, `kWin`, `kTurret`, `kAnt`, `kRCS`, `kRadiator`, `kGreeble`, materiali `MAT.k*` creati da `KM()`. Helper `pz()`/`finZ()` per scrivere le sagome in coordinate z reali (prua verso -z).
 - Cantiere: pulsante 👁 (`ACT.pview`, `UI.pv`) mostra in 3D una nave non posseduta.
 - Nemici: `ENEMY_VAR` sceglie a caso tra Dart/Vipera/Vespa (scout) e Raider/Bruto/Mietitore (raider); `buildFlagship` per il boss. Kit nemici `eNac`, `eGun`, `eSpike`.
 - Niente texture a griglia sui materiali scuri (`MAT.dark`, `MAT.eDark`): stonava.
