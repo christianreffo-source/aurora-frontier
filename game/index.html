@@ -1354,191 +1354,6 @@ function kTurret(m,acc,x,y,z,s){
 function kRCS(m,x,y,z){part(m,boxG(),MAT.kDark,x,y,z,.2,.2,.2);for(const[a,b,c]of[[.13,0,0],[-.13,0,0],[0,.13,0],[0,0,.13]])part(m,boxG(),MAT.gray,x+a,y+b,z+c,.06,.06,.06)}
 function kRadiator(m,x,y,z,n,len,h,side){for(let i=0;i<n;i++)part(m,boxG(),MAT.kPanel,x+side*i*.18,y,z,.05,h,len)}
 
-/* Vagabondo: cargo leggero con modulo di comando, traliccio e contenitori agganciati */
-function buildVagabondo(m,acc,eng){
-  KM();_ks=303;
-  part(m,gc('v2_cab',()=>latheN([[0,-5.2],[.5,-5.05],[1.0,-4.5],[1.25,-3.6],[1.3,-2.4],[1.2,-1.6],[0,-1.5]],18)),MAT.white,0,.2,0);
-  for(const[z,r]of[[-4.1,1.15],[-3.0,1.31],[-2.0,1.27]])part(m,ringG(.025),MAT.gray,0,.2,z,r);
-  kCockpit(m,0,.95,-3.9,.62,.38,.9);
-  for(const s of[1,-1])kWin(m,s*1.27,.35,-3.3,4,0,.38,.1);
-  part(m,boxG(),MAT.kDark,0,-.85,-3.4,.9,.25,1.4);
-  kAnt(m,.4,1.4,-2.4,.9);
-  part(m,boxG(),MAT.kDark,0,.2,1.6,.8,.8,6.4);
-  for(let i=0;i<7;i++){const z=-1.3+i*.95;for(const s of[1,-1])part(m,boxG(),MAT.gray,s*.45,.2,z,.08,.95,.08)}
-  for(const y of[.65,-.25])for(const s of[1,-1])part(m,boxG(),MAT.gray,s*.45,y,1.6,.08,.08,6.4);
-  for(let i=0;i<6;i++){const z=-.85+i*.95;for(const s of[1,-1])part(m,boxG(),MAT.gray,s*.47,.2,z,.05,1.25,.05).rotation.x=(i%2?1:-1)*.75}
-  for(const s of[1,-1])[-.2,2.5].forEach((z,i)=>{
-    const x=s*1.75,mat=(i+(s>0?0:1))%2?MAT.mCont2:MAT.mCont;
-    part(m,boxG(),mat,x,.2,z,2.0,1.9,2.4);
-    for(let k=0;k<6;k++)part(m,boxG(),MAT.kDark,x+s*1.01,.2,z-1.0+k*.4,.04,1.7,.08);
-    for(const y of[1.16,-.76])part(m,boxG(),MAT.gray,x,y,z,2.1,.08,2.5);
-    part(m,boxG(),MAT.kHaz,x,1.21,z+1.0,1.9,.04,.2);
-    part(m,boxG(),acc,x+s*1.03,.95,z,.03,.12,2.0);
-    part(m,boxG(),MAT.gray,s*.62,.2,z,.4,.5,.7);
-  });
-  for(const s of[1,-1]){kNac(m,acc,eng,s*1.8,-.35,4.6,2.6,.5,0x66ccff);part(m,sphG(),s>0?NAVG:NAVR,s*2.8,1.25,-.2,.08)}
-  part(m,boxG(),MAT.kDark,0,.25,4.9,1.4,1.1,1.0);
-  kRadiator(m,-.45,1.05,4.9,6,.9,.5,1);
-  part(m,ringG(.1),MAT.gray,0,.25,5.42,.48);
-  engineGlow(m,eng,0,.25,5.55,0x66ccff,6);
-}
-/* Pioniere: esploratore con grande parabola, anello abitativo e pannelli solari */
-function buildPioniere(m,acc,eng){
-  KM();_ks=404;
-  part(m,gc('p2_fus',()=>latheN([[0,-4.6],[.4,-4.5],[.7,-3.8],[.78,-1],[.78,2.6],[.6,3.8],[0,4.0]],14)),MAT.white,0,0,0);
-  for(const z of[-3.2,-2,-.8,.4,1.6,2.8])part(m,ringG(.025),MAT.gray,0,0,z,.79);
-  kCockpit(m,0,.55,-3.4,.38,.28,.75);
-  part(m,cylG(),MAT.gray,0,0,-4.9,.18,.18,.8);
-  part(m,gc('p2_dish',()=>{const g=new THREE.SphereGeometry(1,26,8,0,6.283,0,1.05);g.rotateX(-Math.PI/2);return g}),MAT.kPanel,0,0,-5.1,2.0,2.0,.7);
-  for(let i=0;i<8;i++){const a=i/8*6.283;part(m,boxG(),MAT.gray,Math.cos(a)*.95,Math.sin(a)*.95,-5.42,1.85,.05,.05).rotation.z=a}
-  part(m,cylG(),MAT.gray,0,0,-6.1,.04,.04,1.6);part(m,sphG(),MAT.glowC,0,0,-6.95,.13);
-  part(m,gc('p2_ring',()=>new THREE.TorusGeometry(2.2,.3,10,40)),MAT.white,0,0,-.4);
-  for(let i=0;i<4;i++){const a=i/4*6.283+.785;part(m,boxG(),MAT.gray,Math.cos(a)*1.45,Math.sin(a)*1.45,-.4,1.5,.14,.14).rotation.z=a}
-  for(let i=0;i<28;i++){const a=i/28*6.283;part(m,boxG(),MAT.kWin,Math.cos(a)*2.2,Math.sin(a)*2.2,-.71,.13,.13,.03).rotation.z=a}
-  for(const s of[1,-1]){
-    part(m,boxG(),MAT.gray,s*1.45,0,2.0,1.4,.12,.12);
-    for(const k of[0,1]){const x=s*(2.65+k*2.0);
-      part(m,boxG(),MAT.kSolar,x,0,2.0,1.85,.05,2.4);
-      for(let j=0;j<4;j++)part(m,boxG(),MAT.gray,x,.03,.8+j*.8,1.9,.02,.03);
-      part(m,boxG(),MAT.gray,x,.03,2.0,.03,.02,2.45);
-    }
-    part(m,boxG(),acc,s*5.66,0,2.0,.08,.1,2.5);
-    part(m,sphG(),MAT.kPanel,s*.98,-.5,.9,.5);part(m,sphG(),MAT.kPanel,s*.98,-.5,2.05,.5);
-    kNac(m,acc,eng,s*.95,-.2,3.9,2.2,.42,0x66ddff);
-    part(m,sphG(),s>0?NAVG:NAVR,s*5.7,0,3.25,.08);
-  }
-  part(m,boxG(),MAT.kDark,0,.15,4.15,.7,.7,.6);
-  engineGlow(m,eng,0,.15,4.55,0x66ddff,6);
-  kAnt(m,0,.75,.9,1.1);kAnt(m,.3,.7,2.7,.6);
-}
-/* Sentinella: pattugliatore corazzato a punta di freccia con torrette dorsali */
-function buildSentinella(m,acc,eng){
-  KM();_ks=505;
-  const d=pz([[0,-5.2],[1.3,-2.4],[4.4,2.0],[4.6,3.4],[1.5,2.8],[0,3.4],[-1.5,2.8],[-4.6,3.4],[-4.4,2.0],[-1.3,-2.4]]);
-  const d2=pz([[0,-4.0],[1.0,-1.8],[3.2,1.8],[1.2,1.9],[0,2.4],[-1.2,1.9],[-3.2,1.8],[-1.0,-1.8]]);
-  part(m,gc('s2_b',()=>plate(d,.42,.08)),MAT.white,0,0,0);
-  part(m,gc('s2_b2',()=>plate(d2,.22,.06)),MAT.kPanel,0,.3,0);
-  part(m,gc('s2_bv',()=>plate(d,.3,.05)),MAT.kDark,0,-.28,0,.85,1,.85);
-  part(m,gc('s2_c',()=>latheN([[0,-3.6],[.5,-3.3],[.85,-1],[.8,1.8],[.55,3.2],[0,3.6]],10)),MAT.gray,0,.45,0);
-  for(const s of[1,-1])part(m,boxG(),MAT.glass,s*.32,.98,-1.7,.22,.1,.9).rotation.y=s*.25;
-  part(m,boxG(),MAT.kDark,0,1.1,-.7,.7,.16,.5);
-  kTurret(m,acc,0,1.12,.4,.85);kTurret(m,acc,0,.95,1.95,.7);
-  for(const s of[1,-1]){
-    part(m,boxG(),acc,s*2.85,.23,-.2,.08,.05,5.3).rotation.y=s*Math.atan2(3.1,4.4);
-    part(m,cylG(),MAT.kDark,s*4.5,0,1.7,.15,.15,1.7);part(m,sphG(),MAT.glowC,s*4.5,0,.8,.1);
-    kNac(m,acc,eng,s*2.1,-.4,2.5,2.8,.46,0x66ccff);
-    part(m,boxG(),MAT.kDark,s*.6,-.4,0,.3,.3,4);
-    kRCS(m,s*3.5,.28,2.6);kRCS(m,s*.9,.25,-3.2);
-    part(m,sphG(),s>0?NAVG:NAVR,s*4.62,.1,3.35,.08);
-    kWin(m,s*.86,.5,-.4,5,0,.5,.1);
-  }
-  kGreeble(m,-1.6,1.6,.41,2.0,2.8,10,.14);
-  part(m,ringG(.1),MAT.kDark,0,.42,3.62,.5);engineGlow(m,eng,0,.42,3.75,0x66ccff,6.5);
-}
-/* Mastodonte: trasporto pesante con ponte a gradoni, telai e contenitori, motori con radiatori */
-function buildMastodonte(m,acc,eng){
-  KM();_ks=606;
-  part(m,gc('m2_nose',()=>latheN([[0,-5.8],[.9,-5.6],[1.6,-4.9],[1.8,-3.8],[1.8,-2.9],[0,-2.7]],12)),MAT.white,0,0,0);
-  for(const z of[-5.0,-4.0,-3.1])part(m,ringG(.03),MAT.gray,0,0,z,z<-4.5?1.45:1.81);
-  for(const s of[1,-1])kWin(m,s*1.78,.0,-4.1,4,0,.32,.1);
-  part(m,sphG(),MAT.glowC,0,-.2,-5.85,.18);
-  part(m,boxG(),MAT.white,0,1.3,-3.6,2.2,1.0,1.8);
-  part(m,boxG(),MAT.kPanel,0,2.0,-3.4,1.6,.6,1.3);
-  part(m,boxG(),MAT.glass,0,2.05,-4.07,1.45,.3,.05);
-  kWin(m,-1.0,1.35,-4.52,9,.25,0,.1);
-  kAnt(m,.5,2.3,-3.2,1.2);kAnt(m,-.5,2.3,-3.1,.8);
-  part(m,cylYG(),MAT.gray,0,2.35,-3.0,.35,.08,.35);
-  part(m,boxG(),MAT.kDark,0,0,1.1,1.4,1.4,8);
-  for(let i=0;i<5;i++)part(m,boxG(),MAT.gray,0,0,-2.5+i*1.95,6.7,2.9,.22);
-  for(const s of[1,-1])for(let i=0;i<4;i++){
-    const z=-1.52+i*1.95,mat=[MAT.mCont,MAT.mCont2,MAT.kPanel][(i+(s>0?0:1))%3];
-    part(m,boxG(),mat,s*2.0,0,z,2.4,2.5,1.62);
-    for(let k=0;k<4;k++)part(m,boxG(),MAT.kDark,s*3.21,-.9+k*.6,z,.04,.08,1.5);
-    part(m,boxG(),acc,s*3.22,1.0,z,.03,.1,1.2);
-    part(m,boxG(),MAT.kHaz,s*2.0,1.27,z,2.3,.04,.18);
-  }
-  part(m,boxG(),MAT.kHaz,0,1.62,1.0,.28,.28,7.2);
-  part(m,boxG(),MAT.kHaz,0,2.1,.2,.24,.9,.24);part(m,boxG(),MAT.gray,0,2.5,-.3,.2,.2,1.2);
-  part(m,boxG(),MAT.kDark,0,0,6.3,6.0,2.6,1.6);
-  for(const s of[1,-1]){kRadiator(m,s*.9,1.75,6.3,9,1.4,.9,s);kNac(m,acc,eng,s*2.2,-.1,7.5,2.2,.9,0xffa040);part(m,sphG(),s>0?NAVG:NAVR,s*3.35,1.35,1.0,.1)}
-  kNac(m,acc,eng,0,-.1,7.7,2.4,1.0,0xffa040);
-}
-/* Titano: incrociatore pesante a cuneo con torre di comando e torrette binate */
-function buildTitano(m,acc,eng){
-  KM();_ks=707;
-  const h1=pz([[0,-5.6],[1.4,-3.8],[2.3,-.5],[2.4,3.6],[1.8,4.6],[-1.8,4.6],[-2.4,3.6],[-2.3,-.5],[-1.4,-3.8]]);
-  const h2=pz([[0,-4.4],[1.0,-3.0],[1.7,-.4],[1.8,3.4],[-1.8,3.4],[-1.7,-.4],[-1.0,-3.0]]);
-  part(m,gc('t2_h1',()=>plate(h1,.9,.12)),MAT.white,0,0,0);
-  part(m,gc('t2_h2',()=>plate(h2,.5,.08)),MAT.kPanel,0,.62,0);
-  part(m,gc('t2_h3',()=>plate(h1,.4,.06)),MAT.kDark,0,-.6,0,.86,1,.86);
-  for(const s of[1,-1])part(m,boxG(),acc,s*1.9,.47,-2.2,.07,.05,3.9).rotation.y=s*Math.atan2(.9,3.3);
-  part(m,boxG(),MAT.white,0,1.2,2.2,1.6,.7,2.2);
-  part(m,boxG(),MAT.white,0,1.75,2.5,1.1,.5,1.4);
-  part(m,boxG(),MAT.glass,0,1.82,1.79,.9,.2,.05);
-  kWin(m,-.65,1.15,1.09,6,.26,0,.1);
-  kAnt(m,.3,2.0,2.8,1.0);kAnt(m,-.3,2.0,2.9,.7);
-  kTurret(m,acc,0,.88,-2.5,1.0);kTurret(m,acc,0,.88,-.7,1.0);
-  for(const s of[1,-1])kTurret(m,acc,s*1.45,.88,.9,.65);
-  for(const s of[1,-1]){
-    part(m,gc('t2_side',()=>latheN([[0,-3.4],[.6,-3.1],[.95,-1.5],[1.0,1.6],[.85,2.8],[0,3.0]],12)),MAT.gray,s*3.35,-.1,1.4);
-    part(m,boxG(),MAT.kDark,s*2.65,-.1,1.4,.9,.5,3.6);
-    part(m,boxG(),acc,s*3.35,.84,1.4,.12,.08,4.0);
-    for(const z of[-.6,.6,1.8,3.0])part(m,ringG(.04),MAT.kDark,s*3.35,-.1,z,1.0);
-    for(let i=0;i<4;i++)part(m,cylG(),MAT.kDark,s*(3.1+(i%2)*.5),.62,-.3+(i>>1)*.5,.12,.12,.5);
-    kWin(m,s*2.43,.1,-1.6,8,0,.55,.1);
-    part(m,cylG(),MAT.gray,s*3.35,.1,-2.5,.18,.18,1.6);part(m,sphG(),MAT.glowC,s*3.35,.1,-3.35,.12);
-    part(m,ringG(.1),MAT.kDark,s*3.35,-.1,4.38,.62);engineGlow(m,eng,s*3.35,-.1,4.55,0x66ccff,7.5);
-    part(m,sphG(),s>0?NAVG:NAVR,s*4.38,-.1,1.4,.09);
-  }
-  for(const x of[-1.1,0,1.1]){part(m,cylG(),MAT.kDark,x,.1,4.95,.42,.42,.8);part(m,ringG(.08),MAT.gray,x,.1,5.35,.42);engineGlow(m,eng,x,.1,5.45,0x66ccff,6)}
-  kGreeble(m,-1.6,1.6,.86,3.5,4.4,9,.2);
-}
-/* Lama: cacciatorpediniere a lama con lanciasiluri ventrali e rastrelliera dorsale */
-function buildLama(m,acc,eng){
-  KM();_ks=808;
-  part(m,gc('l2_fus',()=>latheN([[0,-6.4],[.3,-6],[.75,-3.6],[1.0,-.5],[1.0,2.6],[.8,4.4],[0,4.7]],4)),MAT.white,0,0,0).rotation.z=Math.PI/4;
-  part(m,gc('l2_fus2',()=>latheN([[0,-5],[.3,-4.6],[.6,-2],[.62,2.2],[.5,4],[0,4.2]],4)),MAT.kPanel,0,.42,0).rotation.z=Math.PI/4;
-  kCockpit(m,0,.95,-2.6,.3,.22,.9);
-  for(let i=0;i<6;i++)for(const s of[1,-1])part(m,cylG(),MAT.gray,s*.2,.98,-.3+i*.5,.1,.1,.38);
-  part(m,boxG(),acc,0,1.1,.95,.08,.04,3.2);
-  const w=pz([[.7,.2],[3.6,3.4],[3.6,4.3],[.7,3.4]]);
-  for(const s of[1,-1]){
-    part(m,cylG(),MAT.kDark,s*.78,-.78,-1.2,.3,.3,6.6);
-    for(const z of[-3.8,-2,0,1.6])part(m,ringG(.05),MAT.gray,s*.78,-.78,z,.31);
-    part(m,sphG(),MAT.glowC,s*.78,-.78,-4.55,.22,.22,.3);part(m,ringG(.06),acc,s*.78,-.78,-4.4,.3);
-    part(m,gc('l2_w'+s,()=>plate(s>0?w:mir(w),.14,.03)),MAT.gray,0,-.1,0);
-    part(m,boxG(),acc,s*2.15,-.02,1.8,.06,.05,4.4).rotation.y=s*Math.atan2(2.9,3.2);
-    const f=part(m,gc('l2_fin',()=>finZ([[2.4,.2],[4.0,.2],[4.4,1.5],[3.6,1.5]],.08)),MAT.white,s*.5,.45,0);f.rotation.z=-s*.5;
-    kNac(m,acc,eng,s*1.25,-.1,3.7,2.2,.4,0x66ccff);
-    part(m,sphG(),s>0?NAVG:NAVR,s*3.62,-.1,3.9,.07);
-    kRCS(m,s*.7,.2,-4.2);
-  }
-  part(m,ringG(.1),MAT.kDark,0,.1,4.6,.45);engineGlow(m,eng,0,.1,4.8,0x88ddff,7);
-}
-/* Spettro: corvetta furtiva sfaccettata, scura, con cuciture luminose viola */
-function buildSpettro(m,acc,eng){
-  KM();_ks=909;
-  const d=pz([[0,-6.2],[1.4,-2.2],[5.4,2.8],[5.0,3.6],[2.4,2.8],[1.2,3.9],[0,3.2],[-1.2,3.9],[-2.4,2.8],[-5.0,3.6],[-5.4,2.8],[-1.4,-2.2]]);
-  part(m,gc('sp2_b',()=>plate(d,.32,.12)),MAT.kStealth,0,0,0);
-  part(m,gc('sp2_c',()=>latheN([[0,-5.0],[.6,-3.6],[1.1,-.6],[1.0,2.0],[.6,3.2],[0,3.4]],5)),MAT.kStealth,0,.18,0,1,.55,1);
-  part(m,boxG(),MAT.glass,0,.6,-2.5,.5,.1,1.3).rotation.x=-.1;
-  part(m,boxG(),MAT.kSeam,0,.62,.6,.07,.04,3.4);
-  const d3=pz([[0,-4.2],[1.0,-1.6],[3.4,2.0],[1.2,2.2],[0,2.6],[-1.2,2.2],[-3.4,2.0],[-1.0,-1.6]]);
-  part(m,gc('sp2_b3',()=>plate(d3,.1,.03)),MAT.kDark,0,.2,0);
-  for(const s of[1,-1]){
-    part(m,boxG(),MAT.kSeam,s*3.4,.17,.3,.07,.04,6.3).rotation.y=s*Math.atan2(4.0,5.0);
-    part(m,boxG(),MAT.kSeam,s*.95,.35,-1.0,.05,.04,4.2).rotation.y=s*.16;
-    part(m,boxG(),MAT.kSeam,s*2.2,.27,.2,.05,.04,4.2).rotation.y=s*Math.atan2(2.4,3.6);
-    for(let i=0;i<3;i++)part(m,boxG(),MAT.kDark,s*(1.6+i*.5),.24,-.2+i*.7,.3,.04,.5);
-    part(m,boxG(),acc,s*5.2,.17,3.2,.5,.04,.12);
-    part(m,boxG(),MAT.kDark,s*1.7,.1,3.3,1.4,.2,.35);
-    part(m,boxG(),MAT.kSeam,s*1.7,.1,3.49,1.2,.06,.03);
-    engineGlow(m,eng,s*1.7,.1,3.6,0x9a7bff,5);
-    part(m,sphG(),MAT.kSeam,s*3.0,.18,1.6,.13,.04,.13);
-    part(m,sphG(),s>0?NAVG:NAVR,s*5.3,0,3.25,.06);
-  }
-  engineGlow(m,eng,0,.15,3.5,0x9a7bff,6);
-}
 /* ---- KIT INDUSTRIALE: scafi corazzati sfaccettati, metallo usurato, ugelli a campana ---- */
 // materiale con pannelli, giunture, sporco e colature calcolati in coordinate nave (nessuna texture)
 function wornMat(col,o){
@@ -1811,6 +1626,213 @@ function buildEgida(m,acc,eng){
   }
   iBell(m,eng,0,-.47,4.5,.82,1.45);
   iClutter(m,-.85,.85,1.36,-1.0,2.0,14,.16);iClutter(m,-1.1,1.1,.84,2.55,4.1,12,.14);
+}
+
+// container costolato (colore dal materiale)
+function iBox(m,x,y,z,w,h,l,mat){
+  part(m,boxG(),mat,x,y,z,w,h,l);const n=Math.max(3,Math.round(l/.3));
+  for(let i=0;i<=n;i++){const q=z-l/2+l*i/n;for(const s of[1,-1])part(m,boxG(),mat,x+s*w/2,y,q,.05,h*.92,.07)}
+  for(const e of[-1,1])for(const s of[1,-1])part(m,boxG(),MAT.iFrame,x+s*w*.48,y+e*h*.48,z,.09,.09,l+.04);
+}
+// bocche di lancio siluri: griglia di tubi con cornice
+function iTubes(m,x,y,z,nx,ny,r,p){for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=x+(i-(nx-1)/2)*p,b=y+(j-(ny-1)/2)*p;part(m,cylG(),MAT.iFrame,a,b,z,r*1.22,r*1.22,.3);part(m,cylG(),MAT.iBlk,a,b,z-.13,r,r,.08);part(m,sphG(),MAT.iHot,a,b,z-.1,r*.42,r*.42,r*.55)}}
+function iTruss(m,x,y,z0,z1,w,h){
+  const n=Math.max(2,Math.round((z1-z0)/(w*1.1))),d=(z1-z0)/n;
+  for(const s of[1,-1])for(const e of[1,-1])part(m,boxG(),MAT.iArm2,x+s*w/2,y+e*h/2,(z0+z1)/2,.09,.09,z1-z0);
+  for(let i=0;i<=n;i++){const z=z0+i*d;for(const e of[1,-1]){part(m,boxG(),MAT.iArm2,x,y+e*h/2,z,w,.07,.07);part(m,boxG(),MAT.iArm2,x+e*w/2,y,z,.07,h,.07)}
+    if(i<n)for(const e of[1,-1]){const L=Math.hypot(d,h),o=part(m,boxG(),MAT.iFrame,x+e*w/2,y,z+d/2,.06,.06,L);o.rotation.x=(i%2?1:-1)*Math.atan2(h,d);const L2=Math.hypot(d,w),q=part(m,boxG(),MAT.iFrame,x,y+e*h/2,z+d/2,.06,.06,L2);q.rotation.y=(i%2?1:-1)*Math.atan2(w,d)}}
+}
+function IM7(){IM();if(MAT.iC1)return;const o={ps:.8,dt:.45,m:.1,r:.9,ln:.15};MAT.iBlk=new THREE.MeshStandardMaterial({color:0x0b0d10,metalness:.1,roughness:.9});MAT.iC1=wornMat(0x6b4336,o);MAT.iC2=wornMat(0x46545a,o);MAT.iC3=wornMat(0x726848,o);MAT.iC4=wornMat(0x4f574a,o);
+  MAT.iSkin=wornMat(0x8f8c80,{ps:1.1,dt:.5,m:.15,r:.8});MAT.iFoil=new THREE.MeshStandardMaterial({color:0x9a7434,metalness:.8,roughness:.4});MAT.iPv=wornMat(0x1c2b45,{ps:2.2,dt:.2,ln:.7,m:.5,r:.4});MAT.iSt=wornMat(0x3f444c,{ps:.7,dt:.4,ln:.35,m:.3,r:.7});MAT.iSt2=wornMat(0x2b2f36,{ps:.9,dt:.4,ln:.3,m:.3,r:.7})}
+/* Vagabondo: chiatta da carico con cabina decentrata a sinistra e stiva aperta sotto un portale mobile */
+function buildVagabondo(m,acc,eng){
+  KM();IM7();_ks=303;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-2.35,.7,-3.0],[2.35,.0,3.2],[-1.35,2.35,-2.7]];
+  hull(m,'V1',[[-4.4,1.35,-.75,-.25,.15],[-3.7,2.05,-.95,-.2,.22],[3.3,2.15,-.95,-.2,.22],[4.0,1.8,-.8,-.25,.18]],MAT.iArm);
+  hull(m,'V1b',[[-3.4,1.3,-1.25,-.85,.14],[3.2,1.3,-1.25,-.85,.14]],MAT.iArm2);
+  hull(m,'V1c',[[-4.75,.9,-.7,-.32,.1],[-4.35,1.3,-.8,-.25,.14]],MAT.iFrame);
+  // cabina da camion spaziale
+  hull(m,'V2',[[-4.55,.5,-.3,.35,.12],[-4.0,.74,-.3,.98,.2],[-2.55,.78,-.3,1.12,.18],[-2.1,.7,-.3,.8,.14]],MAT.iArm,-1.25);
+  hull(m,'V2p',[[-3.05,.80,-.2,.3,.1],[-2.4,.80,-.2,.3,.1]],pt,-1.25);
+  hull(m,'V2g',[[-4.2,.52,.42,.82,.14],[-3.88,.62,.42,.99,.14]],MAT.glass,-1.25);for(const x of[-1.6,-1.25,-.9])part(m,boxG(),MAT.iFrame,x,.72,-4.12,.05,.45,.1).rotation.x=-.55;
+  for(const x of[-1.7,-1.4,-1.1,-.8])part(m,boxG(),MAT.iWin,x,1.02,-3.93,.16,.07,.1);
+  for(let i=0;i<2;i++)part(m,boxG(),MAT.iWin,-2.05,.6,-3.4+i*.5,.04,.2,.28);
+  part(m,boxG(),MAT.iFrame,-1.25,1.2,-2.7,.5,.14,.6);part(m,boxG(),MAT.iFrame,-1.35,1.75,-2.7,.05,1.1,.05);part(m,boxG(),MAT.iFrame,-1.35,1.95,-2.7,.5,.04,.04);part(m,sphG(),NAVR,-1.35,2.32,-2.7,.05);
+  part(m,cylYG(),MAT.iMark,-.95,1.3,-2.5,.2,.12,.2);
+  // bilanciamento a dritta: serbatoi e macchinari
+  for(const y of[.08,.62])part(m,cylG(),MAT.iMark,1.35,y,-3.0,.3,.3,1.7);for(const z of[-3.6,-2.4])part(m,boxG(),MAT.iFrame,1.35,.35,z,.8,1.1,.08);
+  iClutter(m,.2,.9,-.2,-3.8,-2.4,8,.4);
+  // container in stiva
+  iBox(m,-1.08,.32,-.75,1.75,.98,2.0,MAT.iC1);iBox(m,1.0,.32,-.75,1.75,.98,2.0,MAT.iC2);iBox(m,-1.08,.32,1.5,1.75,.98,2.0,MAT.iC3);iBox(m,1.0,.32,1.5,1.75,.98,2.0,MAT.iC1);iBox(m,-.1,1.32,1.5,1.75,.9,2.0,MAT.iC4);
+  for(const s of[1,-1]){
+    part(m,boxG(),MAT.iArm2,s*2.12,-.05,.4,.12,.34,5.6);for(let i=0;i<8;i++)part(m,boxG(),i%2?MAT.kHaz:MAT.iFrame,s*2.19,.13,-2.1+i*.7,.03,.06,.35);
+    // portale gru
+    part(m,boxG(),pt,s*2.1,1.0,.38,.16,2.1,.3);
+    hull(m,'Vn'+s,[[2.7,.4,-.85,.25,.12],[3.2,.6,-1.0,.6,.2],[4.3,.6,-1.0,.6,.2],[4.6,.45,-.85,.45,.14]],MAT.iArm2,s*1.45);
+    for(let i=0;i<4;i++)part(m,boxG(),MAT.iBell,s*2.07,-.2,3.35+i*.25,.05,.7,.1);
+    iBell(m,eng,s*1.45,-.2,4.55,.68,1.0);iDecal(m,'AF-02',s*2.17,-.58,1.6,1.1,0,s*Math.PI/2);
+    part(m,sphG(),s>0?NAVG:NAVR,s*2.2,-.02,3.1,.07);
+  }
+  part(m,boxG(),pt,0,2.05,.38,4.36,.2,.34);part(m,boxG(),MAT.iFrame,.5,1.88,.38,.6,.2,.5);part(m,boxG(),MAT.iFrame,.5,1.62,.38,.05,.4,.05);
+  iTubes(m,.55,-.52,-4.72,2,1,.13,.36);iTurret(m,-1.25,1.1,-3.3,.38);
+}
+/* Pioniere: nave a lungo raggio modulare. Capsula, moduli abitativi, fascio di serbatoi, traliccio con pannelli e reattore isolato */
+function buildPioniere(m,acc,eng){
+  KM();IM7();_ks=404;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-4.75,.1,.35],[4.75,.1,.35],[0,1.95,-2.6]];
+  part(m,gc('Pcap',()=>latheN([[0,-5.9],[.28,-5.85],[.42,-5.55],[.92,-4.75],[.95,-4.6],[0,-4.55]],20)),MAT.iSkin,0,0,0);
+  for(let i=0;i<5;i++){const a=(i-2)*.5;part(m,boxG(),MAT.iWin,Math.sin(a)*.72,Math.cos(a)*.72,-5.12,.2,.05,.2).rotation.set(.6,0,-a)}
+  part(m,cylG(),MAT.iFrame,0,0,-4.45,.72,.72,.35);
+  part(m,gc('Pm1',()=>latheN([[0,-4.3],[.8,-4.25],[1.08,-4.0],[1.08,-2.0],[.8,-1.75],[0,-1.7]],24)),MAT.iSkin,0,0,0);
+  for(const z of[-3.85,-3.0,-2.15])part(m,ringG(.03),MAT.iFrame,0,0,z,1.09);part(m,cylG(),pt,0,0,-2.55,1.095,1.095,.32);
+  for(const s of[1,-1]){part(m,cylG(),MAT.iSkin,s*1.75,0,-3.0,.62,.62,1.9);part(m,sphG(),MAT.iSkin,s*1.75,0,-3.95,.62,.62,.3);part(m,sphG(),MAT.iSkin,s*1.75,0,-2.05,.62,.62,.3);part(m,boxG(),MAT.iFrame,s*1.2,0,-3.0,.5,.4,.4);
+    for(let i=0;i<3;i++)part(m,sphG(),MAT.iWin,s*2.36,.05,-3.6+i*.6,.03,.1,.1);for(const z of[-3.5,-2.5])part(m,ringG(.03),MAT.iFrame,s*1.75,0,z,.63)}
+  // cupola e grande antenna decentrata
+  part(m,cylYG(),MAT.iFrame,0,1.12,-3.3,.42,.2,.42);part(m,gc('Pcup',()=>new THREE.CylinderGeometry(.26,.42,.34,6)),MAT.glass,0,1.38,-3.3);
+  part(m,boxG(),MAT.iFrame,0,1.45,-2.6,.06,.9,.06);part(m,sphG(),NAVR,0,1.92,-2.6,.05);
+  {const d=part(m,gc('Pdsh',()=>latheN([[0,-.12],[.55,-.22],[.98,-.46],[1.02,-.44],[.6,-.12],[.15,.05],[0,.05]],26)),MAT.iArm2,-.55,-1.8,-3.05);d.rotation.x=-.35;const f=part(m,gc('Pfeed',()=>new THREE.ConeGeometry(.09,.8,6)),MAT.iFrame,-.55,-2.02,-3.5);f.rotation.x=1.2}part(m,boxG(),MAT.iFrame,-.4,-1.35,-3.0,.1,.7,.1);
+  // traliccio e fascio di sei serbatoi
+  iTruss(m,0,0,-1.7,3.3,.62,.62);
+  for(let i=0;i<6;i++){const a=i/6*6.283+.52,x=Math.cos(a)*.98,y=Math.sin(a)*.98;part(m,gc('Ptk',()=>latheN([[0,-1.25],[.26,-1.18],[.42,-.95],[.42,.95],[.26,1.18],[0,1.25]],14)),i%3===0?pt:MAT.iSkin,x,y,.95);for(const z of[.35,1.55])part(m,ringG(.05),MAT.iFrame,x,y,z,.42)}
+  for(const z of[-.45,2.35])part(m,cylG(),MAT.iFrame,0,0,z,1.05,1.05,.1);
+  // braccio con pannelli solari e radiatori
+  part(m,boxG(),MAT.iArm2,0,.1,-.9,5.2,.16,.16);
+  for(const s of[1,-1]){for(const e of[1,-1]){part(m,boxG(),MAT.iPv,s*3.65,.1,-.9+e*1.05,2.0,.05,1.7);for(let i=0;i<5;i++)part(m,boxG(),MAT.iFoil,s*(2.68+i*.485),.13,-.9+e*1.05,.035,.03,1.7)}part(m,boxG(),MAT.iArm2,s*3.6,.1,-.9,2.3,.12,.12);part(m,sphG(),s>0?NAVG:NAVR,s*4.75,.1,-.9,.07);
+    for(let i=0;i<3;i++){const r=part(m,boxG(),MAT.iBell,s*(.95+i*.0),0,2.75+i*.34,1.6,.04,.28);r.position.x=s*1.25}
+    iBell(m,eng,s*.82,0,4.15,.36,.65)}
+  // scudo radiazioni e reattore
+  part(m,cylG(),MAT.iArm2,0,0,3.4,1.15,1.15,.22);part(m,cylG(),pt,0,0,3.4,1.17,1.17,.08);part(m,cylG(),MAT.iFrame,0,0,3.85,.6,.6,.75);iBell(m,eng,0,0,4.25,.85,1.5);
+  for(const s of[1,-1]){const o=iDecal(m,'AF-04',s*2.385,-.25,-3.0,.9,0,s*Math.PI/2)}
+  iTubes(m,0,-.95,-4.1,3,1,.11,.32);iTurret(m,0,1.1,-2.1,.4);
+}
+/* Sentinella: pattugliatore a due scafi corazzati uniti da un ponte, torre centrale e cinque tubi lanciasiluri */
+function buildSentinella(m,acc,eng){
+  KM();IM7();_ks=505;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-2.75,.35,2.6],[2.75,.35,2.6],[.35,2.6,.75]];
+  for(const s of[1,-1]){
+    hull(m,'S1'+s,[[-5.6,.08,-.45,.25,.03],[-4.4,.36,-.7,.42,.14],[-2.4,.62,-.85,.55,.22],[2.8,.7,-.85,.6,.24],[3.9,.52,-.65,.45,.18]],MAT.iArm,s*1.95);
+    hull(m,'S1k'+s,[[-3.8,.12,-1.1,-.7,.06],[-2.0,.36,-1.2,-.7,.14],[2.4,.36,-1.2,-.7,.14],[3.2,.2,-1.0,-.7,.08]],MAT.iArm2,s*1.95);
+    for(let i=0;i<4;i++)part(m,gc('Sbl',()=>loft([[-.6,.07,-.42,.42,.04],[-.5,.11,-.46,.46,.05],[.58,.11,-.46,.46,.05]])),i===0?pt:MAT.iArm2,s*(2.66+Math.min(i,1)*.03),-.12,-1.75+i*1.3);
+    hull(m,'S1t'+s,[[-3.6,.2,.4,.62,.08],[-2.8,.34,.4,.78,.12],[2.2,.36,.4,.82,.12],[2.9,.24,.4,.66,.08]],MAT.iArm2,s*1.95);
+    iTurret(m,s*1.95,.76,-1.7,.5);iTurret(m,s*1.95,.8,1.5,.5);
+    iPipe(m,s*1.2,-.55,-1.8,2.9,.07);iPipe(m,s*1.22,-.35,-1.8,2.9,.05,MAT.iBell);
+    for(let i=0;i<4;i++)part(m,boxG(),MAT.iWin,s*2.6,.42,-1.6+i*.7,.1,.05,.14);
+    const f=part(m,gc('Sfn',()=>finZ([[0,0],[1.5,0],[2.0,1.15],[1.2,1.15]],.1)),MAT.iArm,s*2.15,.6,1.95);f.rotation.z=-s*.3;const t=part(m,gc('Sft',()=>finZ([[.98,.92],[1.92,.92],[2.02,1.18],[1.2,1.18]],.13)),pt,s*2.15,.6,1.95);t.rotation.z=-s*.3;
+    iDecal(m,'AF-05',s*2.4,.0,-3.35,1.05,0,s*(Math.PI/2+.13));
+    iBell(m,eng,s*1.95,-.1,3.95,.62,1.0);part(m,sphG(),s>0?NAVG:NAVR,s*2.7,.35,2.6,.06);
+  }
+  // ponte centrale e plancia a cuneo
+  hull(m,'S2',[[-2.5,1.0,-.35,.1,.1],[-1.9,1.6,-.45,.32,.16],[2.4,1.6,-.45,.32,.16],[3.0,1.2,-.35,.2,.1]],MAT.iArm2);
+  hull(m,'S3',[[-1.9,.42,.25,.6,.08],[-1.1,.78,.25,1.02,.16],[1.1,.8,.25,1.1,.18],[2.0,.6,.25,.7,.12]],MAT.iArm);
+  hull(m,'S4',[[-.75,.36,.95,1.2,.06],[-.4,.52,.95,1.58,.12],[.7,.5,.95,1.58,.12],[.95,.36,.95,1.3,.08]],MAT.iArm2);
+  part(m,boxG(),MAT.iWin,0,1.38,-.58,.7,.08,.12);for(const x of[-.2,0,.2])part(m,boxG(),MAT.iArm2,x,1.38,-.64,.04,.12,.08);
+  part(m,boxG(),MAT.iFrame,.35,2.05,.75,.05,1.0,.05);part(m,boxG(),MAT.iFrame,.35,2.2,.75,.5,.04,.04);part(m,sphG(),NAVR,.35,2.56,.75,.05);part(m,sphG(),MAT.iMark,-.2,1.7,.3,.2);
+  iTubes(m,0,-.12,-2.52,5,1,.13,.36);iClutter(m,-1.3,1.3,.3,1.4,2.7,14,.2);
+  iBig(m,0,.62,-1.45,.34,false,pt);iBell(m,eng,0,-.08,3.0,.42,.7);
+}
+/* Mastodonte: portacontainer. Scafo basso e lungo, due file di container impilati, castello di comando a poppa, gru a cavaletto */
+function buildMastodonte(m,acc,eng){
+  KM();IM7();_ks=606;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-2.35,.1,3.0],[2.35,.1,3.0],[0,3.95,4.0]];
+  hull(m,'B1',[[-6.4,.3,-1.0,.35,.12],[-5.6,1.2,-1.3,.55,.3],[-4.4,1.95,-1.35,.2,.35],[3.2,2.1,-1.35,.1,.35],[5.0,2.1,-1.35,.3,.4],[5.6,1.8,-1.2,.2,.35]],MAT.iArm);
+  hull(m,'B1b',[[-5.2,.8,-1.7,-1.2,.2],[4.6,1.4,-1.75,-1.2,.25]],MAT.iArm2);hull(m,'B1c',[[-6.7,.2,-1.05,.1,.08],[-6.2,.5,-1.2,.0,.14]],MAT.iFrame);
+  hull(m,'B1d',[[-5.5,.9,.4,.62,.08],[-4.5,1.5,.1,.75,.12],[-4.25,1.5,.1,.75,.12]],MAT.iArm2);
+  const C=[MAT.iC1,MAT.iC2,MAT.iC3,MAT.iC4,MAT.iArm2];let n=0;
+  for(let i=0;i<4;i++)for(const x of[-1.32,0,1.32]){const z=-3.35+i*1.72,h=[2,2,1,2][i]-(x===0&&i===3?1:0)+(x===0&&i===1?1:0);for(let j=0;j<h;j++)iBox(m,x,.5+j*.86,z,1.22,.8,1.58,C[(n++*7+j*3)%5])}
+  for(let i=0;i<5;i++)for(const s of[1,-1])part(m,boxG(),MAT.iFrame,s*2.02,.75,-4.2+i*1.72,.1,1.5,.1);
+  // gru a cavaletto
+  for(const s of[1,-1]){part(m,boxG(),pt,s*2.2,1.55,.95,.18,3.2,.24);part(m,boxG(),pt,s*2.2,1.55,.25,.18,3.2,.24);part(m,boxG(),MAT.iFrame,s*2.2,1.6,.6,.08,.08,.8);part(m,boxG(),MAT.iFrame,s*2.2,.05,.6,.26,.2,1.3)}
+  for(const z of[.25,.95])part(m,boxG(),pt,0,3.15,z,4.6,.22,.2);part(m,boxG(),MAT.kHaz,-.7,3.02,.6,.7,.34,.9);part(m,boxG(),MAT.iFrame,-.7,2.6,.6,.04,.7,.04);part(m,boxG(),MAT.iFrame,-.7,2.25,.6,.6,.08,.7);
+  // castello di poppa
+  hull(m,'B2',[[3.35,1.6,.1,1.5,.14],[3.5,1.75,.1,1.6,.2],[5.0,1.75,.1,1.6,.2],[5.3,1.4,.1,1.1,.2]],MAT.iArm);
+  hull(m,'B3',[[3.45,1.2,1.55,2.5,.12],[3.6,1.3,1.55,2.6,.16],[4.6,1.2,1.55,2.6,.16],[4.8,1.0,1.55,2.3,.12]],MAT.iArm2);
+  hull(m,'B4',[[3.3,2.15,2.5,2.95,.1],[3.5,2.25,2.5,3.08,.12],[4.1,2.0,2.5,3.08,.12]],MAT.iArm);
+  part(m,boxG(),MAT.iWin,0,2.8,3.28,3.7,.12,.06);for(let i=0;i<9;i++)part(m,boxG(),MAT.iArm,-1.7+i*.425,2.8,3.25,.06,.16,.06);
+  for(let j=0;j<2;j++)for(let i=0;i<7;i++)if((i*3+j)%5!==1)part(m,boxG(),MAT.iWin,-1.05+i*.35,1.85+j*.32,3.44,.12,.07,.06);
+  part(m,boxG(),MAT.iFrame,0,3.5,4.0,.07,.9,.07);part(m,boxG(),MAT.iFrame,0,3.55,4.0,.9,.05,.05);part(m,sphG(),NAVR,0,3.95,4.0,.06);
+  for(const s of[1,-1]){
+    hull(m,'B5'+s,[[4.3,.28,1.5,2.75,.08],[4.85,.28,1.5,2.65,.08]],MAT.iBell,s*.85);
+    for(let i=0;i<6;i++)part(m,boxG(),MAT.iArm2,s*2.12,-.5,-3.6+i*1.3,.1,1.1,.18);part(m,boxG(),pt,s*2.12,.0,.0,.06,.16,7.2);iPipe(m,s*2.16,-.75,-3.8,4.4,.06);
+    iDecal(m,'AF-06',s*1.72,-.35,-5.0,1.3,0,s*(Math.PI/2+.56));part(m,sphG(),s>0?NAVG:NAVR,s*2.2,.1,3.0,.08);
+    iBell(m,eng,s*1.25,-.45,5.5,.78,1.2);iBell(m,eng,s*.42,.45,5.45,.4,.7);
+  }
+  iTubes(m,0,-.45,-6.72,2,1,.14,.42);iTurret(m,0,.72,-4.95,.6);
+}
+/* Titano: incrociatore pesante costruito attorno a due cannoni assiali, lanciamissili laterali, corazza spessa */
+function buildTitano(m,acc,eng){
+  KM();IM7();_ks=707;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-3.1,.2,2.0],[3.1,.2,2.0],[-.4,2.95,2.3]];
+  // rotaie assiali
+  for(const y of[-.42,.3])hull(m,'T0'+y,[[-6.9,.42,y-.16,y+.16,.06],[-6.6,.5,y-.2,y+.2,.08],[-2.0,.55,y-.22,y+.22,.08]],MAT.iArm2);
+  part(m,boxG(),MAT.iBlk,0,-.06,-4.4,.7,.34,4.6);for(let i=0;i<6;i++){const z=-6.2+i*.72;for(const s of[1,-1])part(m,boxG(),i%2?MAT.iFrame:MAT.iBell,s*.5,-.06,z,.14,1.15,.26)}
+  part(m,sphG(),MAT.iHot,0,-.06,-6.55,.14,.1,.3);
+  // scafo massiccio
+  hull(m,'T1',[[-4.3,.75,-.85,.7,.2],[-3.2,1.5,-1.25,.95,.35],[-1.0,1.95,-1.4,1.05,.45],[3.2,2.05,-1.4,1.05,.45],[4.5,1.6,-1.15,.8,.4]],MAT.iArm);
+  hull(m,'T1b',[[-3.0,.7,-1.8,-1.3,.2],[3.4,1.0,-1.85,-1.3,.25]],MAT.iArm2);
+  for(const s of[1,-1]){
+    // spallacci corazzati stratificati
+    hull(m,'T2'+s,[[-3.0,.12,-.75,.45,.05],[-2.2,.34,-.95,.62,.12],[.4,.38,-.98,.66,.14],[.6,.3,-.9,.58,.1]],MAT.iArm2,s*2.1);
+    hull(m,'T2p'+s,[[-1.75,.4,-.55,.3,.08],[-.95,.4,-.55,.3,.08]],pt,s*2.12);
+    // lanciatore a 4 celle per lato (8 siluri)
+    hull(m,'T3'+s,[[.9,.52,-.62,.52,.1],[1.05,.62,-.72,.62,.12],[3.1,.62,-.72,.62,.12],[3.4,.45,-.6,.5,.1]],MAT.iArm,s*2.5);iTubes(m,s*2.5,-.05,.88,2,2,.19,.5);
+    part(m,boxG(),pt,s*2.5,.63,2.1,.9,.03,.35);part(m,boxG(),MAT.iFrame,s*3.13,-.05,2.1,.05,.9,1.3);
+    iTurret(m,s*1.15,1.05,-.35,.6);iTurret(m,s*1.0,-1.8,.2,.6,true);
+    for(let i=0;i<5;i++)part(m,boxG(),MAT.iWin,s*1.82,.88,-1.9+i*.45,.12,.05,.14);
+    iDecal(m,'AF-07',s*1.33,-.1,-3.72,1.1,0,s*(Math.PI/2+.6));
+    for(let i=0;i<4;i++)part(m,boxG(),MAT.iBell,s*1.95,.15,3.45+i*.22,.1,1.2,.08);
+    iBell(m,eng,s*1.0,.3,4.45,.62,1.05);iBell(m,eng,s*.95,-.75,4.45,.5,.9);part(m,sphG(),s>0?NAVG:NAVR,s*3.14,.45,3.0,.07);
+  }
+  iBig(m,0,1.0,-1.75,.62,false,pt);
+  hull(m,'T4',[[.0,.7,1.0,1.45,.12],[.4,.92,1.0,1.75,.2],[2.6,.92,1.0,1.75,.2],[3.1,.6,1.0,1.35,.14]],MAT.iArm2);
+  hull(m,'T5',[[.75,.44,1.7,2.0,.07],[1.0,.6,1.7,2.35,.13],[2.1,.56,1.7,2.35,.13],[2.4,.4,1.7,2.05,.1]],MAT.iArm);
+  part(m,boxG(),MAT.iWin,0,2.12,.83,.8,.08,.12);for(const x of[-.24,0,.24])part(m,boxG(),MAT.iArm,x,2.12,.77,.04,.12,.08);
+  part(m,boxG(),MAT.iFrame,-.4,2.6,2.3,.05,.7,.05);part(m,boxG(),MAT.iFrame,-.4,2.7,2.3,.5,.04,.04);part(m,sphG(),NAVR,-.4,2.94,2.3,.05);part(m,boxG(),MAT.iMark,.2,2.52,1.7,.4,.28,.06);
+  iTurret(m,0,1.72,2.55,.45);iClutter(m,-1.4,1.4,1.04,3.2,3.9,10,.2);iBell(m,eng,0,-.2,4.5,.7,1.2);
+}
+/* Lama: cacciatorpediniere sottile e alto, chiglia a coltello, dodici tubi in due tamburi laterali, motori sovrapposti */
+function buildLama(m,acc,eng){
+  KM();IM7();_ks=808;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-1.75,.2,1.6],[1.75,.2,1.6],[0,2.8,4.2]];
+  hull(m,'L1',[[-7.0,.03,-.55,.1,.01],[-5.6,.26,-.95,.32,.1],[-3.2,.58,-1.15,.55,.2],[.5,.78,-1.15,.68,.26],[3.2,.72,-1.05,.68,.24],[4.3,.52,-.9,.55,.18]],MAT.iArm);
+  hull(m,'L2',[[-5.2,.05,-1.7,-.9,.02],[-3.4,.16,-1.95,-.95,.06],[1.2,.2,-1.85,-1.0,.08],[2.6,.1,-1.4,-1.0,.04]],MAT.iArm2);
+  hull(m,'L2p',[[-4.4,.09,-1.86,-1.62,.03],[-3.3,.19,-2.0,-1.7,.06],[-.6,.22,-1.97,-1.7,.06]],pt);
+  hull(m,'L3',[[-4.6,.14,.28,.5,.05],[-3.4,.34,.4,.82,.1],[-1.9,.42,.5,.98,.14]],MAT.iArm2);
+  // plancia incassata
+  hull(m,'L4',[[-1.95,.32,.6,1.1,.08],[-1.5,.46,.6,1.45,.14],[-.2,.44,.6,1.45,.14],[.2,.3,.6,1.05,.1]],MAT.iArm);part(m,boxG(),MAT.iWin,0,1.24,-1.74,.6,.08,.14);for(const x of[-.18,0,.18])part(m,boxG(),MAT.iArm,x,1.24,-1.82,.04,.12,.08);
+  // grande deriva dorsale
+  part(m,gc('Lfn',()=>finZ([[0,0],[2.9,0],[3.5,2.05],[2.5,2.05]],.16)),MAT.iArm,0,.62,1.0);part(m,gc('Lft',()=>finZ([[2.0,1.62],[3.4,1.62],[3.52,2.1],[2.5,2.1]],.2)),pt,0,.62,1.0);part(m,sphG(),NAVR,0,2.75,4.2,.05);
+  for(const s of[1,-1]){
+    // tamburo lanciasiluri: sei tubi a vista
+    part(m,cylG(),MAT.iArm2,s*1.28,-.2,.35,.6,.6,2.5);for(const z of[-.75,.35,1.45])part(m,ringG(.06),MAT.iFrame,s*1.28,-.2,z,.61);part(m,cylG(),pt,s*1.28,-.2,.9,.612,.612,.35);
+    for(let i=0;i<6;i++){const a=i/6*6.283,x=s*1.28+Math.cos(a)*.36,y=-.2+Math.sin(a)*.36;part(m,cylG(),MAT.iFrame,x,y,-1.0,.17,.17,.5);part(m,cylG(),MAT.iBlk,x,y,-1.24,.13,.13,.06);part(m,sphG(),MAT.iHot,x,y,-1.22,.06,.06,.09)}
+    part(m,cylG(),MAT.iFrame,s*1.28,-.2,-1.05,.12,.12,.55);part(m,gc('Lcn',()=>latheN([[0,0],[.58,0],[.35,.6],[.12,.85],[0,.9]],16)),MAT.iArm2,s*1.28,-.2,1.6);
+    part(m,boxG(),MAT.iFrame,s*.85,-.2,.35,.5,.4,1.8);
+    const w=pz([[.6,1.9],[2.4,3.7],[2.4,4.3],[.6,3.7]]);part(m,gc('Lw'+s,()=>plate(s>0?w:mir(w),.12,.03)),MAT.iArm2,0,-.25,0);part(m,boxG(),pt,s*2.42,-.25,4.0,.1,.18,.66);
+    iPipe(m,s*.6,.45,-1.8,3.0,.05);for(let i=0;i<5;i++)part(m,boxG(),MAT.iWin,s*.6,.2,-3.0+i*.32,.06,.05,.12);
+    iDecal(m,'AF-08',s*.43,-.32,-4.4,1.25,0,s*(Math.PI/2+.13));part(m,cylG(),MAT.iBell,s*.36,-.75,-4.9,.06,.06,2.0);
+    part(m,sphG(),s>0?NAVG:NAVR,s*1.9,-.2,1.2,.06);
+  }
+  iBell(m,eng,0,.3,4.35,.52,1.0);iBell(m,eng,0,-.65,4.35,.62,1.15);iTurret(m,0,.9,-2.6,.45);iClutter(m,-.4,.4,.68,.3,1.0,6,.16);
+}
+/* Spettro: corvetta furtiva. Pochi grandi piani inclinati, coda a denti di sega, scarichi piatti, armi in vani chiusi */
+function buildSpettro(m,acc,eng){
+  KM();IM7();_ks=909;const pt=iPaint(acc.color.getHex());m.userData.nav=[[-5.3,.02,3.0],[5.3,.02,3.0],[0,1.0,.9]];
+  const fac=(k,P,A,up)=>gc(k,()=>{const v=[],n=P.length;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];const mid=(a[1]+b[1])/2;let c=A[0];for(const q of A)if(Math.abs(q[2]-mid)<Math.abs(c[2]-mid))c=q;
+      const T=(p,q,r)=>{const ny=(q[2]-p[2])*(r[0]-p[0])-(q[0]-p[0])*(r[2]-p[2]);(ny>0)===up?v.push(...p,...q,...r):v.push(...p,...r,...q)};
+      const a3=[a[0],a[2]||0,a[1]],b3=[b[0],b[2]||0,b[1]],pa=A.reduce((x,q)=>Math.abs(q[2]-a[1])<Math.abs(x[2]-a[1])?q:x,A[0]),pb=A.reduce((x,q)=>Math.abs(q[2]-b[1])<Math.abs(x[2]-b[1])?q:x,A[0]);
+      T(a3,b3,pa);if(pa!==pb)T(b3,pb,pa)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(v.length/3*2),2));g.computeVertexNormals();return g});
+  const P=[[0,-6.3],[1.0,-3.4],[2.3,-.2],[5.5,2.7],[5.2,3.4],[3.3,3.15],[2.35,3.95],[1.2,3.5],[0,4.3],[-1.2,3.5],[-2.35,3.95],[-3.3,3.15],[-5.2,3.4],[-5.5,2.7],[-2.3,-.2],[-1.0,-3.4]];
+  part(m,fac('G1',P,[[0,.62,-2.6],[0,.95,.4],[0,.6,2.6]],true),MAT.iSt,0,0,0);part(m,fac('G2',P,[[0,-.38,-2.6],[0,-.5,.4],[0,-.3,2.6]],false),MAT.iSt2,0,0,0);
+  // abitacolo sfaccettato
+  part(m,gc('G3',()=>loft([[-3.7,.1,.3,.44,.04],[-3.0,.3,.4,.8,.16],[-2.0,.36,.45,1.0,.2],[-.9,.2,.6,.92,.1]])),MAT.glass,0,0,0);
+  for(const z of[-3.0,-2.0])part(m,gc('G3f'+z,()=>loft(z<-2.5?[[-.04,.32,.35,.83,.17],[.04,.32,.35,.84,.17]]:[[-.04,.38,.4,1.03,.21],[.04,.38,.4,1.03,.21]])),MAT.iSt2,0,0,z);
+  for(const s of[1,-1]){
+    // prese d'aria a griglia, incassate
+    hull(m,'G4'+s,[[-.9,.16,.35,.5,.04],[-.2,.5,.3,.84,.16],[1.6,.55,.25,.8,.18],[2.7,.45,.1,.4,.1]],MAT.iSt,s*1.25);part(m,boxG(),MAT.iBlk,s*1.25,.6,-.24,.7,.24,.1).rotation.x=-.35;for(let i=0;i<4;i++)part(m,boxG(),MAT.iSt2,s*(1.0+i*.17),.6,-.29,.03,.26,.1).rotation.x=-.35;
+    // derive a V
+    const f=part(m,gc('Gfn',()=>finZ([[0,0],[1.45,0],[2.15,1.35],[1.55,1.5]],.09)),MAT.iSt,s*1.55,.4,1.55);f.rotation.z=-s*.72;
+    // scarico piatto con bordo a denti
+    part(m,boxG(),MAT.iBell,s*1.25,.2,2.85,.95,.2,.5);part(m,boxG(),MAT.iBlk,s*1.25,.2,3.09,.85,.12,.04);iGlow(m,eng,s*1.25,.2,3.05,.1,1.1);for(let i=0;i<4;i++)part(m,boxG(),MAT.iBell,s*1.25+(-.33+i*.22),.1,3.18,.13,.05,.22).rotation.y=.78;
+    // portelloni armi e segni discreti
+    for(const z of[-1.5,.1])part(m,boxG(),MAT.iSt,s*.45,-.42,z,.62,.08,1.3);part(m,boxG(),pt,s*4.3,.12,2.35,.55,.03,.14).rotation.y=-s*.74;
+    iDecal(m,'AF-09',s*2.5,.44,1.35,.85,-Math.PI/2+.12,s*-.16,0);part(m,sphG(),s>0?NAVG:NAVR,s*5.35,.02,2.95,.05);
+  }
+  hull(m,'G5',[[-.9,.2,.6,.95,.07],[.2,.3,.6,1.05,.1],[2.6,.2,.4,.72,.08],[3.3,.08,.2,.4,.03]],MAT.iSt2);part(m,boxG(),pt,0,1.0,1.1,.12,.03,.5).rotation.x=.12;iGlow(m,eng,0,.12,3.35,.09,1.0);
 }
 
 /* ---- texture procedurale dello scafo: pannelli, solchi, finestrini ---- */
