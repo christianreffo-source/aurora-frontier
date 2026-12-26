@@ -45,11 +45,11 @@ Cielo procedurale `SKY_F` con nastri di aurora animati (`SKYT` = tempo), nebulos
 - Effetti: `pol` (probabilità e rapidità della polizia, 0 = nessuna), `strict` (contrabbando vietato anche fuori Lega/Velari, multe ×1,6), `black` (niente merci illegali), `rebels` → `spawnRebelBattle` (polizia del regime contro ribelli, +55 cr e reputazione), `swarm` → `spawnSwarm` (Vespe-drone, +25 cr l'una, +120 a sciame finito), `boss` → signore dei pirati nei covi (+600 cr). Frequenza incontri più alta nei sistemi pericolosi.
 
 ## Navi
-- **Stile in corso (ramo `navi-militari`)**: fantascienza militare "vissuta", disegni originali ispirati a mezzi reali (portaerei, jet, sommergibili, cargo). Mai copiare navi riconoscibili di serie/film. Fatte tutte e 10. Egida = corazzata (niente portaerei: il gioco non lancia caccia autonomi). Le forme riflettono le statistiche (stiva, siluri, serbatoio).
+- **Stile navi**: fantascienza militare "vissuta", disegni originali ispirati a mezzi reali (portaerei, jet, sommergibili, cargo). Mai copiare navi riconoscibili di serie/film. Fatte tutte e 10. Egida = corazzata (niente portaerei: il gioco non lancia caccia autonomi). Le forme riflettono le statistiche (stiva, siluri, serbatoio).
 - Kit industriale: `loft()`/`hull()` (scafi a sezioni ottagonali), `wornMat()` (pannelli, sporco e colature nello shader), `IM()` materiali `MAT.i*`, `iPaint` colore di reparto, `iBell` ugelli, `iTurret`, `iBig` (torre tripla), `iBox` container, `iTubes` lanciasiluri, `iTruss` traliccio, `IM7()` materiali extra, `iPipe`, `iClutter`, `iDecal` sigle. `m.userData.nav` = posizioni luci. `bakeShip()` unisce i pezzi per materiale (poche draw call).
 - Giocatore: 10 modelli (`SHIPS` + `build*`). Kit dettagli condiviso: `kNac` (gondola), `kCockpit`, `kWin`, `kTurret`, `kAnt`, `kRCS`, `kRadiator`, `kGreeble`, materiali `MAT.k*` creati da `KM()`. Helper `pz()`/`finZ()` per scrivere le sagome in coordinate z reali (prua verso -z).
 - Cantiere: pulsante 👁 (`ACT.pview`, `UI.pv`) mostra in 3D una nave non posseduta.
-- Nemici: `ENEMY_VAR` sceglie a caso tra Dart/Vipera/Vespa (scout) e Raider/Bruto/Mietitore (raider); `buildFlagship` per il boss. Kit nemici `eNac`, `eGun`, `eSpike`.
+- Nemici (Corsari di Kharn): mezzi civili rubati e corazzati, asimmetrici, ruggine + rosso. `ENEMY_VAR` sceglie tra Dart/Vipera/Vespa (scout) e Raider/Bruto/Mietitore (raider); `buildFlagship` per il boss; `buildPolice` motovedetta. Ogni modello è avvolto in `eBake()` (costruito e unito una volta, poi clonato). Kit: `EM()` materiali `MAT.eH/eH2/eP/eB/pW/pB`, `eBell`, `eBox`, `eGun`, `eTur`, `eJunk`, `eSaw`. Mercantile (`buildMerchant`) ancora nel vecchio stile.
 - Niente texture a griglia sui materiali scuri (`MAT.dark`, `MAT.eDark`): stonava.
 
 ## Audio

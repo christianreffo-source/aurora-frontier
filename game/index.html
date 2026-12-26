@@ -1886,149 +1886,144 @@ function makePlayerShip(){
   return g;
 }
 
-/* ---------- navi nemiche ---------- */
-function buildDart(m){
-  const d=[[0,5],[1.1,1.2],[3.8,-3.4],[1.3,-2.4],[0,-3.6],[-1.3,-2.4],[-3.8,-3.4],[-1.1,1.2]];
-  part(m,gc('dart_b',()=>plate(d,.5,.06)),MAT.eDark,0,0,0);
-  part(m,gc('dart_c',()=>latheZ([[0,-3],[.5,-2.8],[.65,0],[.4,2.5],[0,4.4]],6)),MAT.eRed,0,.3,0);
-  part(m,sphG(),MAT.glowR,0,.55,-1.2,.25,.15,.7);
+/* ---------- navi nemiche: Corsari di Kharn. Mezzi civili rubati, tagliati, corazzati con lamiere di recupero e volutamente asimmetrici ---------- */
+// ogni modello si costruisce e si unisce una volta sola, poi viene clonato: gli sciami non pesano
+const eBake=fn=>{let c=null;return m=>{if(!c){IM();EM();c=new THREE.Group();fn(c);bakeShip(c,[])}for(const o of c.children)m.add(o.clone())}};
+function EM(){
+  if(MAT.eH)return;
+  MAT.eH=wornMat(0x65483a,{ps:1.05,dt:.75,m:.25,r:.75});   // lamiera arrugginita
+  MAT.eH2=wornMat(0x3c3c40,{ps:1.4,dt:.5,m:.4,r:.65});     // struttura scura
+  MAT.eP=wornMat(0x681d18,{ps:.8,dt:.7,ln:.4,m:.15,r:.8}); // rosso corsaro
+  MAT.eB=wornMat(0x777060,{ps:1.2,dt:.8,m:.15,r:.85});     // toppe di recupero
+  MAT.pW=wornMat(0x9299a0,{ps:1.0,dt:.25,m:.3,r:.6});MAT.pB=wornMat(0x203c68,{ps:.9,dt:.3,ln:.4,m:.2,r:.6});
+}
+function eBell(m,x,y,z,r,L,col){
+  const g=gc('ebell',()=>{const g=new THREE.LatheGeometry([[.34,0],[.42,.18],[.62,.45],[.84,.78],[.94,1],[.86,1],[.74,.76],[.5,.42],[.0,.3]].map(p=>new THREE.Vector2(p[0],p[1])),12);g.rotateX(Math.PI/2);return g});
+  part(m,g,MAT.iBell,x,y,z,r,r,L);part(m,cylG(),MAT.eH2,x,y,z-.1,r*.55,r*.55,.4);
+  const cop=col===1;part(m,sphG(),cop?MAT.glowC:MAT.iEm||(MAT.iEm=new THREE.MeshBasicMaterial({color:0xffa45c})),x,y,z+L*.6,r*.42,r*.42,r*.25);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(cop?0x66aaff:0xff6a33),transparent:true,opacity:.7,blending:THREE.AdditiveBlending,depthWrite:false}));sp.position.set(x,y,z+L*.75);sp.scale.setScalar(r*3.6);m.add(sp);
+}
+const eBox=(m,mat,x,y,z,w,h,l,rx,ry,rz)=>{const o=part(m,boxG(),mat,x,y,z,w,h,l);o.rotation.set(rx||0,ry||0,rz||0);return o};
+function eGun(m,x,y,z,L,r){r=r||.1;part(m,cylG(),MAT.eH2,x,y,z,r,r,L);part(m,cylG(),MAT.eH2,x,y,z-L*.44,r*1.5,r*1.5,L*.12);part(m,cylG(),MAT.eH2,x,y,z+L*.36,r*1.7,r*1.7,L*.28);part(m,sphG(),MAT.glowR,x,y,z-L*.5,r*.8,r*.8,r*.8)}
+function eTur(m,x,y,z,s,ry){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry||0;m.add(g);
+  const q=(geo,mat,a,b,c,d,e,f)=>{const o=part(g,geo,mat,a*s,b*s,c*s,d*s,e*s,f*s);g.updateMatrix();o.applyMatrix4(g.matrix);m.add(o);return o};
+  q(cylYG(),MAT.eH2,0,.07,0,.5,.18,.5);q(gc('etur',()=>loft([[-.55,.24,0,.24,.06],[-.2,.42,0,.44,.1],[.4,.42,0,.44,.1],[.62,.28,.02,.3,.08]])),MAT.eP,0,.13,0,1,1,1);
+  for(const k of[-.17,.17])q(cylG(),MAT.eH2,k,.36,-1.0,.065,.065,1.3);m.remove(g)}
+// toppe saldate, tubi e casse sul dorso
+function eJunk(m,x0,x1,y,z0,z1,n,h){for(let i=0;i<n;i++){const x=x0+kr()*(x1-x0),z=z0+kr()*(z1-z0),hh=h*(.4+kr()*.8);part(m,kr()<.75?boxG():cylYG(),kr()<.6?MAT.eH2:MAT.eB,x,y+hh/2,z,.15+kr()*.25,hh,.2+kr()*.4)}}
+const eSaw=()=>gc('esaw',()=>{const v=[],n=14,T=(a,b,c)=>v.push(...a,...b,...c),h=.07;for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+.75)/n*6.283,c=(i+1)/n*6.283,P=(t,r,y)=>[Math.cos(t)*r,y,Math.sin(t)*r],o=[0,h,0],u=[0,-h,0];
+  for(const[p,q,r1,r2]of[[a,b,.8,1],[b,c,1,.8]]){T(o,P(q,r2,h*.4),P(p,r1,h*.4));T(u,P(p,r1,-h*.4),P(q,r2,-h*.4));T(P(p,r1,h*.4),P(q,r2,h*.4),P(q,r2,-h*.4));T(P(p,r1,h*.4),P(q,r2,-h*.4),P(p,r1,-h*.4))}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(v.length/3*2),2));g.computeVertexNormals();return g});
+/* Dart: un grosso motore rubato con una cabina saldata a sinistra e un cannone a destra */
+const buildDart=eBake(m=>{
+  _ks=11;
+  hull(m,'d1',[[-3.4,.5,-.45,.45,.2],[-2.6,.85,-.75,.75,.35],[1.6,.95,-.85,.85,.4],[2.6,.75,-.65,.65,.3]],MAT.eH);
+  part(m,cylG(),MAT.eH2,0,0,-3.5,.42,.42,.3);part(m,sphG(),MAT.iEm||MAT.glowR,0,0,-3.62,.24,.24,.1);
+  for(const z of[-1.6,.2,1.7])hull(m,'d2'+z,[[z-.12,1.02,-.92,.92,.42],[z+.12,1.02,-.92,.92,.42]],MAT.eH2);
+  hull(m,'d3',[[-3.9,.22,-.1,.32,.08],[-3.2,.42,-.32,.55,.16],[-1.2,.45,-.35,.6,.16],[-.6,.3,-.2,.4,.1]],MAT.eP,-1.35);
+  eBox(m,MAT.glowR,-1.35,.42,-3.42,.5,.1,.3,.35);eBox(m,MAT.eH2,-.95,0,-1.8,.5,.35,1.2);
+  eGun(m,1.3,-.1,-2.9,4.2,.17);eBox(m,MAT.eH2,1.2,-.1,-1.1,.55,.6,1.6);eBox(m,MAT.eB,1.32,.26,-1.1,.5,.08,1.2);
+  const w=pz([[.8,-.4],[3.6,1.7],[3.6,2.7],[.8,1.7]]),w2=pz([[.8,.2],[2.7,1.6],[2.7,2.5],[.8,1.7]]);
+  part(m,gc('dw1',()=>plate(mir(w),.16,.03)),MAT.eH,0,0,0);part(m,gc('dw2',()=>plate(w2,.16,.03)),MAT.eB,0,0,0);
+  eBox(m,MAT.eP,-3.62,0,2.2,.12,.5,1.4);eBox(m,MAT.eH2,2.72,0,2.05,.12,.4,1.1);
+  part(m,gc('dfn',()=>finZ([[0,0],[1.6,0],[2.1,1.3],[1.4,1.3]],.12)),MAT.eP,.2,.75,.5);eJunk(m,-.5,.5,.84,-1.3,0,4,.25);
+  eBell(m,0,0,2.7,.95,1.3);
+});
+/* Raider: autocisterna blindata, pinze d'abbordaggio a prua, container-cannoniera sul fianco destro */
+const buildRaider=eBake(m=>{
+  _ks=12;
+  hull(m,'r1',[[-3.6,.9,-.7,.6,.25],[-2.8,1.3,-1.0,.95,.35],[2.8,1.35,-1.0,1.0,.35],[3.6,1.0,-.75,.75,.3]],MAT.eH);
+  hull(m,'r2',[[-3.1,.6,.85,1.2,.1],[-2.6,.8,.9,1.65,.2],[-1.2,.8,.9,1.65,.2],[-.8,.6,.9,1.3,.14]],MAT.eP,-.25);eBox(m,MAT.glowR,-.25,1.42,-2.88,1.0,.12,.16,.4);
+  for(const s of[1,-1]){hull(m,'r3'+s,[[-6.0,.1,-.35,.2,.05],[-5.3,.2,-.45,.3,.1],[-3.3,.28,-.5,.35,.12]],MAT.eH2,s*1.0);eBox(m,MAT.eP,s*.78,-.08,-5.75,.5,.36,.28,0,s*.7);eBox(m,MAT.iBell,s*1.32,-.08,-4.3,.12,.18,1.9);}
+  hull(m,'r4',[[-2.6,.75,-.8,.7,.1],[1.6,.75,-.8,.7,.1]],MAT.eB,2.2);for(let i=0;i<4;i++)eBox(m,MAT.eH2,2.98,-.05,-2.1+i*1.15,.08,1.4,.14);for(const y of[-.4,.3])eGun(m,2.2,y,-3.4,2.0,.15);
+  hull(m,'r5',[[-1.8,.3,-.9,.8,.1],[1.9,.3,-.9,.8,.1]],MAT.eH2,-1.75);for(let i=0;i<3;i++)eBox(m,i===1?MAT.eP:MAT.eB,-2.1,(i-1)*.05,-1.2+i*1.22,.1,1.5-.2*i,1.08,0,0,.05*(i-1));
+  eTur(m,.2,.98,1.1,.85,-.25);eJunk(m,-1,1,1.0,2.0,3.0,7,.4);part(m,cylG(),MAT.eB,-.8,1.15,.6,.26,.26,1.8);
+  eBox(m,MAT.eH2,.75,1.9,-1.4,.05,1.4,.05);part(m,sphG(),MAT.glowR,.75,2.6,-1.4,.07);
+  eBell(m,-.72,0,3.6,.72,1.1);eBell(m,.72,.1,3.6,.72,1.1);eBell(m,2.2,-.05,1.65,.5,.8);
+});
+/* Signore dei pirati: nave mineraria trasformata in fortezza. Fauci d'attracco a prua, torri aggiunte a caso, relitto-trofeo incatenato */
+const buildFlagship=eBake(m=>{
+  _ks=13;
+  hull(m,'f1',[[-3.4,2.0,-1.3,1.2,.5],[-2.4,2.5,-1.6,1.5,.7],[2.8,2.6,-1.6,1.5,.7],[4.4,2.0,-1.3,1.2,.5]],MAT.eH);
+  hull(m,'f1b',[[-2.2,1.2,-2.1,-1.5,.2],[3.2,1.4,-2.2,-1.5,.25]],MAT.eH2);
+  // fauci: due ganasce con denti
+  for(const e of[1,-1]){hull(m,'f2'+e,e>0?[[-7.2,1.1,.45,.8,.12],[-6.2,1.7,.5,1.25,.2],[-3.2,2.1,.45,1.5,.3]]:[[-6.8,.95,-.95,-.6,.12],[-6.0,1.6,-1.4,-.6,.2],[-3.2,2.0,-1.6,-.5,.3]],e>0?MAT.eP:MAT.eH2);
+    for(let i=0;i<5;i++)for(const s of[1,-1]){const o=part(m,gc('fth',()=>new THREE.ConeGeometry(.2,.62,4)),MAT.eB,s*(e>0?1.0+i*.17:.88+i*.17),e>0?.28:-.4,-6.75+i*.75);o.rotation.x=e>0?Math.PI:0}}
+  eBox(m,MAT.iBell,0,-.05,-3.35,2.9,.9,.3);eBox(m,MAT.glowR,0,-.05,-3.52,2.2,.14,.06);part(m,sphG(),MAT.iEm||MAT.glowR,0,-.05,-3.55,.34,.34,.2);
+  // torre di comando spostata a sinistra
+  hull(m,'f3',[[.0,.9,1.4,2.3,.15],[.4,1.1,1.4,2.7,.25],[2.4,1.1,1.4,2.7,.25],[2.9,.8,1.4,2.2,.2]],MAT.eH2,-.9);
+  hull(m,'f4',[[.3,.7,2.6,3.2,.12],[.6,.85,2.6,3.6,.18],[1.7,.8,2.6,3.6,.18],[2.0,.6,2.6,3.2,.14]],MAT.eP,-.9);
+  eBox(m,MAT.glowR,-.9,3.28,.42,1.1,.14,.16,.4);eBox(m,MAT.eH2,-1.3,4.3,1.3,.07,1.5,.07);eBox(m,MAT.eH2,-1.3,4.5,1.3,.8,.06,.06);part(m,sphG(),MAT.glowR,-1.3,5.05,1.3,.1);
+  eBox(m,MAT.eP,-.55,4.1,1.55,.05,.8,1.1);eBox(m,MAT.eB,-.55,4.12,1.55,.07,.3,.35);
+  // corazza a scaglie sui fianchi: ogni piastra diversa
+  const M=[MAT.eB,MAT.eH2,MAT.eP,MAT.eH2,MAT.eB];
+  for(const s of[1,-1]){for(let i=0;i<5;i++)eBox(m,s>0?M[i]:M[(i+2)%5],s*2.66,-.05+(kr()-.5)*.25,-1.95+i*1.22,.18,1.7+kr()*.5,1.12,0,0,(kr()-.5)*.12);
+    for(const z of[-1.3,.6,2.3])eGun(m,s*2.95,.2,z-.4,1.7,.13);}
+  // gondola cannoni a destra e braccio con relitto a sinistra
+  hull(m,'f5',[[-3.0,.5,-.6,.6,.15],[-2.4,.85,-.85,.85,.25],[2.0,.85,-.85,.85,.25],[2.6,.6,-.6,.6,.2]],MAT.eH,4.3);eBox(m,MAT.eH2,3.3,0,-.2,1.3,.7,2.2);
+  for(const y of[-.35,.35])for(const x of[-.35,.35])eGun(m,4.3+x,y,-3.6,1.8,.17);eBox(m,MAT.eP,4.3,.88,-.4,1.1,.07,1.5);eTur(m,4.3,.85,1.2,.8,-.5);eBell(m,4.3,0,2.6,.8,1.2);
+  eBox(m,MAT.eH2,-3.4,.35,.9,1.8,.3,.4);eBox(m,MAT.eH2,-3.4,.0,-.9,1.8,.3,.4);
+  hull(m,'f6',[[-2.6,.08,-.2,.25,.03],[-1.2,.5,-.45,.5,.15],[1.5,.6,-.5,.55,.2],[2.1,.45,-.35,.4,.12]],MAT.eB,-4.4);part(m,gc('f6f',()=>finZ([[0,0],[.9,0],[1.2,.5],[.7,.7]],.1)),MAT.eB,-4.5,.5,.4).rotation.z=.35;for(const z of[-.9,.9])hull(m,'f6r'+z,[[z-.14,.68,-.62,.64,.2],[z+.14,.68,-.62,.64,.2]],MAT.iBell,-4.4);
+  eTur(m,1.1,1.45,-1.4,1.25,.1);eTur(m,1.3,1.45,1.0,1.0,-.35);eTur(m,-1.2,1.45,-1.5,.9,.3);eJunk(m,.3,2,1.45,2.0,3.6,12,.7);part(m,cylG(),MAT.eB,1.5,1.75,2.7,.35,.35,1.6);
+  eBell(m,-1.05,.35,4.35,1.05,1.5);eBell(m,1.05,.35,4.35,1.05,1.5);eBell(m,0,-.85,4.35,.8,1.2);
+});
+/* Vipera: cannoniera a due travi, plancia fra le travi, tamburi rotanti davanti */
+const buildVipera=eBake(m=>{
+  _ks=14;
+  hull(m,'v1',[[-2.3,.22,-.15,.25,.06],[-1.3,.62,-.42,.6,.2],[1.2,.68,-.45,.55,.22],[2.0,.45,-.3,.4,.14]],MAT.eP);eBox(m,MAT.glowR,0,.47,-1.55,.62,.1,.3,.3);
+  hull(m,'v2',[[-.7,2.0,-.12,.14,.05],[1.0,2.0,-.14,.16,.06]],MAT.eH2);
   for(const s of[1,-1]){
-    part(m,boxG(),MAT.glowR,s*2.4,.28,2.1,.08,.05,2.4).rotation.y=s*.78;
-    part(m,cylG(),MAT.eRed,s*1.1,0,-2.5,.14,.14,2.2);
+    hull(m,'v3'+s,[[-2.6,.32,-.32,.32,.12],[-1.6,.5,-.5,.5,.2],[2.2,.46,-.46,.46,.18],[3.0,.36,-.36,.36,.14]],s>0?MAT.eH:MAT.eB,s*2.1);
+    part(m,cylG(),MAT.eH2,s*2.1,0,-2.75,.34,.34,.5);for(let i=0;i<4;i++){const a=i*1.571+.785;part(m,cylG(),MAT.eH2,s*2.1+Math.cos(a)*.18,Math.sin(a)*.18,-3.6,.07,.07,1.5)}part(m,sphG(),MAT.glowR,s*2.1,0,-3.05,.12);
+    const f=part(m,gc('vfn',()=>finZ([[0,0],[1.3,0],[1.9,1.3],[1.3,1.3]],.1)),MAT.eP,s*2.15,.4,1.5);f.rotation.z=-s*.35;
+    const w=pz([[2.5,-.2],[4.2,-1.4],[4.2,-.7],[2.5,1.2]]);part(m,gc('vw'+s,()=>plate(s>0?w:mir(w),.13,.03)),MAT.eH,0,0,0);eBox(m,MAT.eH2,s*4.24,0,-1.2,.1,.3,1.6);
+    eBox(m,MAT.eH2,s*2.1,.5,-.3,.5,.14,1.2);eBell(m,s*2.1,0,3.05,.52,.95);
   }
-  for(const s of[1,-1]){eGun(m,s*.55,-.3,-3.4,1.6);eSpike(m,s*3.6,.1,3.2,.9,Math.PI/2);part(m,boxG(),MAT.eRust,s*1.4,.3,.6,.9,.06,1.6).rotation.y=s*.5}
-  part(m,boxG(),MAT.eDark,0,.62,.9,.16,.16,2.2);
-  engineGlow(m,[],0,.25,3.6,0xff5533,7);
-}
-function buildRaider(m){
-  part(m,gc('rai_b',()=>latheZ([[0,-3.5],[1.3,-3.3],[1.5,-1],[1.4,2],[.8,3.6],[0,4.4]],4)),MAT.eRust,0,0,0).rotation.z=Math.PI/4;
-  part(m,gc('rai_nose',()=>{const g=new THREE.ConeGeometry(1.1,3.2,4);g.rotateX(-Math.PI/2);g.rotateZ(Math.PI/4);return g}),MAT.eDark,0,0,-5.2);
-  part(m,sphG(),MAT.glowR,0,.9,-.6,.4,.25,.9);
-  for(const s of[1,-1]){
-    part(m,boxG(),MAT.eDark,s*3.0,0,.4,1.4,1.1,5.2);
-    part(m,boxG(),MAT.eRust,s*1.8,0,.4,2.0,.3,1.2);
-    part(m,cylG(),MAT.eDark,s*3.0,0,-3.6,.22,.22,3.4);
-    part(m,sphG(),MAT.glowR,s*3.0,0,-5.4,.22);
-    part(m,gc('rai_spk',()=>{const g=new THREE.ConeGeometry(.3,1.5,4);return g}),MAT.eDark,s*3.0,.95,1.6);
-    engineGlow(m,[],s*3.0,0,3.1,0xff8833,6.5);
-    for(let i=0;i<5;i++)part(m,boxG(),MAT.eRust,s*3.72,0,-1.6+i*.9,.06,.8,.14);
-    part(m,ringG(.1),MAT.eRed,s*3.0,0,2.9,.5);
+  eBox(m,MAT.eH2,0,0,2.7,3.6,.14,.4);part(m,cylG(),MAT.eB,.32,.66,.3,.18,.18,1.2);eBox(m,MAT.eH2,-.35,.85,.6,.04,.8,.04);
+});
+/* Vespa: drone d'assalto senza cabina. Occhio sensore, quattro propulsori orientabili, un cannone. Leggero: arriva a sciami */
+const buildVespa=eBake(m=>{
+  hull(m,'w1',[[-1.7,.42,-.4,.4,.2],[-1.0,.85,-.75,.7,.35],[.8,.8,-.7,.65,.35],[1.8,.4,-.35,.3,.16]],MAT.eH);
+  part(m,cylG(),MAT.eH2,0,0,-1.75,.44,.44,.24);part(m,sphG(),MAT.glowR,0,0,-1.88,.3,.3,.16);
+  hull(m,'w2',[[-.9,.45,.62,.86,.1],[.7,.45,.6,.84,.1]],MAT.eP);
+  for(const s of[1,-1])for(const e of[1,-1]){
+    const z=e>0?-.7:1.0,y=e*.75;eBox(m,MAT.eH2,s*1.4,y*.55,z,1.5,.16,.3,0,0,s*e*.42);
+    hull(m,'w3'+s+e,[[z-.9,.2,y-.2,y+.2,.08],[z-.4,.36,y-.36,y+.36,.14],[z+.7,.34,y-.34,y+.34,.14]],e>0?MAT.eP:MAT.eH2,s*2.25);
+    part(m,cylG(),MAT.iBell,s*2.25,y,z+.8,.3,.3,.3);part(m,sphG(),MAT.iEm||MAT.glowR,s*2.25,y,z+.95,.2,.2,.12);
   }
-  for(const z of[-2,0,2])eSpike(m,0,1.25,z,1.0);
-  engineGlow(m,[],0,0,4.3,0xff8833,6);
-}
-function clawPts(){
-  const o=[],i=[],N=10;
-  for(let k=0;k<=N;k++){
-    const t=k/N,cx=1.6+7.5*Math.sin(t*1.25),cy=-2.2+9.5*t*t;
-    const dx=7.5*1.25*Math.cos(t*1.25),dy=19*t,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,w=(1.7*(1-t)+.22)/2;
-    o.push([cx+nx*w,cy+ny*w]);i.push([cx-nx*w,cy-ny*w]);
+  eGun(m,0,-.85,-1.3,2.6,.13);eBox(m,MAT.eH2,0,-.78,.1,.4,.3,1.0);eBox(m,MAT.eH2,.3,1.1,.4,.04,.7,.04);eBell(m,0,0,1.75,.5,.7);
+});
+/* Bruto: rimorchiatore da sfondamento. Lama d'ariete enorme, scafo tozzo, motori sovradimensionati */
+const buildBruto=eBake(m=>{
+  _ks=16;
+  hull(m,'b1',[[-3.0,1.3,-1.0,.7,.25],[-2.0,1.6,-1.2,1.0,.4],[2.2,1.6,-1.2,1.0,.4],[3.0,1.3,-.95,.8,.3]],MAT.eH);
+  // lama a cuneo su bracci idraulici
+  for(const s of[1,-1]){eBox(m,MAT.eB,s*1.25,-.15,-4.3,2.75,2.1,.28,0,-s*.42);for(const y of[-.95,.0,.75])eBox(m,MAT.eH2,s*1.2,y,-4.52,2.7,.12,.14,0,-s*.42);for(let i=0;i<4;i++)eBox(m,MAT.eH2,s*(.35+i*.68),-1.28,-4.68+i*.3,.3,.5,.24,.3,-s*.42);
+    for(const y of[-.6,.35])part(m,cylG(),MAT.eH2,s*1.0,y,-3.5,.14,.14,1.8);
+    eBox(m,MAT.eP,s*1.35,.62,-4.38,1.6,.5,.31,0,-s*.42);
+    hull(m,'b2'+s,[[-.6,.45,-.75,.55,.15],[.1,.8,-1.0,.85,.3],[3.0,.8,-1.0,.85,.3],[3.6,.6,-.8,.65,.2]],MAT.eH2,s*2.35);for(let i=0;i<4;i++)eBox(m,MAT.iBell,s*3.16,-.08,.6+i*.6,.08,1.1,.2);
+    eBell(m,s*2.35,-.08,3.6,.85,1.3);eGun(m,s*2.35,-.1,-1.4,2.2,.16);
   }
-  return o.concat(i.reverse());
-}
-function buildFlagship(m){
-  part(m,gc('boss_core',()=>latheZ([[0,-4],[2.2,-3.8],[2.6,-1],[2.2,2.5],[1,4.6],[0,5.4]],8)),MAT.eRed,0,0,0);
-  part(m,sphG(),MAT.glowR,0,1.9,.4,.9);
-  part(m,sphG(),MAT.glowR,0,.3,-5.2,.35);
-  const cp=clawPts();
-  for(const s of[1,-1]){
-    part(m,gc('boss_claw'+s,()=>plate(s>0?cp:mir(cp),1.0,.08)),MAT.eClaw,0,0,0);
-    part(m,sphG(),MAT.glowR,s*8.7,0,-7.3,.35);
-    part(m,gc('boss_spk',()=>{const g=new THREE.ConeGeometry(.5,3,5);return g}),MAT.eDark,s*1.4,2.3,1.2);
-    engineGlow(m,[],s*1.7,0,4.4,0xff4422,11);
-    eNac(m,s*2.6,-.4,3.2,3.0,1.0,0xff4422);
-    for(const z of[-2.2,-.6,1.0])eGun(m,s*1.9,.9,z-1.2,2.0);
-    for(let i=0;i<6;i++)part(m,boxG(),MAT.eRust,s*2.45,.2,-2.6+i*1.0,.08,1.6,.18);
-    for(const z of[-2.4,-.4,1.6])eSpike(m,s*.9,2.05,z,1.4,0,-s*.3);
-    part(m,boxG(),MAT.glowR,s*1.2,.9,-3.6,.7,.08,.06).rotation.y=s*.4;
+  hull(m,'b3',[[-1.9,.55,.9,1.4,.1],[-1.4,.8,.9,1.9,.2],[.0,.8,.9,1.9,.2],[.4,.6,.9,1.5,.14]],MAT.eP,.45);eBox(m,MAT.glowR,.45,1.62,-1.72,1.0,.12,.16,.45);
+  eTur(m,-.75,1.0,.9,1.0,.2);eJunk(m,-.3,1.3,1.0,1.0,2.6,8,.45);for(const x of[.5,1.0])part(m,cylYG(),MAT.iBell,x,1.6,1.5,.16,1.3,.16);
+  eBox(m,MAT.eB,-1.63,.0,-1.0,.1,1.3,1.4,0,0,.06);
+});
+/* Mietitore: demolitore di relitti. Due bracci con seghe circolari di misura diversa, stiva aperta con rottami */
+const buildMietitore=eBake(m=>{
+  _ks=17;
+  hull(m,'m1',[[-2.6,.45,-.4,.45,.14],[-1.6,.85,-.7,.75,.28],[.4,.9,-.75,.75,.3]],MAT.eP);eBox(m,MAT.glowR,0,.62,-2.0,.8,.12,.3,.32);
+  hull(m,'m2',[[.3,1.15,-.85,.25,.2],[3.0,1.15,-.85,.25,.2],[3.6,.8,-.65,.2,.16]],MAT.eH);
+  for(const s of[1,-1]){eBox(m,MAT.eH2,s*1.1,.45,1.7,.12,.5,2.6);for(let i=0;i<4;i++)eBox(m,MAT.eB,s*1.18,.1,.7+i*.7,.08,1.1,.12)}
+  for(let i=0;i<9;i++)eBox(m,[MAT.eB,MAT.eH2,MAT.iBell][i%3],-.7+kr()*1.4,.35+kr()*.3,.7+kr()*2.1,.4+kr()*.4,.3+kr()*.3,.5+kr()*.5,kr(),kr()*2,kr());
+  for(const[s,L,R]of[[1,1,1.35],[-1,.8,1.0]]){
+    const ex=s*3.0,ez=-.2,hx=s*2.5,hz=-3.3*L;
+    eBox(m,MAT.eH2,s*1.9,0,.0,2.3,.34,.42);part(m,cylYG(),MAT.eP,ex,0,ez,.42,.6,.42);
+    const l=Math.hypot(ex-hx,ez-hz);eBox(m,s>0?MAT.eH:MAT.eB,(ex+hx)/2,.02,(ez+hz)/2,.42,.4,l,0,Math.atan2(ex-hx,ez-hz));part(m,cylG(),MAT.eH2,ex-s*.38,.25,ez-1.1,.09,.09,1.9);
+    part(m,eSaw(),MAT.eB,hx,0,hz,R,R*1.4,R);part(m,cylYG(),MAT.eH2,hx,0,hz,.32,.5,.32);part(m,cylYG(),MAT.glowR,hx,.02,hz,.14,.56,.14);
+    eGun(m,s*.55,-.65,-2.2,1.8,.11);eBell(m,s*.62,-.3,3.55,.58,.95);
   }
-  part(m,boxG(),MAT.eDark,0,2.2,.9,1.4,.7,2.2);part(m,boxG(),MAT.glowR,0,2.3,-.22,1.0,.14,.04);
-  engineGlow(m,[],0,0,4.9,0xff4422,13);
-}
-/* ---- kit nemici (Corsari di Kharn): metallo arrugginito, luci rosse, punte ---- */
-function eNac(m,x,y,z,L,R,col){
-  part(m,gc('en'+L+'_'+R,()=>latheN([[0,-L/2],[R*.7,-L/2+.1],[R,-L/2+L*.25],[R,L/2-L*.15],[R*.72,L/2],[0,L/2+.05]],8)),MAT.eDark,x,y,z);
-  part(m,ringG(.08),MAT.eRed,x,y,z-L/2+L*.18,R*.97);
-  for(let i=0;i<3;i++)part(m,boxG(),MAT.eRust,x+(Math.sign(x)||1)*R*.95,y,z-L*.1+i*L*.14,R*.12,R*.5,L*.07);
-  part(m,ringG(.1),MAT.eRust,x,y,z+L/2,R*.66);
-  engineGlow(m,[],x,y,z+L/2+.12,col||0xff5533,R*12);
-}
-function eSpike(m,x,y,z,h,rx,rz){const o=part(m,gc('esp',()=>new THREE.ConeGeometry(.22,1,4)),MAT.eDark,x,y,z,1,h,1);o.rotation.set(rx||0,0,rz||0);return o}
-function eGun(m,x,y,z,L){part(m,cylG(),MAT.eDark,x,y,z,.11,.11,L);part(m,ringG(.05),MAT.eRust,x,y,z+L*.3,.14);part(m,sphG(),MAT.glowR,x,y,z-L/2-.05,.08)}
-function scythePts(){
-  const o=[],i=[],N=10;
-  for(let k=0;k<=N;k++){
-    const t=k/N,cx=.8+4.4*Math.sin(t*1.35),cz=1.4-5.2*t*t;
-    const dx=4.4*1.35*Math.cos(t*1.35),dz=-10.4*t,l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l,w=(1.4*(1-t)+.12)/2;
-    o.push([cx+nx*w,-(cz+nz*w)]);i.push([cx-nx*w,-(cz-nz*w)]);
-  }
-  return o.concat(i.reverse());
-}
-/* Vipera: esploratore a doppia trave con ali a freccia inversa */
-function buildVipera(m){
-  part(m,gc('vi_c',()=>latheN([[0,-3.8],[.35,-3.6],[.7,-2.4],[.8,0],[.6,2.0],[0,2.4]],8)),MAT.eRed,0,0,0);
-  part(m,sphG(),MAT.glowR,0,.5,-2.0,.3,.18,.8);
-  part(m,boxG(),MAT.eDark,0,.62,.2,.2,.18,2.2);
-  const w=pz([[2.4,-1.2],[4.4,-3.6],[4.8,-3.3],[2.6,.6]]);
-  for(const s of[1,-1]){
-    part(m,gc('vi_boom',()=>latheN([[0,-3.2],[.3,-3.0],[.42,-1],[.42,2.6],[0,3.0]],6)),MAT.eDark,s*2.2,0,.6);
-    part(m,boxG(),MAT.eRust,s*1.15,0,.2,2.1,.2,1.4);
-    part(m,gc('vi_w'+s,()=>plate(s>0?w:mir(w),.12,.03)),MAT.eClaw,0,0,0);
-    part(m,boxG(),MAT.glowR,s*3.55,.09,-1.45,.06,.04,2.7).rotation.y=-s*.79;
-    eGun(m,s*2.2,0,-3.5,1.3);
-    eNac(m,s*2.2,0,3.5,1.6,.44);
-    eSpike(m,s*2.2,.62,.8,1.0);eSpike(m,s*4.6,.0,-3.6,1.0,-Math.PI/2);
-  }
-  engineGlow(m,[],0,0,2.6,0xff5533,5);
-}
-/* Vespa: caccia insettoide con addome segmentato e quattro ali */
-function buildVespa(m){
-  part(m,sphG(),MAT.eRed,0,0,-1.6,.8,.7,1.3);
-  part(m,sphG(),MAT.glowR,0,.32,-2.65,.4,.24,.42);
-  part(m,gc('ve_abd',()=>latheN([[0,-.5],[.7,-.2],[1.0,1.0],[.9,2.4],[.4,3.4],[0,3.6]],10)),MAT.eDark,0,.1,0);
-  for(const[z,r]of[[.5,.9],[1.2,1.0],[1.9,.97],[2.6,.82],[3.1,.6]])part(m,ringG(.07),MAT.eRust,0,.1,z,r);
-  for(const s of[1,-1]){
-    for(const k of[0,1]){
-      const w=pz([[.5,-.9],[3.7,-1.9+k*1.3],[4.0,-1.3+k*1.3],[.5,-.2]]);
-      const o=part(m,gc('ve_w'+s+k,()=>plate(s>0?w:mir(w),.05)),MAT.eClaw,0,.45-k*.25,k*.7);o.rotation.z=s*(k?-.18:.22);
-    }
-    eSpike(m,s*.42,-.35,-2.85,.9,-Math.PI/2);
-    eGun(m,s*.75,-.3,-1.6,1.8);
-  }
-  part(m,gc('ve_sting',()=>{const g=new THREE.ConeGeometry(.18,1.4,6);g.rotateX(Math.PI/2);return g}),MAT.eDark,0,.1,4.2);
-  engineGlow(m,[],0,.1,3.7,0xff6633,5.5);
-}
-/* Bruto: predone corazzato con sperone, torre e grandi motori */
-function buildBruto(m){
-  part(m,boxG(),MAT.eRust,0,0,.3,3.2,1.8,6.4);
-  part(m,gc('br_ram',()=>{const g=new THREE.ConeGeometry(1.9,2.6,4);g.rotateX(-Math.PI/2);g.rotateZ(Math.PI/4);return g}),MAT.eDark,0,0,-4.2,1,.7,1);
-  for(let i=0;i<4;i++)part(m,boxG(),MAT.eDark,0,.96,-2.0+i*1.4,3.4,.12,1.1);
-  part(m,boxG(),MAT.glowR,0,.66,-2.95,1.5,.1,.06);
-  part(m,boxG(),MAT.eRed,0,1.3,1.4,1.4,.6,2.0);part(m,boxG(),MAT.glowR,0,1.38,.39,.9,.12,.04);
-  for(const s of[1,-1]){
-    part(m,boxG(),MAT.eDark,s*1.75,-.1,.3,.4,1.5,5.2);
-    eNac(m,s*2.3,-.2,3.4,2.6,.8,0xff8833);
-    for(const z of[-1.2,.2,1.6])eSpike(m,s*1.25,1.35,z,1.1,0,-s*.35);
-    eGun(m,s*1.05,-.75,-3.6,2.2);
-    for(let i=0;i<5;i++)part(m,boxG(),MAT.eRust,s*1.62,.2,-2.2+i*1.0,.06,1.2,.12);
-  }
-  part(m,boxG(),MAT.eDark,0,0,3.7,1.4,1.0,.6);engineGlow(m,[],0,0,4.1,0xff8833,6);
-}
-/* Mietitore: predone a falce con lame ricurve */
-function buildMietitore(m){
-  part(m,gc('mi_sp',()=>latheN([[0,-4.6],[.4,-4.2],[.8,-1.5],[.9,1.5],[.5,3.4],[0,3.7]],6)),MAT.eDark,0,0,0);
-  part(m,gc('mi_sp2',()=>latheN([[0,-3.2],[.3,-2.8],[.55,-.5],[.5,1.8],[0,2.4]],6)),MAT.eRed,0,.45,0);
-  part(m,sphG(),MAT.glowR,0,.82,-1.6,.28,.18,.9);
-  const sp=scythePts();
-  for(const s of[1,-1]){
-    part(m,gc('mi_bl'+s,()=>plate(s>0?sp:mir(sp),.22,.05)),MAT.eClaw,0,0,0);
-    part(m,sphG(),MAT.glowR,s*5.0,0,-3.75,.16);
-    eNac(m,s*1.05,-.15,2.9,2.0,.5,0xff7744);
-    eGun(m,s*.6,-.45,-3.9,1.4);
-    for(const z of[-.8,.6])eSpike(m,s*.45,.85,z,.9,0,-s*.45);
-  }
-  engineGlow(m,[],0,0,3.9,0xff7744,6);
-}
+  eTur(m,0,.75,-.4,.65);eBox(m,MAT.eH2,-.6,1.3,.1,.05,1.2,.05);
+});
 const ENEMY_VAR={scout:[buildDart,buildVipera,buildVespa],raider:[buildRaider,buildBruto,buildMietitore]};
 function makeEnemyShip(kind){
   const boss=kind==='boss',sc=boss?3.4:(kind==='raider'?1.25:1);
@@ -2699,17 +2694,21 @@ function encounterTick(dt){
   else if(r<d+.2)spawnAmbush(d);
   else if(r<d+.45)spawnTraffic(sys);
 }
-function buildPolice(m){
-  const d=[[0,5],[1.1,1.2],[3.8,-3.4],[1.3,-2.4],[0,-3.6],[-1.3,-2.4],[-3.8,-3.4],[-1.1,1.2]];
-  part(m,gc('dart_b',()=>plate(d,.5,.06)),MAT.pWhite,0,0,0);
-  part(m,gc('pol_c',()=>latheN([[0,-3],[.5,-2.8],[.65,0],[.4,2.5],[0,4.4]],6)),MAT.pBlue,0,.3,0);
-  part(m,sphG(),MAT.glowC,0,.55,-1.2,.25,.15,.7);
+/* Polizia: motovedetta bianca e blu con barra lampeggiante, due motori e cannoncino di prua */
+const buildPolice=eBake(m=>{
+  hull(m,'p1',[[-4.4,.1,-.35,.1,.03],[-3.0,.6,-.6,.35,.2],[-.6,1.05,-.75,.55,.3],[2.4,1.05,-.75,.55,.3],[3.2,.8,-.6,.4,.22]],MAT.pW);
+  hull(m,'p1b',[[-2.6,.3,-.95,-.55,.1],[2.4,.6,-1.0,-.7,.14]],MAT.eH2);
+  hull(m,'p2',[[-1.6,.5,.45,.7,.08],[-.9,.68,.45,1.15,.18],[.8,.68,.5,1.15,.18],[1.4,.5,.5,.8,.12]],MAT.pW);eBox(m,MAT.eH2,0,.95,-1.12,1.1,.24,.3,.55);
+  eBox(m,MAT.eH2,0,1.22,-.1,1.2,.08,.36);eBox(m,MAT.glowC,.34,1.32,-.1,.48,.14,.28);eBox(m,MAT.glowR,-.34,1.32,-.1,.48,.14,.28);
   for(const s of[1,-1]){
-    part(m,boxG(),MAT.glowC,s*2.4,.28,2.1,.08,.05,2.4).rotation.y=s*.78;
-    part(m,cylG(),MAT.pBlue,s*1.1,0,-2.5,.14,.14,2.2);
+    hull(m,'p3'+s,[[-.4,.3,-.4,.25,.1],[.3,.52,-.55,.4,.18],[2.8,.52,-.55,.4,.18],[3.3,.4,-.45,.3,.14]],MAT.pB,s*1.75);eBox(m,MAT.eH2,s*1.75,-.08,-.42,.6,.36,.1);
+    const b=eBox(m,MAT.pB,s*.86,-.1,-1.75,.06,.42,2.1,0,-s*.19);b.position.x=s*.87;
+    const f=part(m,gc('pfn',()=>finZ([[0,0],[1.1,0],[1.6,1.0],[1.05,1.0]],.09)),MAT.pB,s*1.8,.35,1.6);f.rotation.z=-s*.3;
+    const w=pz([[2.2,.6],[3.3,1.7],[3.3,2.4],[2.2,2.0]]);part(m,gc('pw'+s,()=>plate(s>0?w:mir(w),.1,.02)),MAT.pW,0,-.42,0);
+    eGun(m,s*.42,-.75,-2.6,1.7,.08);eBell(m,s*1.75,-.08,3.3,.58,.95,1);
   }
-  engineGlow(m,[],0,.25,3.6,0x66aaff,7);
-}
+  for(const s of[1,-1])iDecal(m,'POLIZIA',s*2.285,-.08,1.45,1.5,0,s*Math.PI/2);
+});
 function buildMerchant(m){
   part(m,boxG(),MAT.gray,0,0,0,2.6,2.2,9);
   part(m,sphG(),MAT.glass,0,.9,-3.6,1.1,.8,1.6);
